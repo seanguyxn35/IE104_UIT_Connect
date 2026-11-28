@@ -8,6 +8,8 @@ import { config } from './config.js';
 import { AppError } from './shared/errors.js';
 import { labApplicationsRouter } from './sv/07-cho-ghep-nhom/ung-tuyen-lab.routes.js';
 import { labTopicsRouter } from './sv/07-cho-ghep-nhom/de-tai-lab.routes.js';
+import { advisorsRouter } from './sv/08-co-van/danh-ba-giang-vien.routes.js';
+import { advisorRequestsRouter } from './sv/08-co-van/yeu-cau-co-van.routes.js';
 import { studentSkillsRouter } from './sv/04-ho-so-nang-luc-cv/ky-nang.routes.js';
 import { studentAvatarRouter } from './sv/04-ho-so-nang-luc-cv/anh-dai-dien.routes.js';
 import { profileVisibilityRouter } from './sv/04-ho-so-nang-luc-cv/che-do-hien-thi.routes.js';
@@ -60,6 +62,8 @@ const chiSv = chiChoVaiTro('Student');
 const chiDn = chiChoVaiTro('Business');
 app.use('/api/lab-applications', chiSv, labApplicationsRouter);
 app.use('/api/lab-topics', chiSv, labTopicsRouter);
+app.use('/api/advisors', chiSv, advisorsRouter);
+app.use('/api/advisor-requests', chiSv, advisorRequestsRouter);
 app.use('/api/student-skills', chiSv, studentSkillsRouter);
 app.use('/api/student-avatar', chiSv, studentAvatarRouter);
 app.use('/api/profile-visibility', chiSv, profileVisibilityRouter);
@@ -91,7 +95,9 @@ app.use((err, req, res, next) => {
     return res.status(400).json({ code: 'INVALID_INPUT', message: 'Body không phải JSON hợp lệ.' });
   }
   if (err.type === 'entity.too.large') {
-    return res.status(413).json({ code: 'FILE_TOO_LARGE', message: 'Ảnh tối đa 2 MB.' });
+    // Giới hạn lấy từ chính route (ảnh 2 MB, PDF đề tài 10 MB, PDF yêu cầu cố vấn 5 MB...)
+    const mb = err.limit ? Math.round((err.limit / 1048576) * 10) / 10 : null;
+    return res.status(413).json({ code: 'FILE_TOO_LARGE', message: mb ? `Tệp tối đa ${mb} MB.` : 'Tệp quá lớn.' });
   }
   console.error(err);
   res.status(500).json({ code: 'SERVER_ERROR', message: 'Có lỗi xảy ra, vui lòng thử lại.' });
