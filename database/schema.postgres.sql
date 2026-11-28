@@ -783,6 +783,14 @@ CREATE TABLE advisor_request (
     -- PDF: Pending / Accepted / Rejected; màn GV có thêm "Đã hẹn gặp"
     CONSTRAINT ck_advisor_request_status CHECK (status IN ('Pending','Meeting_Scheduled','Accepted','Rejected','Cancelled'))
 );
+-- (+) migration 014: mỗi nhóm / SV một yêu cầu đang chờ cho mỗi GV; hàm gửi / rút / đếm suất ở migrations/014_sv_yeu_cau_co_van.sql
+CREATE UNIQUE INDEX ux_advisor_request_pending_team ON advisor_request (lecturer_id, team_id)
+    WHERE status IN ('Pending','Meeting_Scheduled') AND request_type = 'Team';
+CREATE UNIQUE INDEX ux_advisor_request_pending_individual ON advisor_request (lecturer_id, student_id)
+    WHERE status IN ('Pending','Meeting_Scheduled') AND request_type = 'Individual';
+CREATE INDEX ix_advisor_request_student ON advisor_request (student_id, status);
+CREATE INDEX ix_advisor_request_team ON advisor_request (team_id, status);
+CREATE INDEX ix_advisor_request_lecturer ON advisor_request (lecturer_id, status);
 CREATE INDEX ix_advisor_request_lecturer ON advisor_request (lecturer_id, status, created_at DESC);
 
 -- [MỚI] Tệp đính kèm yêu cầu hướng dẫn ("De_cuong_chi_tiet_EdgeVision.pdf · Đề cương NCKH")

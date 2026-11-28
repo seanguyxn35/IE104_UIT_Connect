@@ -13,6 +13,7 @@ database/
 ├── seed_team_applications.sql  # đơn xin vào nhóm 9301 (tin 9401–9402, đơn 9411–9417); chạy SAU seed_dn, seed_showcase, migration 009
 ├── seed_team_profile.sql    # hồ sơ nhóm 9301: tôn chỉ, khoa, 3 lĩnh vực, kỹ năng, cố vấn GV 9201; chạy SAU migration 010
 ├── seed_lab_topics.sql      # 12 đề tài Lab 9011–9022 cho Chợ ghép nhóm (SV-07): tìm kiếm, lọc; chạy SAU seed, seed_dn
+├── seed_advisors.sql        # hồ sơ khoa học GV 9201, 9701–9703 + 6 GV mẫu 9704–9709 cho Danh bạ cố vấn (SV-08); chạy SAU seed_auth
 ├── seed_dn.sql              # Dữ liệu thử luồng Doanh nghiệp (DN 9501, 5 bài toán, 15 proposal); chạy lại để đặt lại
 ├── seed_auth.sql            # Đăng nhập: Admin 9001, mật khẩu thử MatKhau@123, email SV dạng MSSV; chạy SAU seed_sv_rd.sql
 ├── seed_sv_rd.sql           # Bài toán R&D phía SV (SV-09/13): 15 bài của DN/Lab khác, chi tiết đề bài V-Tech, nhóm thử 9821–9823; chạy SAU seed_dn.sql
@@ -29,7 +30,8 @@ database/
 │   ├── 010_sv_ho_so_nhom.sql           # Hồ sơ nhóm: bảng team_field (tối đa 3 lĩnh vực), hàm cập nhật hồ sơ
 │   ├── 011_sv_anh_nhom.sql             # Ảnh nhóm: cột student_team.avatar_url
 │   ├── 012_sv_loi_moi_vao_nhom.sql     # Lời mời vào nhóm: cột lời nhắn / lý do, trạng thái Cancelled, hàm và trigger
-│   └── 013_sv_thanh_vien_tin_tuyen_thanh_tich.sql  # Một Leader mỗi nhóm, hàm thành viên / tin tuyển, cột thành tích nhóm
+│   ├── 013_sv_thanh_vien_tin_tuyen_thanh_tich.sql  # Một Leader mỗi nhóm, hàm thành viên / tin tuyển, cột thành tích nhóm
+│   └── 014_sv_yeu_cau_co_van.sql       # Yêu cầu cố vấn: chặn gửi trùng, hàm gửi / rút, đếm suất GV
 └── test_supabase.sql     # Kiểm thử ở tầng CSDL (bảng PASS/FAIL), không thay đổi dữ liệu
 ```
 
