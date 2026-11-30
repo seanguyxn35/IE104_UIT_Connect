@@ -46,6 +46,8 @@ tailwind.config = {
 .opportunity-card { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
 .opportunity-card.hidden-card { display: none !important; }
 </style>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/auth-guard.js"></script>
 </head>
 <body class="bg-[#F5F7FA] font-sans text-[#1A1A1A] antialiased selection:bg-[#E6F0F7] selection:text-[#1F4E78]">
 <!-- MOBILE BACKDROP OVERLAY -->
@@ -845,9 +847,9 @@ tailwind.config = {
 <!-- ===== HẾT NỘI DUNG TRANG ===== -->
 </main>
 <!-- FOOTER -->
-<footer class="w-full bg-[#163A59] text-white py-12 px-8 md:px-12 mt-12 border-t border-[#1F4E78]">
+<footer class="site-footer w-full bg-[#163A59] text-white py-12 px-8 md:px-12 mt-12 border-t border-[#1F4E78]">
 <div class="max-w-[1280px] mx-auto">
-<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="site-footer-grid">
 <!-- Column 1: Brand & Overview -->
 <div class="flex flex-col">
 <div class="flex items-center gap-2 font-bold text-white text-xl">
@@ -906,7 +908,7 @@ tailwind.config = {
 </div>
 </div>
 <!-- Bottom divider and row -->
-<div class="border-t border-slate-700/60 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+<div class="site-footer-bottom border-t border-slate-700/60 mt-10 pt-6 text-xs text-slate-400">
 <div class="">
       © 2026 Trường Đại học Công nghệ Thông tin – ĐHQG-HCM
     </div>
@@ -944,17 +946,17 @@ tailwind.config = {
 </div>
 <!-- Content body -->
 <div class="py-4 text-xs text-[#5F6368] leading-relaxed">
-<p class="">Bạn có chắc chắn muốn đăng xuất khỏi phiên làm việc sinh viên? Sau khi đăng xuất, bạn có thể đăng nhập lại qua cổng xác thực SSO hoặc chuyển đổi sang tài khoản mới.</p>
+<p class="">Bạn có chắc chắn muốn đăng xuất khỏi phiên làm việc giảng viên? Sau khi đăng xuất, bạn có thể đăng nhập lại bằng email hoặc chuyển sang tài khoản khác.</p>
 </div>
 <!-- Quick Action / Navigation Pods -->
 <div class="flex flex-col gap-2 pt-2 border-t border-[#E1E5EA]">
-<button class="w-full h-10 rounded-lg bg-[#1F4E78] hover:bg-[#163A59] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs" onclick="window.location.href='../auth/02_dang-nhap-sso-microsoft365.html?role=gv'">
-<span class="material-symbols-outlined text-[18px]">login</span>
-<span class="">Đăng nhập lại (SSO UIT)</span>
+<button class="w-full h-10 rounded-lg bg-[#1F4E78] hover:bg-[#163A59] text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-xs" onclick="dangXuat()">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span class="">Đăng xuất</span>
 </button>
-<button class="w-full h-10 rounded-lg bg-white border border-[#1F4E78] hover:bg-[#E6F0F7] text-[#1F4E78] text-xs font-semibold flex items-center justify-center gap-2 transition-colors" onclick="window.location.href='../auth/03_dang-ky-b1-chon-vai-tro.html?role=gv'">
+<button class="w-full h-10 rounded-lg bg-white border border-[#1F4E78] hover:bg-[#E6F0F7] text-[#1F4E78] text-xs font-semibold flex items-center justify-center gap-2 transition-colors" onclick="dangXuat('dang-ky')">
 <span class="material-symbols-outlined text-[18px]">person_add</span>
-<span class="">Đăng ký tài khoản mới</span>
+<span class="">Đăng xuất và đăng ký tài khoản mới</span>
 </button>
 <button class="w-full h-9 rounded-lg text-slate-700 hover:bg-[#F5F7FA] text-xs font-medium flex items-center justify-center transition-colors mt-1" onclick="closeLogoutModal()">
 <span class="">Hủy / Ở lại phiên làm việc</span>
