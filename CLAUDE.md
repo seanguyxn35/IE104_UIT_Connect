@@ -169,7 +169,7 @@ prototyp@/                 (chủ sở hữu từng thư mục: TBD)
     DN-04/05/14/15 (bài toán R&D) chưa có API.
 - Thêm API mới: tạo file trong thư mục màn hình, gắn route ở `server.js` kèm `chiSv` / `chiDn` / `chiChoVaiTro(...)`, cập nhật `backend/README.md` (các bước ở `CONTRIBUTING.md` mục 6).
 - `sv/04-ho-so-nang-luc-cv/cv-pdf.service.js` đọc `frontend/assets/` bằng đường dẫn tương đối: đổi độ sâu thư mục thì phải sửa và thử xuất PDF (3 bộ test không phủ phần này).
-- Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `015`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
+- Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `016`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
 
 ## 6. Giao diện
 
@@ -237,7 +237,7 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
   - Hồ sơ nhóm: `migrations/010_sv_ho_so_nhom.sql`, `011_sv_anh_nhom.sql` (một lần) → `seed_team_profile.sql` (sau `seed_showcase.sql`).
     Bảng nối mới nối hai bảng đã có khóa ngoại trực tiếp (như `team_field`) phải dùng **khóa chính riêng**: khóa chính ghép hai khóa ngoại làm PostgREST thấy hai đường quan hệ và các truy vấn cũ lỗi `PGRST201`.
   - Chợ ghép nhóm (SV-07): `seed_lab_topics.sql` (đề tài Lab mẫu 9011–9022, sau `seed.sql`, `seed_dn.sql`).
-  - Danh bạ cố vấn (SV-08): `migrations/014_sv_yeu_cau_co_van.sql` (một lần) → `seed_advisors.sql` (sau `seed_auth.sql`; GV mẫu 9704–9709 không có mật khẩu).
+  - Danh bạ cố vấn (SV-08): `migrations/014_sv_yeu_cau_co_van.sql` (một lần) → `seed_advisors.sql` (sau `seed_auth.sql`; GV mẫu 9704–9709 không có mật khẩu) → `migrations/015_sv_so_lieu_giang_vien.sql` (view số liệu GV, backend SV-08 cần).
   - Đăng nhập: `migrations/007_dang_nhap.sql` (một lần) → `seed_auth.sql` (sau `seed_sv_rd.sql`; chạy lại seed khác thì chạy lại file này).
     Mật khẩu chung các tài khoản thử: `MatKhau@123`. Admin 9001 `admin.uitconnect@uit.edu.vn`; SV 9103 chưa xác thực email, 9104 bị khóa.
     ID: DN/Lab khác 9511–9525; bài toán 9301–9315 (RD-2026-101..115); nhóm thử 9821 (SV 9101 trưởng nhóm), 9822 (9101 là thành viên), 9823 (5 người); tệp đề bài 9931–9950.
@@ -252,7 +252,7 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 - Trạng thái nhánh (27/11/2026): backend được ghép trên `develop`; `main` chưa có backend.
 - Nhánh `thuc-hanh/ung-tuyen-de-tai` (commit `bea23cb`) là bản nộp bài cá nhân: không sửa, không gộp.
 - `schema.sql` (SQL Server) đã lệch `schema.postgres.sql` (ví dụ thiếu các cột của migration 001).
-- CSDL chung đã có các cột / bảng chính của migration 001, 003 – 014.
+- CSDL chung đã có các cột / bảng chính của migration 001, 003 – 015.
 - Đã có đăng nhập + phân quyền theo vai trò ở backend (mục 5); chưa có policy RLS, chưa có API đăng ký tài khoản, chưa có dịch vụ gửi email.
 - Màn đăng ký (03–06, 09–13) vẫn là giả lập, chưa gọi API. "UIT SSO" thực chất là đăng nhập email + mật khẩu giới hạn email UIT (SSO thật nằm ngoài phạm vi).
 - Chưa có màn hình và API cho Admin.

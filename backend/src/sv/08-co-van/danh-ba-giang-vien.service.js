@@ -26,23 +26,23 @@ function check({ data, error }) {
   return data;
 }
 
-const countBy = (rows, key) => rows.reduce((m, r) => m.set(r[key], (m.get(r[key]) ?? 0) + 1), new Map());
 const byName = (a, b) => a.localeCompare(b, 'vi');
 
 // Số liệu dùng chung cho danh sách và hồ sơ; lecturerIds = null nghĩa là mọi GV
 async function loadLecturers(studentId, lecturerIds) {
   let query = supabase.from('lecturer_profile').select(COLUMNS).eq('account.is_active', true);
-  if (lecturerIds) query = query.in('lecturer_id', lecturerIds);
-  const today = todayInVietnam();
+  // Số liệu do CSDL đếm (view migration 015): một dòng mỗi GV, không bị giới hạn 1000 dòng của Supabase
+  let statsQuery = supabase.from('v_giang_vien_so_lieu').select('lecturer_id, publication_count, used_slots, open_topics');
+  if (lecturerIds) {
+    query = query.in('lecturer_id', lecturerIds);
+    statsQuery = statsQuery.in('lecturer_id', lecturerIds);
+  }
   const myTeams = await getTeams(studentId);
   const teamIds = myTeams.map((t) => t.teamId);
-  const [rows, faculties, pubs, advised, individual, topics, mineIndividual, mineTeam] = await Promise.all([
+  const [rows, faculties, statRows, mineIndividual, mineTeam] = await Promise.all([
     query.then(check),
     supabase.from('faculty').select('faculty_id, name').then(check),
-    supabase.from('publication').select('lecturer_id').then(check),
-    supabase.from('student_team').select('advisor_lecturer_id').eq('status', 'Active').not('advisor_lecturer_id', 'is', null).then(check),
-    supabase.from('advisor_request').select('lecturer_id').eq('request_type', 'Individual').eq('status', 'Accepted').then(check),
-    supabase.from('lab_topic').select('lecturer_id').eq('status', 'Open').or(`deadline.is.null,deadline.gte.${today}`).then(check),
+    statsQuery.then(check),
     supabase.from('advisor_request').select('request_id, lecturer_id').eq('request_type', 'Individual')
       .eq('student_id', studentId).in('status', PENDING).then(check),
     teamIds.length
@@ -51,16 +51,15 @@ async function loadLecturers(studentId, lecturerIds) {
       : [],
   ]);
   const facultyNames = new Map(faculties.map((f) => [f.faculty_id, f.name]));
-  const pubCount = countBy(pubs, 'lecturer_id');
-  const used = countBy([...advised.map((t) => ({ id: t.advisor_lecturer_id })), ...individual.map((r) => ({ id: r.lecturer_id }))], 'id');
-  const topicCount = countBy(topics, 'lecturer_id');
+  const stats = new Map(statRows.map((s) => [s.lecturer_id, s]));
   const teamNames = new Map(myTeams.map((t) => [t.teamId, t.name]));
   const myPending = new Map();
   for (const r of mineIndividual) myPending.set(r.lecturer_id, [...(myPending.get(r.lecturer_id) ?? []), 'Cá nhân']);
   for (const r of mineTeam) myPending.set(r.lecturer_id, [...(myPending.get(r.lecturer_id) ?? []), teamNames.get(r.team_id) ?? 'Nhóm']);
 
   return rows.map((l) => {
-    const usedSlots = used.get(l.lecturer_id) ?? 0;
+    const s = stats.get(l.lecturer_id);
+    const usedSlots = s?.used_slots ?? 0;
     const remaining = Math.max(0, l.max_advisees - usedSlots);
     const status = !l.is_accepting_advisees ? 'Closed' : remaining > 0 ? 'Open' : 'Full';
     return {
@@ -77,12 +76,12 @@ async function loadLecturers(studentId, lecturerIds) {
         fields: (l.lecturer_field ?? []).map((f) => ({ fieldId: f.field.field_id, name: f.field.name })).sort((a, b) => byName(a.name, b.name)),
         skills: (l.lecturer_skill ?? []).map((s) => s.skill?.name).filter(Boolean).sort(byName),
         hIndex: l.h_index,
-        publicationCount: pubCount.get(l.lecturer_id) ?? 0,
+        publicationCount: s?.publication_count ?? 0,
         maxAdvisees: l.max_advisees,
         usedSlots,
         remaining,
         status,
-        openTopics: topicCount.get(l.lecturer_id) ?? 0,
+        openTopics: s?.open_topics ?? 0,
         myPendingRequests: myPending.get(l.lecturer_id) ?? [], // "Cá nhân" và / hoặc tên nhóm đang chờ GV này trả lời
       },
     };
