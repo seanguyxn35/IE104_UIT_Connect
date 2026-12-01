@@ -170,6 +170,11 @@ prototyp@/                 (chủ sở hữu từng thư mục: TBD)
 - Thêm API mới: tạo file trong thư mục màn hình, gắn route ở `server.js` kèm `chiSv` / `chiDn` / `chiChoVaiTro(...)`, cập nhật `backend/README.md` (các bước ở `CONTRIBUTING.md` mục 6).
 - `sv/04-ho-so-nang-luc-cv/cv-pdf.service.js` đọc `frontend/assets/` bằng đường dẫn tương đối: đổi độ sâu thư mục thì phải sửa và thử xuất PDF (3 bộ test không phủ phần này).
 - Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `016`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
+- Bài học kỹ thuật (đã gặp lỗi thật):
+  - Supabase trả **tối đa 1000 dòng mỗi truy vấn**, cắt bớt không báo lỗi. Không tải cả bảng về để tự đếm; để CSDL đếm (view, hàm SQL), ví dụ `v_giang_vien_so_lieu` (migration 015).
+  - "Kiểm tra rồi mới ghi" dễ chạy đua khi hai yêu cầu đến cùng lúc: viết thành hàm CSDL khóa dòng (`FOR UPDATE`) như migration 009–014, hoặc kiểm tra lại sau khi ghi rồi hoàn tác (ví dụ tệp đính kèm SV-08).
+  - View mới: `WITH (security_invoker = true)` và `REVOKE ALL … FROM PUBLIC, anon, authenticated`, chỉ cấp cho `service_role`.
+  - JS đếm độ dài chuỗi theo đơn vị UTF-16, Postgres `length` đếm theo ký tự: chuỗi có emoji có thể qua route nhưng vi phạm CHECK. Giới hạn độ dài ở route và CHECK phải đếm cùng một kiểu.
 
 ## 6. Giao diện
 
@@ -205,7 +210,13 @@ prototyp@/                 (chủ sở hữu từng thư mục: TBD)
   - `main` không push trực tiếp; `main` ← `develop` ← `feature/<tên>-<việc>` hoặc `fix/<tên>-<lỗi>`.
   - `feature/...`, `fix/...` tạo từ `develop`, gộp bằng PR (**Squash and merge**). `develop` → `main`: **Create a merge commit**.
   - Sửa lỗi cho bản chính thức: xem `CONTRIBUTING.md` mục 5.
+- GitHub: `main` đã bật bảo vệ, PR vào `main` cần **1 người khác Approve** (người tạo PR không tự duyệt được); `develop` chưa bật bảo vệ. Bản nộp cuối kỳ là tag `v1.0` (commit `0fa7c4d`, merge PR #6).
+- PR nối tiếp nhau (nhánh B tạo từ nhánh A) phải gộp theo thứ tự. Sau khi squash, xóa nhánh trên máy bằng `git branch -D`.
 - Chưa có kiểm tra tự động trên PR.
+- Subagent dùng chung ở `.claude/agents/` (cần mở phiên Claude Code mới mới nạp):
+  - `logic-reviewer`: rà logic nghiệp vụ một màn / chức năng, chỉ đọc.
+  - `test-writer`: sinh ca test dương / âm và viết `backend/scripts/test-*.js` hoặc test Playwright.
+  - `spec-consistency`: dò mâu thuẫn giới hạn, nhãn trạng thái, phạm vi giữa các trang, chỉ đọc.
 - Commit `type(scope): mô tả` (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`). PR cần ít nhất 1 người review.
 - Không commit `.env`, khóa Supabase, `node_modules/`.
 - Mỗi chức năng phải có test case dương và âm (400 / 401 / 403 / 409).
@@ -239,13 +250,18 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
   - Chợ ghép nhóm (SV-07): `seed_lab_topics.sql` (đề tài Lab mẫu 9011–9022, sau `seed.sql`, `seed_dn.sql`).
   - Danh bạ cố vấn (SV-08): `migrations/014_sv_yeu_cau_co_van.sql` (một lần) → `seed_advisors.sql` (sau `seed_auth.sql`; GV mẫu 9704–9709 không có mật khẩu) → `migrations/015_sv_so_lieu_giang_vien.sql` (view số liệu GV, backend SV-08 cần).
   - Đăng nhập: `migrations/007_dang_nhap.sql` (một lần) → `seed_auth.sql` (sau `seed_sv_rd.sql`; chạy lại seed khác thì chạy lại file này).
-    Mật khẩu chung các tài khoản thử: `MatKhau@123`. Admin 9001 `admin.uitconnect@uit.edu.vn`; SV 9103 chưa xác thực email, 9104 bị khóa.
+    Mật khẩu chung các tài khoản thử: `MatKhau@123`. Admin 9001 `admin.uitconnect@uit.edu.vn`; GV `test.gv@uit.edu.vn` (UIT SSO); SV 9103 chưa xác thực email, 9104 bị khóa.
+    SV 9101 không có đề tài nào (`seed_showcase.sql` gắn cho 9111); thử SV-05 bằng SV 9102.
     ID: DN/Lab khác 9511–9525; bài toán 9301–9315 (RD-2026-101..115); nhóm thử 9821 (SV 9101 trưởng nhóm), 9822 (9101 là thành viên), 9823 (5 người); tệp đề bài 9931–9950.
     `seed_dn.sql` được sinh từ dữ liệu mẫu của giao diện (`dn-bai-toan-data.js`). ID dùng:
     - DN 9501; SV 9601–9639; GV 9701–9703; nhóm 9801–9813
     - Bài toán 9084/9079/9071/9091/9904; proposal 9901–9915
     - Lịch 9951–9957; tin 9001–9014; tệp 9961–9989
 - Test tự động: chưa có script `npm test` – `TBD`. Riêng bài toán R&D phía SV: `cd backend && npm run test:sv-rd`; đăng nhập: `npm run test:auth`; đơn xin vào nhóm: `npm run test:team-join`; hồ sơ nhóm: `npm run test:team-profile`; lời mời: `npm run test:team-invite`; thành viên / tin tuyển / thành tích: `npm run test:team-manage`; tìm kiếm đề tài Lab: `npm run test:lab-topics`; danh bạ / yêu cầu cố vấn: `npm run test:advisors`; API công khai: `npm run test:public` (máy chủ đang chạy, khởi động lại trước mỗi lần; tự dọn dữ liệu).
+  - Kết quả tham chiếu (30/11/2026, commit `5e33dc7`): 9 script, **508/508 ca đạt**. `test:public`, `test:sv-rd` chạy ở `AUTH_MODE=test`; các script còn lại chạy ở `session` để có ca 401. Mỗi script cần máy chủ vừa khởi động lại.
+  - `test:sv-rd` cần `TEST_STUDENT_ID=9101` (giá trị khác làm trượt 9 ca). `test:auth` tạm đổi mật khẩu SV 9102 rồi khôi phục: báo nhóm trước khi chạy.
+  - Dải ID đã dùng (script mới chọn dải khác): `seed_team_applications` 9401–9417, test SV-05 9430–9439, `test:advisors` 9441–9452, `test:team-manage` 9460–9463, `test:team-invite` 9470–9472, `test:team-profile` 9480–9481, `test:team-join` 9490–9501.
+  - `backend/scripts/test-student-projects-api.js` (SV-05) do subagent viết, **chưa chạy lần nào**: chạy thử, sửa kỳ vọng sai rồi mới thêm vào `package.json`.
 
 ## 9. Việc đang mở / lưu ý
 
@@ -281,4 +297,9 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 - Popup "Xem trước CV" ở SV-04 đã lấy dữ liệu thật (`/api/student-cv`); chưa có API thêm học vấn, kinh nghiệm nên các mục đó còn trống.
 - Công trình trưng bày: chưa có chức năng SV nộp tài nguyên và GV thẩm định, nên dữ liệu thử lấy từ `database/seed_showcase.sql`.
 - Thành tích: SV gửi xác minh được nhưng **chưa có ai duyệt** (chưa có API/màn hình duyệt; người duyệt: `TBD`).
+- Lỗi đã biết, chưa sửa (rà ngày 01/12/2026):
+  - `schema.postgres.sql`: khai báo hai lần chỉ mục `ix_advisor_request_lecturer`, nên chạy cả file trên CSDL trống sẽ lỗi; CHECK `advisor_request_file.file_size_kb <= 25600` (25 MB) trong khi quy tắc là 5 MB; `pending_advisor_requests` chỉ đếm `Pending` (backend coi `Pending` + `Meeting_Scheduled` là đang chờ).
+  - SV-06: lý do từ chối có emoji qua route nhưng vi phạm CHECK (xem "Bài học kỹ thuật" ở mục 5); từ chối bị 409 thì giao diện không tải lại danh sách. Thiếu test `APPLICANT_INACTIVE`.
+  - SV-05 (cần nhóm chốt): `Approved` đang hiện "Đã thẩm định", dễ hiểu nhầm là đã được công bố; dữ liệu mẫu ghi "đạt yêu cầu công bố" cho mục `Approved`; JS có tab "Bị từ chối" nhưng HTML không có nút.
+  - SV-08 (cần nhóm chốt): `Cancelled` hiện "Đã rút", sẽ sai khi GV-05 tự hủy các yêu cầu chờ khác.
 - Chủ sở hữu thư mục, mã UC chính thức: `TBD`.
