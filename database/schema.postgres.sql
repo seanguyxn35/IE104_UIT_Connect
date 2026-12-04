@@ -791,7 +791,6 @@ CREATE UNIQUE INDEX ux_advisor_request_pending_individual ON advisor_request (le
 CREATE INDEX ix_advisor_request_student ON advisor_request (student_id, status);
 CREATE INDEX ix_advisor_request_team ON advisor_request (team_id, status);
 CREATE INDEX ix_advisor_request_lecturer ON advisor_request (lecturer_id, status);
-CREATE INDEX ix_advisor_request_lecturer ON advisor_request (lecturer_id, status, created_at DESC);
 
 -- [MỚI] Tệp đính kèm yêu cầu hướng dẫn ("De_cuong_chi_tiet_EdgeVision.pdf · Đề cương NCKH")
 CREATE TABLE advisor_request_file (
