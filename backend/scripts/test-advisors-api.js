@@ -194,6 +194,13 @@ async function chay() {
   kiem('người ngoài tải tệp → 404', la(await goi('GET', `${REQ}/${yc.requestId}/files/${tep[0].data.fileId}`, { cookie: ngoai }), 404));
   kiem('Member bỏ tệp → 403', la(await goi('DELETE', `${REQ}/${yc.requestId}/files/${tep[0].data.fileId}`, { cookie: member }), 403));
   kiem('Leader bỏ tệp → 204', (await goi('DELETE', `${REQ}/${yc.requestId}/files/${tep[0].data.fileId}`, { cookie: leader })).status === 204);
+  // Còn 2 tệp, 1 chỗ: gửi 2 tệp cùng lúc không được vượt 3 tệp
+  const songSong = await Promise.all([1, 2].map((i) => guiTep(leader, yc.requestId, PDF, `Song song ${i}.pdf`)));
+  r = await goi('GET', REQ, { cookie: leader });
+  const soTep = r.data.requests.find((x) => x.requestId === yc.requestId).files.length;
+  kiem('gửi 2 tệp cùng lúc khi còn 1 chỗ → không vượt 3 tệp',
+    soTep <= 3 && songSong.filter((t) => t.status === 201).length <= 1 && songSong.every((t) => t.status === 201 || t.data.code === 'FILE_LIMIT'),
+    { soTep, status: songSong.map((t) => t.status) });
 
   console.log('7. Rút yêu cầu');
   kiem('Member rút → 403', la(await goi('POST', `${REQ}/${yc.requestId}/withdraw`, { cookie: member }), 403, 'NOT_TEAM_LEADER'));

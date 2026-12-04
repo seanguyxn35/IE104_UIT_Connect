@@ -215,6 +215,20 @@ export async function addFile(studentId, requestId, buffer, fileName) {
     await supabase.storage.from(BUCKET).remove([path]).catch(() => {});
     throw insertError;
   }
+  // Kiểm tra lại sau khi ghi: hai lần tải cùng lúc có thể cùng qua bước đếm ở trên, hoặc yêu cầu vừa bị rút.
+  // Vượt giới hạn thì gỡ tệp vừa thêm (hai lần cùng lúc có thể cùng bị gỡ: an toàn hơn để vượt 3 tệp).
+  const [{ count, error: countError }, status] = await Promise.all([
+    supabase.from('advisor_request_file').select('file_id', { count: 'exact', head: true }).eq('request_id', requestId),
+    supabase.from('advisor_request').select('status').eq('request_id', requestId).single().then(check),
+  ]);
+  if (countError) throw countError;
+  const problem = !PENDING.includes(status.status) ? ERRORS.REQUEST_NOT_PENDING()
+    : count > MAX_FILES ? new AppError(409, 'FILE_LIMIT', `Mỗi yêu cầu đính kèm tối đa ${MAX_FILES} tệp.`) : null;
+  if (problem) {
+    await supabase.from('advisor_request_file').delete().eq('file_id', data.file_id);
+    await supabase.storage.from(BUCKET).remove([path]).catch(() => {});
+    throw problem;
+  }
   return { fileId: data.file_id, name: data.file_name, sizeKb: data.file_size_kb };
 }
 
