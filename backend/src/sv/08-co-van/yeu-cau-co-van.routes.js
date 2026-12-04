@@ -40,7 +40,7 @@ function optionalBodyId(value, label) {
   return value;
 }
 
-function text(value, label, { min = 0, max, multiline = false, required = false }) {
+export function text(value, label, { min = 0, max, multiline = false, required = false }) {
   if (value === undefined || value === null) {
     if (required) throw invalid(`Cần nhập ${label.toLowerCase()}.`);
     return null;

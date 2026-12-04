@@ -79,6 +79,19 @@ Kiểm thử API (máy chủ đang chạy, chạy ở terminal khác trong `back
 `npm run test:sv-rd`, `npm run test:auth`. Đọc [CONTRIBUTING.md](CONTRIBUTING.md) mục 6 trước khi chạy,
 vì hai bộ sau ghi vào CSDL dùng chung.
 
+## Kiểm thử tự động (unit + integration + E2E)
+
+Chạy trên **CSDL test riêng**, không đụng CSDL dùng chung. Test plan, bảng test case, kết quả, lỗi: [docs/TEST_PLAN.md](docs/TEST_PLAN.md),
+[docs/TEST_CASES.md](docs/TEST_CASES.md), [docs/test-results.txt](docs/test-results.txt), [docs/BUGS.md](docs/BUGS.md).
+
+```powershell
+cd backend
+copy .env.test.example .env.test   # lần đầu: điền khóa + DATABASE_URL của project Supabase dành cho test
+npm run test:db-setup               # lần đầu / khi muốn làm mới: xóa và dựng lại CSDL test
+npm test                            # chạy toàn bộ: tests/unit, tests/integration, tests/e2e (E2E cần Chrome)
+npm run test:unit                   # chỉ unit, không cần mạng
+```
+
 ## Deploy (GitHub Pages)
 
 Mỗi lần push lên `main` có thay đổi trong `frontend/`, workflow `.github/workflows/deploy-pages.yml`

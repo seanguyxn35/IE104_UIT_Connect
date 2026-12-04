@@ -1,0 +1,50 @@
+# Kết quả chạy: cd backend && npm test   (2026-12-04 22:41, commit gốc eb8003a, CSDL test uit-connect-test)
+
+✔ TC-25 SV đăng nhập UIT SSO → vào Trang chủ SV, phiên làm việc ghi đúng họ tên + email trong CSDL (6234.4784ms)
+✔ TC-26 E2E luồng lỗi: sai mật khẩu → ở lại trang đăng nhập và hiện thông báo lỗi (1712.9099ms)
+✔ TC-11 đăng nhập đúng: 200, cookie HttpOnly, không trả mật khẩu; phiên dùng được và được lưu bản băm (2907.7496ms)
+✔ TC-12 sai mật khẩu và email không tồn tại trả cùng 401, cùng thông báo (không lộ email nào có tài khoản) (537.4505ms)
+✔ TC-13 bảng quyết định trạng thái tài khoản: chưa xác thực email → 403 EMAIL_NOT_VERIFIED, bị khóa → 403 ACCOUNT_DISABLED (810.1343ms)
+✔ TC-14 phân quyền: chưa đăng nhập gọi API SV → 401; DN gọi API SV → 403 (2836.2814ms)
+✔ TC-15 chuyển trạng thái: sai 5 lần liên tiếp → lần 6 bị khóa 429 dù nhập đúng mật khẩu (2031.1445ms)
+✔ TC-16 R1 luồng đúng: còn chỗ, chưa ứng tuyển → 201 Pending, CSDL có đúng 1 đơn (8299.347ms)
+✔ TC-17 R2: ứng tuyển lần hai → 409 ALREADY_APPLIED, CSDL vẫn chỉ 1 đơn (4932.7773ms)
+✔ TC-18 R3 giá trị biên: Accepted = slots → 409 TOPIC_FULL, không ghi; Accepted = slots − 1 → 201 (9730.6829ms)
+✖ TC-19 đoán lỗi: đề tài đã đóng (Closed) không được nhận đơn mới (3778.4203ms)
+✔ TC-20 đầu vào sai: topicId 0 / chữ / thiếu → 400; đề tài không tồn tại → 404 (4438.5183ms)
+✔ TC-21 luồng đúng: gửi yêu cầu cá nhân → 201, CSDL Pending; rút → Cancelled (5782.5725ms)
+✔ TC-22 gửi trùng cùng GV khi yêu cầu trước còn chờ → 409 ALREADY_REQUESTED, không tạo thêm (4690.9863ms)
+✔ TC-23 giá trị biên: yêu cầu chờ thứ 3 được nhận, thứ 4 → 409 REQUEST_LIMIT (6265.6085ms)
+✔ TC-24 tệp đính kèm: tệp thứ 3 nhận, thứ 4 → 409 FILE_LIMIT; không phải PDF → 415; quá 5 MB → 413 (13823.3256ms)
+✔ TC-01 chuẩn hóa email: cắt khoảng trắng, về chữ thường, null thành chuỗi rỗng (1.498ms)
+✔ TC-02 email SV cổng UIT: MSSV đúng 8 chữ số (biên 7 / 8 / 9) (0.3515ms)
+✔ TC-03 email sai cổng (phân vùng tương đương): UIT ở cổng DN, DN ở cổng UIT → 403 WRONG_PORTAL (0.1359ms)
+✔ TC-04 mật khẩu mạnh: biên độ dài 7 / 8 và thiếu từng loại ký tự (0.2055ms)
+✔ TC-05 băm mật khẩu: không lưu bản gốc, cùng mật khẩu cho hai bản băm khác nhau (muối ngẫu nhiên) (65.3878ms)
+✔ TC-06 tìm đề tài không dấu: "Thị giác Máy tính" và "thi giac may tinh" cho cùng một chuỗi; "Đ" thành "d" (4.6755ms)
+✔ TC-07 mã đề tài phải là số nguyên dương (biên 0 / 1, số thực, chuỗi chữ) (1.0794ms)
+✔ TC-08 chuỗi tùy chọn: rỗng thành "", cắt khoảng trắng, biên độ dài tối đa (0.1935ms)
+✔ TC-09 thư ngỏ 20–500 ký tự: biên 19 / 20 / 500 / 501 (1.4743ms)
+✔ TC-10 tiêu đề bắt buộc: thiếu / chỉ khoảng trắng bị từ chối; khoảng trắng thừa được gộp trước khi đếm (3.3957ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85166.3511
+✖ failing tests:
+test at tests\integration\ung-tuyen-lab.test.js:55:1
+✖ TC-19 đoán lỗi: đề tài đã đóng (Closed) không được nhận đơn mới (3778.4203ms)
+  AssertionError [ERR_ASSERTION]: máy chủ trả 201 {"applicationId":14,"topicId":9045,"studentId":9101,"status":"Pending","appliedAt":"…"}
+  
+  201 !== 409
+  
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
