@@ -4,7 +4,7 @@
 | Chức năng | Lý do chọn |
 |---|---|
 | **Đăng nhập theo vai trò** (`/api/auth/login`, hai cổng UIT / DN) | Cửa vào của mọi luồng; hỏng là cả hệ thống không dùng được hoặc lộ dữ liệu người khác. |
-| **SV-08 Yêu cầu cố vấn** (`/api/advisor-requests`) | Nhiều quy tắc giới hạn (3 yêu cầu chờ, 3 tệp PDF ≤ 5 MB), có tải tệp lên Storage, từng có lỗi chạy đua. |
+| **SV-08 Yêu cầu cố vấn** (`/api/advisor-requests`) | Nhiều quy tắc giới hạn (3 yêu cầu chờ, 3 tệp PDF ≤ 25 MB), có tải tệp lên Storage, từng có lỗi chạy đua. |
 | **SV-07 Ứng tuyển đề tài Lab** (`/api/lab-applications`) | Luồng SV dùng nhiều nhất; ba quy tắc R1–R3 phải đúng thứ tự, ghi nhầm là SV chiếm chỗ người khác. |
 
 ## 2. Bảng rủi ro (rủi ro = tần suất × thiệt hại, thang 1–3)

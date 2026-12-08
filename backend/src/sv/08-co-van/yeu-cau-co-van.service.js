@@ -3,7 +3,7 @@
 //     chưa có cố vấn. Người ngoài nhóm không thấy yêu cầu của nhóm (404).
 //   - GV phải đang nhận hướng dẫn và còn suất (yêu cầu chờ không giữ suất). Mỗi nhóm / SV một yêu cầu chờ cho mỗi GV,
 //     tối đa MAX_PENDING yêu cầu chờ cùng lúc. Gửi / rút chạy bằng hàm CSDL (migration 014): một transaction có khóa.
-//   - Tệp đính kèm: PDF ≤ 5 MB, tối đa 3 tệp, chỉ thêm / bỏ khi yêu cầu còn chờ; lưu riêng tư (bucket advisor-files),
+//   - Tệp đính kèm: PDF ≤ 25 MB, tối đa 3 tệp, chỉ thêm / bỏ khi yêu cầu còn chờ; lưu riêng tư (bucket advisor-files),
 //     đọc qua liên kết ký tạm 60 giây. Server kiểm tra nội dung tệp, không tin Content-Type.
 //   - GV xử lý yêu cầu (GV-05) chưa có API: yêu cầu dừng ở "Chờ phản hồi".
 import { randomUUID } from 'node:crypto';
@@ -13,7 +13,7 @@ import { getTeams } from '../../shared/resourceOwnership.js';
 
 export const MAX_PENDING = 3; // khớp migration 014
 export const MAX_FILES = 3;
-export const MAX_FILE_BYTES = 5 * 1024 * 1024;
+export const MAX_FILE_BYTES = 25 * 1024 * 1024; // khớp CHECK advisor_request_file.file_size_kb <= 25600
 const BUCKET = 'advisor-files';
 const SIGNED_URL_SECONDS = 60;
 const PENDING = ['Pending', 'Meeting_Scheduled'];
@@ -35,7 +35,7 @@ const ERRORS = {
 };
 
 const STATUS_LABELS = {
-  Pending: 'Chờ phản hồi', Meeting_Scheduled: 'Đã hẹn gặp', Accepted: 'Đã nhận hướng dẫn', Rejected: 'Bị từ chối', Cancelled: 'Đã rút',
+  Pending: 'Chờ phản hồi', Meeting_Scheduled: 'Đã hẹn gặp', Accepted: 'Đã nhận hướng dẫn', Rejected: 'Bị từ chối', Cancelled: 'Đã hủy',
 };
 
 function check({ data, error }) {
@@ -178,9 +178,17 @@ export async function withdrawRequest(studentId, requestId) {
 let bucketReady;
 function ensureBucket() {
   bucketReady ??= (async () => {
+    const options = { public: false, fileSizeLimit: MAX_FILE_BYTES, allowedMimeTypes: ['application/pdf'] };
     const { data } = await supabase.storage.getBucket(BUCKET);
-    if (data) return;
-    const { error } = await supabase.storage.createBucket(BUCKET, { public: false, fileSizeLimit: MAX_FILE_BYTES, allowedMimeTypes: ['application/pdf'] });
+    // Bucket tạo trước đây có giới hạn 5 MB: nâng lên cho khớp MAX_FILE_BYTES
+    if (data) {
+      if (data.file_size_limit !== MAX_FILE_BYTES) {
+        const { error } = await supabase.storage.updateBucket(BUCKET, options);
+        if (error) throw error;
+      }
+      return;
+    }
+    const { error } = await supabase.storage.createBucket(BUCKET, options);
     if (error && !/already exists/i.test(error.message)) throw error;
   })().catch((err) => { bucketReady = undefined; throw err; });
   return bucketReady;

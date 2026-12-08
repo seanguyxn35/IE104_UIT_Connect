@@ -56,7 +56,7 @@ test('TC-23 giá trị biên: yêu cầu chờ thứ 3 được nhận, thứ 4 
   assert.deepEqual([r.status, r.data.code], [409, 'REQUEST_LIMIT']);
 });
 
-test('TC-24 tệp đính kèm: tệp thứ 3 nhận, thứ 4 → 409 FILE_LIMIT; không phải PDF → 415; quá 5 MB → 413', async () => {
+test('TC-24 tệp đính kèm: tệp thứ 3 nhận, thứ 4 → 409 FILE_LIMIT; không phải PDF → 415; quá 25 MB → 413', async () => {
   assert.equal((await gui(GV_NHAN[0])).status, 201);
   const [{ request_id: id }] = ok(await supabase.from('advisor_request').select('request_id').eq('student_id', SV_A.id));
   for (let i = 1; i <= 3; i++) assert.equal((await taiTep(id, PDF)).status, 201, `tệp ${i}`);
@@ -65,5 +65,5 @@ test('TC-24 tệp đính kèm: tệp thứ 3 nhận, thứ 4 → 409 FILE_LIMIT;
   assert.equal(ok(await supabase.from('advisor_request_file').select('file_id').eq('request_id', id)).length, 3);
 
   assert.equal((await taiTep(id, Buffer.from('MZ không phải pdf'))).status, 415);
-  assert.equal((await taiTep(id, Buffer.alloc(5 * 1024 * 1024 + 1, 0x25))).status, 413);
+  assert.equal((await taiTep(id, Buffer.alloc(25 * 1024 * 1024 + 1, 0x25))).status, 413);
 });
