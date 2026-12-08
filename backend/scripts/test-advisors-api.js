@@ -78,7 +78,7 @@ const tim = (cookie, query) => goi('GET', `${ADV}?${new URLSearchParams({ q: KEY
 async function chay() {
   console.log(`Máy chủ: ${BASE}   AUTH_MODE (máy chạy test): ${config.authMode}\n`);
   await donDuLieu();
-  ok(await supabase.from('account').insert(GV.map((id) => ({ account_id: id, email: `zqcovan.${id}@uit.edu.vn`, role: 'Lecturer', is_active: true, email_verified_at: new Date().toISOString() }))));
+  ok(await supabase.from('account').insert(GV.map((id) => ({ account_id: id, email: `zqcovan.${id}@uit.edu.vn`, password_hash: '!', role: 'Lecturer', is_active: true, email_verified_at: new Date().toISOString() }))));
   ok(await supabase.from('lecturer_profile').insert([
     { lecturer_id: 9441, full_name: `${KEY} Thị Giác`, lecturer_code: 'ZQ9441', academic_title: 'PGS.TS', faculty_id: 1, lab_id: 1, research_area: 'Thị giác máy tính trên thiết bị biên', h_index: 20, is_accepting_advisees: true, max_advisees: 2 },
     { lecturer_id: 9442, full_name: `${KEY} Tạm Ngừng`, lecturer_code: 'ZQ9442', academic_title: 'TS', faculty_id: 2, lab_id: null, research_area: 'Vi mạch', h_index: 5, is_accepting_advisees: false, max_advisees: 5 },
@@ -184,7 +184,7 @@ async function chay() {
   kiem('không phải PDF → 415', la(await guiTep(leader, yc.requestId, Buffer.from('hello')), 415, 'UNSUPPORTED_TYPE'));
   kiem('Member thêm tệp → 403', la(await guiTep(member, yc.requestId), 403, 'NOT_TEAM_LEADER'));
   kiem('người ngoài thêm tệp → 404', la(await guiTep(ngoai, yc.requestId), 404, 'REQUEST_NOT_FOUND'));
-  kiem('tệp quá 5 MB → 413', la(await guiTep(leader, yc.requestId, Buffer.concat([PDF, Buffer.alloc(5 * 1024 * 1024)])), 413, 'FILE_TOO_LARGE'));
+  kiem('tệp quá 25 MB → 413', la(await guiTep(leader, yc.requestId, Buffer.concat([PDF, Buffer.alloc(25 * 1024 * 1024)])), 413, 'FILE_TOO_LARGE'));
   const tep = [];
   for (let i = 1; i <= 3; i++) tep.push(await guiTep(leader, yc.requestId, PDF, `Đề cương ${i}.pdf`));
   kiem('thêm 3 tệp → 201, giữ tên tiếng Việt', tep.every((t) => t.status === 201) && tep[0].data.name === 'Đề cương 1.pdf', tep.map((t) => t.data));

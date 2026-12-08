@@ -19,7 +19,7 @@
    Ràng buộc sẵn có phải thỏa:
      - ck_account_email_domain: SV đuôi @gm.uit.edu.vn, GV đuôi @uit.edu.vn
      - student_profile.major_id NOT NULL, lecturer_profile.faculty_id NOT NULL
-     - ck_account_password: SV/GV được để password_hash NULL (đăng nhập SSO)
+     - password_hash NOT NULL (migration 016): '!' = chưa đặt mật khẩu; seed_auth.sql đặt mật khẩu thử
      - uq_lab_application (topic_id, student_id): DB chặn đơn trùng (R2)
 
    Lưu ý: ID được chèn tường minh nên sequence IDENTITY không tăng theo.
@@ -33,9 +33,9 @@ BEGIN;
 -- ---------------------------------------------------------------------
 INSERT INTO account (account_id, email, password_hash, role, is_active, email_verified_at, terms_accepted_at)
 VALUES
-    (9101, '23529101@gm.uit.edu.vn', NULL, 'Student',  true, now(), now()),
-    (9102, '23529102@gm.uit.edu.vn', NULL, 'Student',  true, now(), now()),
-    (9201, 'test.gv@uit.edu.vn',      NULL, 'Lecturer', true, now(), now())
+    (9101, '23529101@gm.uit.edu.vn', '!', 'Student',  true, now(), now()),
+    (9102, '23529102@gm.uit.edu.vn', '!', 'Student',  true, now(), now()),
+    (9201, 'test.gv@uit.edu.vn',      '!', 'Lecturer', true, now(), now())
 ON CONFLICT (account_id) DO UPDATE SET
     email     = EXCLUDED.email,
     role      = EXCLUDED.role,
