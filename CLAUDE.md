@@ -217,6 +217,8 @@ prototyp@/                 (chủ sở hữu từng thư mục: TBD)
   - `logic-reviewer`: rà logic nghiệp vụ một màn / chức năng, chỉ đọc.
   - `test-writer`: sinh ca test dương / âm và viết `backend/scripts/test-*.js` hoặc test Playwright.
   - `spec-consistency`: dò mâu thuẫn giới hạn, nhãn trạng thái, phạm vi giữa các trang, chỉ đọc.
+  - `test-runner`: chạy các `npm run test:*` (mỗi bộ khởi động lại máy chủ ở cổng 3121, đúng `AUTH_MODE`), báo số ca đạt / trượt. Không chạy `test:auth` trừ khi được yêu cầu.
+  - `sql-reviewer`: rà migration / seed trước khi chạy trên CSDL chung (khóa dòng, quyền, dải ID, chạy lại được); với CSDL chỉ chạy `SELECT`.
 - Commit `type(scope): mô tả` (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`). PR cần ít nhất 1 người review.
 - Không commit `.env`, khóa Supabase, `node_modules/`.
 - Mỗi chức năng phải có test case dương và âm (400 / 401 / 403 / 409).
@@ -257,7 +259,10 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
     - DN 9501; SV 9601–9639; GV 9701–9703; nhóm 9801–9813
     - Bài toán 9084/9079/9071/9091/9904; proposal 9901–9915
     - Lịch 9951–9957; tin 9001–9014; tệp 9961–9989
-- Test tự động: chưa có script `npm test` – `TBD`. Riêng bài toán R&D phía SV: `cd backend && npm run test:sv-rd`; đăng nhập: `npm run test:auth`; đơn xin vào nhóm: `npm run test:team-join`; hồ sơ nhóm: `npm run test:team-profile`; lời mời: `npm run test:team-invite`; thành viên / tin tuyển / thành tích: `npm run test:team-manage`; tìm kiếm đề tài Lab: `npm run test:lab-topics`; danh bạ / yêu cầu cố vấn: `npm run test:advisors`; API công khai: `npm run test:public` (máy chủ đang chạy, khởi động lại trước mỗi lần; tự dọn dữ liệu).
+- Bộ test tự động (Bài thực hành 5, `backend/tests/{unit,integration,e2e}/`, `node:test` + `playwright-core`): chạy trên **CSDL test riêng** (project Supabase `uit-connect-test`), không đụng CSDL dùng chung.
+  - Cần `backend/.env.test` (mẫu `.env.test.example`, có `DATABASE_URL`; không commit). `npm run test:db-setup`: xóa và dựng lại CSDL test từ `schema.postgres.sql` + migration + seed (tự chặn nếu trỏ CSDL chung). `npm test`: 26 ca, cần Chrome cho E2E; `npm run test:unit`: không cần mạng.
+  - Kết quả tham chiếu (04/12/2026): 25/26 đạt; TC-19 đỏ do BUG-01 (mục 9). Tài liệu: `docs/TEST_PLAN.md`, `TEST_CASES.md`, `test-results.txt`, `BUGS.md`. Thêm migration / seed mới thì thêm vào danh sách trong `backend/scripts/setup-test-db.js`.
+- Script test cũ (`backend/scripts/test-*.js`) chạy trên **CSDL dùng chung**. Riêng bài toán R&D phía SV: `cd backend && npm run test:sv-rd`; đăng nhập: `npm run test:auth`; đơn xin vào nhóm: `npm run test:team-join`; hồ sơ nhóm: `npm run test:team-profile`; lời mời: `npm run test:team-invite`; thành viên / tin tuyển / thành tích: `npm run test:team-manage`; tìm kiếm đề tài Lab: `npm run test:lab-topics`; danh bạ / yêu cầu cố vấn: `npm run test:advisors`; API công khai: `npm run test:public` (máy chủ đang chạy, khởi động lại trước mỗi lần; tự dọn dữ liệu).
   - Kết quả tham chiếu (30/11/2026, commit `5e33dc7`): 9 script, **508/508 ca đạt**. `test:public`, `test:sv-rd` chạy ở `AUTH_MODE=test`; các script còn lại chạy ở `session` để có ca 401. Mỗi script cần máy chủ vừa khởi động lại.
   - `test:sv-rd` cần `TEST_STUDENT_ID=9101` (giá trị khác làm trượt 9 ca). `test:auth` tạm đổi mật khẩu SV 9102 rồi khôi phục: báo nhóm trước khi chạy.
   - Dải ID đã dùng (script mới chọn dải khác): `seed_team_applications` 9401–9417, test SV-05 9430–9439, `test:advisors` 9441–9452, `test:team-manage` 9460–9463, `test:team-invite` 9470–9472, `test:team-profile` 9480–9481, `test:team-join` 9490–9501.
@@ -298,7 +303,8 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 - Công trình trưng bày: chưa có chức năng SV nộp tài nguyên và GV thẩm định, nên dữ liệu thử lấy từ `database/seed_showcase.sql`.
 - Thành tích: SV gửi xác minh được nhưng **chưa có ai duyệt** (chưa có API/màn hình duyệt; người duyệt: `TBD`).
 - Lỗi đã biết, chưa sửa (rà ngày 01/12/2026):
-  - `schema.postgres.sql`: khai báo hai lần chỉ mục `ix_advisor_request_lecturer`, nên chạy cả file trên CSDL trống sẽ lỗi; CHECK `advisor_request_file.file_size_kb <= 25600` (25 MB) trong khi quy tắc là 5 MB; `pending_advisor_requests` chỉ đếm `Pending` (backend coi `Pending` + `Meeting_Scheduled` là đang chờ).
+  - SV-07 (BUG-01, `docs/BUGS.md`): `POST /api/lab-applications` nhận đơn cho đề tài `Closed` (và theo code cả `Paused` / `Filled` / quá hạn), vì `applyToTopic` không kiểm tra `status`, `deadline`. Cần nhóm chốt mã lỗi (ví dụ 409 `TOPIC_CLOSED`); sửa xong TC-19 sẽ đạt.
+  - `schema.postgres.sql`: CHECK `advisor_request_file.file_size_kb <= 25600` (25 MB) trong khi quy tắc là 5 MB; `pending_advisor_requests` chỉ đếm `Pending` (backend coi `Pending` + `Meeting_Scheduled` là đang chờ).
   - SV-06: lý do từ chối có emoji qua route nhưng vi phạm CHECK (xem "Bài học kỹ thuật" ở mục 5); từ chối bị 409 thì giao diện không tải lại danh sách. Thiếu test `APPLICANT_INACTIVE`.
   - SV-05 (cần nhóm chốt): `Approved` đang hiện "Đã thẩm định", dễ hiểu nhầm là đã được công bố; dữ liệu mẫu ghi "đạt yêu cầu công bố" cho mục `Approved`; JS có tab "Bị từ chối" nhưng HTML không có nút.
   - SV-08 (cần nhóm chốt): `Cancelled` hiện "Đã rút", sẽ sai khi GV-05 tự hủy các yêu cầu chờ khác.
