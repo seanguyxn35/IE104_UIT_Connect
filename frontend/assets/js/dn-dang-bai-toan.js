@@ -1,14 +1,18 @@
 // DN-05 Đăng / sửa bài toán R&D: trình soạn 4 bước trên một trang.
 //   ?ma=<mã>  soạn tiếp bản nháp (trạng thái "nhap") hoặc sửa bài toán đang mở ("dang-mo")
-//   ?mau=1    điền sẵn khung mô tả theo Biểu mẫu đề bài (DN-14)
-// Chưa có API: bản nháp / bài gửi duyệt lưu tạm bằng DnBaiToan.luu() (localStorage), trang báo rõ "chưa lưu lên máy chủ".
-// Cần dn-bai-toan-data.js nạp trước.
+//   ?mau=1    điền sẵn khung mô tả theo Hướng dẫn viết đề bài (DN-14)
+// Có máy chủ: "Gửi duyệt" bài mới / bản nháp lưu vào CSDL (dn-dang-bai-toan-api.js).
+// Chưa có API cho bản nháp, sửa bài và tệp đính kèm: các phần đó lưu tạm bằng DnBaiToan.luu() (localStorage).
+// Không có máy chủ (file://, GitHub Pages) thì mọi thứ lưu tạm, trang báo rõ "chưa lưu lên máy chủ".
+// Cần dn-bai-toan-data.js, dn-api.js, dn-dang-bai-toan-api.js nạp trước.
 (function () {
   'use strict';
   var D = window.DnBaiToan;
   var form = document.getElementById('form-bai-toan');
   if (!D || !form) return;
   var esc = D.escapeHtml;
+  var Api = window.DnDangBai;
+  var coMayChu = !!Api && Api.coMayChu();
   var $ = function (id) { return document.getElementById(id); };
 
   var TEN_BUOC = ['Thông tin bài toán', 'Yêu cầu & kỹ năng', 'Ngân sách & thời hạn', 'Xem lại & gửi duyệt'];
@@ -30,7 +34,7 @@
     blockchain: ['sec', 'data', 'cloud', 'ai']
   };
 
-  // Khung mô tả theo Biểu mẫu đề bài (DN-14)
+  // Khung mô tả theo Hướng dẫn viết đề bài (DN-14)
   var MAU_MO_TA = '<p><b>1. Bối cảnh &amp; hiện trạng</b></p><p>Doanh nghiệp đang ... Hiện tại hệ thống ...</p>' +
     '<p><b>2. Thách thức kỹ thuật</b></p><ol><li>...</li><li>...</li></ol>' +
     '<p><b>3. Đầu ra mong đợi (deliverables)</b></p><ul><li>...</li></ul>' +
@@ -100,7 +104,11 @@
     $('bc-cuoi').textContent = cheDo === 'sua' ? 'Chỉnh sửa ' + bt.ma : (cheDo === 'nhap' ? 'Soạn tiếp ' + bt.ma : 'Đăng bài toán mới');
     document.title = tieuDe + ' | UIT Connect';
     var noiDung = $('thong-bao-che-do').querySelector('[data-noi-dung]');
-    var luuY = 'Chưa có API bài toán R&D: thay đổi chỉ được lưu tạm trên trình duyệt này, <strong>chưa lưu lên máy chủ</strong>.';
+    var guiThat = coMayChu && cheDo !== 'sua';
+    var luuY = guiThat
+      ? '<strong>Gửi duyệt</strong> lưu bài lên máy chủ. Bản nháp và tệp đính kèm mới chỉ nằm trên trình duyệt này.'
+      : 'Thay đổi chỉ được lưu tạm trên trình duyệt này, <strong>chưa lưu lên máy chủ</strong>.';
+    if (guiThat) $('thong-bao-che-do').querySelector('[data-icon]').textContent = 'cloud_upload';
     if (cheDo === 'sua') noiDung.innerHTML = 'Bạn đang sửa bài toán đang mở <strong>' + esc(bt.ma) + '</strong>. Sau khi lưu, bài toán quay về <strong>Chờ Admin duyệt</strong> (gắn nhãn "Đã sửa") và tạm ẩn với sinh viên cho tới khi được duyệt lại. ' + luuY;
     else if (cheDo === 'nhap') noiDung.innerHTML = 'Đang soạn tiếp bản nháp <strong>' + esc(bt.ma) + '</strong>. ' + luuY;
     else noiDung.innerHTML = luuY;
@@ -128,7 +136,10 @@
   var chonLinhVuc = $('rd-field');
   var editor = $('rd-desc');
 
-  chonLinhVuc.insertAdjacentHTML('beforeend', D.LINH_VUC.map(function (lv) {
+  var chiLinhVucCsdl = coMayChu && cheDo !== 'sua';
+  var LINH_VUC = D.LINH_VUC.filter(function (lv) { return !chiLinhVucCsdl || lv.tenCsdl; });
+
+  chonLinhVuc.insertAdjacentHTML('beforeend', LINH_VUC.map(function (lv) {
     return '<option value="' + lv.id + '">' + esc(lv.ten) + '</option>';
   }).join(''));
 
@@ -137,7 +148,9 @@
 
   // Thẻ gợi ý lĩnh vực: bấm để điền vào ô "Lĩnh vực chuyên môn chủ đạo"
   function veGoiYLinhVuc() {
-    var ds = LIEN_QUAN[chonLinhVuc.value] || LIEN_QUAN[''];
+    var ds = (LIEN_QUAN[chonLinhVuc.value] || LIEN_QUAN['']).filter(function (id) {
+      return LINH_VUC.some(function (lv) { return lv.id === id; });
+    });
     $('goi-y-linh-vuc').innerHTML = ds.map(function (id) {
       return '<button class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container font-label-sm text-label-sm text-on-surface-variant hover:bg-secondary-fixed hover:text-on-secondary-fixed transition-colors" type="button" data-chon-linh-vuc="' + id + '" title="Đặt làm lĩnh vực chủ đạo">' +
         '<span class="material-symbols-outlined text-[14px]">add</span>' + esc(D.tenLinhVuc(id, true)) + '</button>';
@@ -532,6 +545,7 @@
       var n = doDaiMoTa();
       if (n < 50) loi.moTa = 'Mô tả cần ít nhất 50 ký tự (hiện có ' + n + ').';
       else if (n > TOI_DA_MO_TA) loi.moTa = 'Mô tả vượt quá ' + TOI_DA_MO_TA + ' ký tự (hiện có ' + n + ').';
+      else if ((editor.textContent || '').indexOf('[CẦN ĐIỀN]') !== -1) loi.moTa = 'Hãy điền vào các chỗ [CẦN ĐIỀN] trong mô tả.';
     } else if (so === 2) {
       if (!bt.kyNang.length) loi.kyNang = 'Thêm ít nhất một kỹ năng / công nghệ.';
       if (!bt.doiTuong.length) loi.doiTuong = 'Chọn ít nhất một đối tượng.';
@@ -618,6 +632,168 @@
     return Math.round(dat / tong * 100);
   }
 
+  // ---------- Cột "Còn cần điền" ----------
+  var MUC_CAN_DIEN = {
+    tieuDe: 'Tiêu đề', loai: 'Loại hình', linhVuc: 'Lĩnh vực', moTa: 'Mô tả từ 50 ký tự',
+    kyNang: 'Kỹ năng', doiTuong: 'Đối tượng nhận', quyMoNhom: 'Quy mô nhóm', sanPham: 'Sản phẩm bàn giao',
+    nganSach: 'Ngân sách', hanNop: 'Hạn nhận proposal', thoiGian: 'Thời gian thực hiện', moc: 'Mốc nghiệm thu đủ 100%'
+  };
+  var henVe = null;
+
+  function veConThieu() {
+    docForm();
+    var tong = 0, dat = 0;
+    var html = [1, 2, 3].map(function (so) {
+      var loi = kiemTra(so);
+      var dong = TRUONG_THEO_BUOC[so].filter(function (t) { return MUC_CAN_DIEN[t]; }).map(function (t) {
+        tong++;
+        if (!loi[t]) dat++;
+        return '<li><button class="w-full flex items-center gap-2 py-0.5 text-left rounded hover:text-primary font-body-sm text-body-sm ' +
+          (loi[t] ? 'text-on-surface' : 'text-text-muted') + '" type="button" data-no-ripple data-toi="' + t + '" data-toi-buoc="' + so + '">' +
+          '<span class="material-symbols-outlined text-[16px] ' + (loi[t] ? 'text-outline' : 'text-tertiary-container') + '" aria-hidden="true">' +
+          (loi[t] ? 'radio_button_unchecked' : 'check_circle') + '</span>' +
+          '<span class="sr-only">' + (loi[t] ? 'Chưa xong: ' : 'Đã xong: ') + '</span>' + esc(MUC_CAN_DIEN[t]) + '</button></li>';
+      }).join('');
+      return '<div><p class="font-label-sm text-label-sm text-on-surface-variant mb-0.5">' + esc(TEN_BUOC[so - 1]) + '</p><ul>' + dong + '</ul></div>';
+    }).join('');
+    $('ds-con-thieu').innerHTML = html;
+    var phanTram = Math.round(dat / tong * 100);
+    $('phan-tram-xong').textContent = phanTram + '%';
+    $('thanh-tien-do').style.width = phanTram + '%';
+  }
+  function henVeConThieu() {
+    clearTimeout(henVe);
+    henVe = setTimeout(veConThieu, 150);
+  }
+  ['input', 'change', 'click', 'drop', 'keyup'].forEach(function (ev) { form.addEventListener(ev, henVeConThieu); });
+
+  $('ds-con-thieu').addEventListener('click', function (e) {
+    var nut = e.target.closest('[data-toi]');
+    if (!nut) return;
+    var truong = nut.getAttribute('data-toi');
+    var so = Number(nut.getAttribute('data-toi-buoc'));
+    docForm();
+    if (so !== buoc) denBuoc(so, true);
+    var dich = (O_NHAP_THEO_LOI[truong] && $(O_NHAP_THEO_LOI[truong])) || form.querySelector('[data-loi="' + truong + '"]');
+    if (truong === 'moTa') dich = editor;
+    var khung = dich.closest('fieldset') || dich.parentNode;
+    khung.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var oNhap = dich.matches('input, select, textarea, [contenteditable]') ? dich : khung.querySelector('input, button');
+    if (oNhap) oNhap.focus({ preventScroll: true });
+  });
+
+  // ---------- Trợ lý AI: gợi ý mô tả và kỹ năng từ tiêu đề + lĩnh vực ----------
+  var nutAi = $('nut-tro-ly-ai');
+  var moTaTruocAi = null;
+
+  // Ghi bằng textContent để nội dung AI sinh ra không chạy được mã; tô nổi chỗ [CẦN ĐIỀN]
+  function theCoChu(ten, chu) {
+    var el = document.createElement(ten);
+    String(chu).split(/(\[CẦN ĐIỀN\])/).forEach(function (phan) {
+      if (!phan) return;
+      if (phan !== '[CẦN ĐIỀN]') { el.appendChild(document.createTextNode(phan)); return; }
+      var danhDau = document.createElement('mark');
+      danhDau.textContent = phan;
+      el.appendChild(danhDau);
+    });
+    return el;
+  }
+  // Trình bày như "Hướng dẫn viết đề bài": tiêu đề mục in đậm, ý liệt kê thành danh sách
+  function dienMoTaAi(cacMuc) {
+    editor.textContent = '';
+    cacMuc.forEach(function (muc, i) {
+      var tieuDe = document.createElement('p');
+      tieuDe.appendChild(theCoChu('b', (i + 1) + '. ' + muc.title));
+      editor.appendChild(tieuDe);
+      if (!muc.list) {
+        muc.items.forEach(function (chu) { editor.appendChild(theCoChu('p', chu)); });
+        return;
+      }
+      var ds = document.createElement(muc.list === 'ol' ? 'ol' : 'ul');
+      muc.items.forEach(function (chu) { ds.appendChild(theCoChu('li', chu)); });
+      editor.appendChild(ds);
+    });
+  }
+  function hienDaiAi(hien) {
+    $('dai-ai').classList.toggle('hidden', !hien);
+    $('dai-ai').classList.toggle('flex', hien);
+  }
+  var hopAi = $('hop-tro-ly-ai');
+  var dangHoiAi = false;
+
+  function loiAi(chu) {
+    $('ai-loi').textContent = chu || '';
+    $('ai-loi').classList.toggle('hidden', !chu);
+  }
+  function dangChoAi(cho) {
+    dangHoiAi = cho;
+    $('ai-gui').disabled = cho;
+    $('ai-gui').querySelector('[data-chu]').textContent = cho ? 'Đang viết...' : 'Tạo mô tả';
+  }
+
+  // Mở form, lấy sẵn tiêu đề và lĩnh vực đang nhập
+  nutAi.addEventListener('click', function () {
+    if (!coMayChu) { D.thongBao('Trợ lý AI cần máy chủ: mở trang qua http://localhost:3000.', 'canh-bao'); return; }
+    $('ai-field').innerHTML = chonLinhVuc.innerHTML;
+    $('ai-field').value = chonLinhVuc.value;
+    $('ai-title').value = oTieuDe.value.trim();
+    loiAi('');
+    hopAi.showModal();
+  });
+  $('ai-dong').addEventListener('click', function () { hopAi.close(); });
+  // Sửa form thì bỏ dòng báo lỗi cũ
+  $('form-ai').addEventListener('input', function () { loiAi(''); });
+  $('form-ai').addEventListener('change', function () { loiAi(''); });
+
+  $('form-ai').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (dangHoiAi) return;
+    var tieuDe = $('ai-title').value.trim();
+    var linhVuc = $('ai-field').value;
+    if (tieuDe.length < 10) { loiAi('Tiêu đề cần ít nhất 10 ký tự.'); $('ai-title').focus(); return; }
+    if (!linhVuc) { loiAi('Chọn lĩnh vực.'); $('ai-field').focus(); return; }
+    if (!$('ai-nda').checked) { loiAi('Hãy tích ô xác nhận NDA.'); $('ai-nda').focus(); return; }
+    if (editor.textContent.trim() && !window.confirm('Thay mô tả đang có bằng bản AI gợi ý?')) return;
+    loiAi('');
+    dangChoAi(true);
+    docForm();
+    Api.goiYMoTa({ tieuDe: tieuDe, linhVuc: linhVuc }, $('ai-keywords').value.trim()).then(function (kq) {
+      dangChoAi(false);
+      // Người dùng đã đóng form trong lúc chờ thì không tự thay nội dung
+      if (!hopAi.open) return;
+      hopAi.close();
+      oTieuDe.value = tieuDe;
+      demTieuDe();
+      chonLinhVuc.value = linhVuc;
+      chonLinhVuc.dispatchEvent(new Event('change', { bubbles: true }));
+      moTaTruocAi = editor.innerHTML;
+      dienMoTaAi(kq.sections);
+      (kq.skills || []).forEach(function (k) {
+        var daCo = bt.kyNang.some(function (x) { return D.chuanHoa(x) === D.chuanHoa(k.name); });
+        if (!daCo && bt.kyNang.length < 10) bt.kyNang.push(k.name);
+      });
+      veKyNang();
+      demMoTa();
+      danhDauDaSua();
+      hienDaiAi(true);
+      veConThieu();
+      editor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, function (err) {
+      dangChoAi(false);
+      loiAi(err.status === 401 ? 'Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.'
+        : (err.status >= 500 && !err.code ? 'Trợ lý AI đang lỗi, bạn hãy nhập tay.' : err.message));
+    });
+  });
+  $('nut-hoan-tac-ai').addEventListener('click', function () {
+    if (moTaTruocAi === null) return;
+    editor.innerHTML = D.lamSachHtml(moTaTruocAi);
+    moTaTruocAi = null;
+    hienDaiAi(false);
+    demMoTa();
+    danhDauDaSua();
+    veConThieu();
+  });
+
   // ---------- Bước 4: xem lại ----------
   function dongXemLai(nhan, giaTri) {
     return '<div class="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-2"><dt class="font-label-md text-label-md text-text-muted">' + esc(nhan) +
@@ -665,15 +841,13 @@
       var so = i + 1;
       var dangO = so === buoc;
       var xong = so < buoc;
-      var vongTron = dangO ? 'bg-primary-container text-on-primary shadow-sm' : (xong ? 'bg-tertiary-container text-on-tertiary' : 'bg-surface-container-highest text-on-surface-variant');
-      return '<li><button class="relative w-full flex items-center gap-3.5 p-2 rounded-lg text-left transition-colors ' +
-        (dangO ? 'bg-surface-container-low/70' : 'hover:bg-surface-container-low/60' + (xong ? '' : ' opacity-60')) + '" type="button" data-den-buoc="' + so + '"' +
+      var vongTron = dangO ? 'bg-primary-container text-on-primary' : (xong ? 'bg-tertiary-container text-on-tertiary' : 'bg-surface-container-highest text-on-surface-variant');
+      return '<li><button class="w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-left transition-colors ' +
+        (dangO ? 'bg-brand-light-blue' : 'hover:bg-surface-container-low') + '" type="button" data-den-buoc="' + so + '"' +
         (dangO ? ' aria-current="step"' : '') + '>' +
-        '<span class="w-9 h-9 rounded-full ' + vongTron + ' font-label-md text-label-md flex items-center justify-center shrink-0">' +
-        (xong ? '<span class="material-symbols-outlined text-[18px]">check</span>' : so) + '</span>' +
-        '<span class="min-w-0 flex-1"><span class="font-label-sm text-label-sm ' + (dangO ? 'text-primary' : 'text-text-muted') + ' tracking-wider uppercase block">Bước ' + so + '</span>' +
-        '<span class="' + (dangO ? 'font-title-md text-title-md text-on-surface' : 'font-body-md text-body-md text-on-surface-variant') + ' block truncate">' + esc(ten) + '</span></span>' +
-        (dangO ? '<span class="absolute bottom-0 left-3 right-3 h-0.5 bg-primary-container rounded-full"></span>' : '') +
+        '<span class="w-6 h-6 rounded-full ' + vongTron + ' font-label-sm text-label-sm flex items-center justify-center shrink-0">' +
+        (xong ? '<span class="material-symbols-outlined text-[14px]">check</span>' : so) + '</span>' +
+        '<span class="min-w-0 truncate ' + (dangO ? 'font-label-md text-label-md text-primary' : 'font-body-md text-body-md text-on-surface-variant') + '">' + esc(ten) + '</span>' +
         '</button></li>';
     }).join('');
   }
@@ -776,25 +950,68 @@
         return;
       }
     }
-    var ban = ghi('cho-duyet');
-    if (!ban) { D.thongBao('Không lưu được: trình duyệt đang chặn lưu dữ liệu cục bộ.', 'loi'); return; }
+    if (coMayChu && cheDo !== 'sua') guiLenMayChu();
+    else guiCucBo();
+  });
+
+  function hienKetQua(tieuDe, htmlNoiDung, ma, chuLuu) {
     daSua = false;
     daGui = true;
     var kq = $('ket-qua-gui');
-    kq.querySelector('[data-tieu-de]').textContent = cheDo === 'sua' ? 'Đã gửi duyệt lại' : 'Đã gửi duyệt';
-    kq.querySelector('[data-noi-dung]').innerHTML = (cheDo === 'sua'
-      ? 'Bài toán <strong>' + esc(ban.ma) + '</strong> đã được cập nhật, gắn nhãn <strong>Đã sửa</strong> và quay về <strong>Chờ Admin duyệt</strong>.'
-      : 'Bài toán <strong>' + esc(ban.ma) + '</strong> đã chuyển sang trạng thái <strong>Chờ Admin duyệt</strong>.') +
-      ' Đây là bản demo: dữ liệu chỉ lưu tạm trên trình duyệt này, <strong>chưa gửi lên máy chủ</strong> vì chưa có API bài toán R&amp;D.';
-    kq.querySelector('[data-link-chi-tiet]').href = '15_chi-tiet-bai-toan.html?ma=' + encodeURIComponent(ban.ma);
+    kq.querySelector('[data-tieu-de]').textContent = tieuDe;
+    kq.querySelector('[data-noi-dung]').innerHTML = htmlNoiDung;
+    var link = kq.querySelector('[data-link-chi-tiet]');
+    if (ma) link.href = '15_chi-tiet-bai-toan.html?ma=' + encodeURIComponent(ma);
+    else link.classList.add('hidden');
     form.hidden = true;
     $('khung-stepper').hidden = true;
+    $('cot-tien-do').classList.add('hidden');
     kq.classList.remove('hidden');
     kq.classList.add('flex');
-    capNhatHuyHieuLuu('Đã lưu tạm lúc ' + gioPhut() + ' (trình duyệt)', 'bg-tertiary-fixed-dim');
+    capNhatHuyHieuLuu(chuLuu, 'bg-tertiary-fixed-dim');
     kq.scrollIntoView({ behavior: 'smooth', block: 'center' });
     kq.focus({ preventScroll: true });
-  });
+  }
+
+  function guiCucBo() {
+    var ban = ghi('cho-duyet');
+    if (!ban) { D.thongBao('Không lưu được: trình duyệt đang chặn lưu dữ liệu cục bộ.', 'loi'); return; }
+    hienKetQua(cheDo === 'sua' ? 'Đã lưu thay đổi trên trình duyệt' : 'Đã lưu trên trình duyệt',
+      (cheDo === 'sua'
+        ? 'Bài toán <strong>' + esc(ban.ma) + '</strong> được cập nhật, gắn nhãn <strong>Đã sửa</strong> và chuyển về chờ duyệt.'
+        : 'Bài toán <strong>' + esc(ban.ma) + '</strong> ở trạng thái chờ duyệt.') +
+      ' Dữ liệu <strong>chưa gửi lên máy chủ</strong>.', ban.ma, 'Đã lưu tạm lúc ' + gioPhut() + ' (trình duyệt)');
+  }
+
+  var dangGui = false;
+  function khoaNutGui(khoa) {
+    dangGui = khoa;
+    $('nut-gui').disabled = khoa;
+    $('nut-gui').classList.toggle('opacity-60', khoa);
+    $('nut-gui').querySelector('[data-chu]').textContent = khoa ? 'Đang gửi...' : 'Gửi duyệt';
+  }
+
+  function guiLenMayChu() {
+    if (dangGui) return;
+    khoaNutGui(true);
+    Api.gui(bt).then(function (kq) {
+      var maNhap = bt.ma;
+      var coTep = bt.tepDinhKem.length > 0;
+      // Giữ một bản trên trình duyệt vì DN-04 / DN-15 chưa đọc bài toán từ máy chủ
+      bt.ma = kq.code;
+      var ban = ghi('cho-duyet');
+      if (maNhap && maNhap !== kq.code) D.xoa(maNhap);
+      hienKetQua('Đã gửi duyệt',
+        'Bài toán <strong>' + esc(kq.code) + '</strong> đã lưu lên máy chủ, đang chờ Admin duyệt.' +
+        (coTep ? ' <strong>Tệp đính kèm chưa được tải lên</strong> vì hệ thống chưa hỗ trợ.' : ''),
+        ban ? kq.code : null, 'Đã gửi lúc ' + gioPhut());
+    }, function (err) {
+      khoaNutGui(false);
+      if (Api.chuaCoApi(err)) { guiCucBo(); return; }
+      D.thongBao(err.status === 401 ? 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại ở tab khác rồi gửi lại.'
+        : 'Chưa gửi được: ' + err.message, 'loi');
+    });
+  }
 
   $('nut-huy').addEventListener('click', function () {
     if (daSua && !window.confirm('Bỏ các thay đổi chưa lưu?')) return;
@@ -814,8 +1031,9 @@
   // ---------- Bắt đầu ----------
   dienForm();
   daSua = false;
+  veConThieu();
   if (thamSo.get('mau') && cheDo === 'moi') {
-    D.thongBao('Đã điền khung mô tả theo Biểu mẫu đề bài. Thay các dấu "..." bằng nội dung của doanh nghiệp.');
+    D.thongBao('Đã điền khung mô tả theo Hướng dẫn viết đề bài. Thay các dấu "..." bằng nội dung của doanh nghiệp.');
   }
   var buocUrl = Number((window.location.hash.match(/^#buoc-(\d)$/) || [])[1]);
   denBuoc(1, true);

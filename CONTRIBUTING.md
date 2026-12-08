@@ -160,6 +160,7 @@ Khởi động lại máy chủ trước mỗi lần chạy. `test:public` chỉ
 | `npm run test:public` | API công khai |
 | `npm run test:sv-rd` | Bài toán R&D phía SV (cần `TEST_STUDENT_ID=9101`) |
 | `npm run test:auth` | Đăng nhập và phân quyền; **tạm đổi mật khẩu SV 9102**, báo nhóm trước khi chạy |
+| `npm run test:dn-bai-toan` | Đăng bài toán DN-05 (cần migration 016, `seed_auth.sql`); tạo bài tạm của DN 9501 tiêu đề `[TEST-AUTO] DN05…` |
 | `npm run test:team-join` | Duyệt đơn xin vào nhóm (cần migration 009, `seed_auth.sql`); tạo nhóm tạm `9490`, sửa tạm hồ sơ SV 9601 |
 | `npm run test:advisors` | Danh bạ GV và yêu cầu cố vấn SV-08 (cần migration 014, `seed_auth.sql`); tạo GV tạm `9441`–`9446`, nhóm `9450`–`9452`, tài nguyên `9450` |
 | `npm run test:lab-topics` | Tìm kiếm / lọc đề tài Lab SV-07 (`seed_auth.sql`); tạo đề tài tạm `9031`–`9038` |

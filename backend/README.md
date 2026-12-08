@@ -37,6 +37,7 @@ backend/
 │   │   └── 09-13-bai-toan-rd/         # bai-toan-rd.* – /api/student-rd-problems
 │   └── dn/
 │       ├── 01-ban-lam-viec/           # ban-lam-viec.* – /api/business-dashboard
+│       ├── 05-dang-bai-toan/          # bai-toan.*, kiem-tra.js – /api/business-problems
 │       ├── 08-hop-thu-ket-noi/        # hop-thu.* – /api/business-inbox
 │       └── 09-16-dam-phan/            # dam-phan.* – /api/business-negotiations
 ├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:advisors, seed:dn-files
@@ -44,7 +45,8 @@ backend/
 └── package.json
 ```
 
-Chưa có backend: các màn SV khác, DN 02–07 và 10–15 (DN-04/05/14/15 đang lưu tạm ở trình duyệt), toàn bộ GV và Admin.
+Chưa có backend: các màn SV khác, DN 02–04, 06, 07 và 10–15, toàn bộ GV và Admin. DN-05 đã gọi API khi gửi duyệt bài mới
+(DN-04/14/15, bản nháp và sửa bài vẫn lưu tạm ở trình duyệt).
 Thư mục của vai trò / màn hình chỉ tạo khi có code.
 
 **Thêm chức năng mới:** tạo `src/<vai trò>/<số>-<tên-màn>/<chức-năng>.routes.js` và `.service.js`,
@@ -142,6 +144,11 @@ npm start                # http://localhost:3000   (npm run dev: tự khởi đ�
 | `DELETE` | `/api/student-teams/:teamId/avatar` | Xóa ảnh nhóm → 204 (chưa có ảnh vẫn 204) |
 | `GET` | `/api/student-teams/profile-options` | Lựa chọn cho biểu mẫu: `{ faculties, fields, skills }` |
 | `GET` | `/api/student-cv/pdf` | Tải CV dạng tệp PDF A4, giống bản xem trước (cùng quy tắc ẩn / riêng tư) → 200 `application/pdf`; đang tạo quá nhiều tệp → 429 `PDF_BUSY`; máy chủ thiếu thư viện hoặc trình duyệt → 503 `PDF_UNAVAILABLE` |
+| `GET` | `/api/business-problems/options` | DN-05: lĩnh vực cho biểu mẫu `{ fields: [{ fieldId, name }] }` |
+| `POST` | `/api/business-problems/ai-description` | Trợ lý AI (Gemini): `{ title 10–150, fieldId, keywords? ≤ 200, ndaConfirmed: true }` → 200 `{ sections: [{ title, list, items }] (5 mục theo DN-14), description, skillIds, skills, aiGenerated }`; 400 `INVALID_INPUT` / `NDA_CONFIRM_REQUIRED` / `FIELD_NOT_FOUND`; 403 `BUSINESS_NOT_VERIFIED`; 422 `AI_REFUSED`; 429 `AI_RATE_LIMIT` (10/giờ, 30/ngày); 502 `AI_FAILED` / `AI_TRUNCATED` / `AI_BAD_OUTPUT`; 503 `AI_UNAVAILABLE` (chưa có `GEMINI_API_KEY`). Cần migration 017 |
+| `POST` | `/api/business-problems/import/preview` | Đăng hàng loạt, bước 1: thân là tệp `.xlsx` theo biểu mẫu (≤ 5 MB, ≤ 20 bài), header `X-Nda-Confirmed: true` → 200 `{ total, valid, invalid, aiError, rows }`, không ghi bài nào. 400 `INVALID_FILE` / `BATCH_SIZE` / `NDA_CONFIRM_REQUIRED`; 403 `BUSINESS_NOT_VERIFIED`; 429 `AI_RATE_LIMIT` (5 lần/24 giờ). Cần migration 017 |
+| `POST` | `/api/business-problems/import/confirm` | Bước 2: `{ batchKey, items, confirmed: true }` → 201 `{ created }`; cả lô trong một transaction; 409 `BATCH_DUPLICATE`. Cần migration 018 |
+| `POST` | `/api/business-problems` | DN-05 đăng bài toán, gửi duyệt: `{ title 10–150, problemType: Open_Call|Lab_Collaboration|Sponsored, fieldId, requirement (HTML, 50–3000 ký tự chữ), skills (1–10 tên), acceptedPartners (Student|Team|Lab), teamSizeMin/Max 1–20, trlLevel? 1–9, deliverables, selectionCriteria? ≤ 1000, ndaRequired?, budgetNegotiable: true hoặc budgetMin + budgetMax (triệu VNĐ, 1–100000), deadline (sau hôm nay), startDate? (≥ deadline), durationWeeks 1–104, workMode: Onsite|At_UIT|Remote|Hybrid, location? ≤ 150, milestones (1–8 `{ name, week, percent }`, tổng 100), confirmed: true }` → 201 `{ problemId, code, status: "Pending_Approval" }`; 400 `INVALID_INPUT` / `FIELD_NOT_FOUND`; 404 `BUSINESS_NOT_FOUND`. Còn `[CẦN ĐIỀN]` thì 400. Tiền lưu bằng VNĐ. Cần migration 016 |
 | `GET` | `/api/student-rd-problems` | Bài toán R&D đã được duyệt công khai (Open / In_Progress) cho SV-09: `{ problems: [{ id, code, title, summary, type, fieldName, status, isOpen, funding, fundingMin, deadline, acceptedPartners, skills, business, saved, myProposal, fitScore }], saved: [problemId] }` |
 | `GET` | `/api/student-rd-problems/:code` | Chi tiết cho SV-13 (thêm mô tả, quy mô nhóm, TRL, sản phẩm, NDA, mốc, tệp đề bài, proposal của tôi, nhóm & GV để chọn) → 200; chưa công khai / không có → 404 `PROBLEM_NOT_FOUND` |
 | `PUT` / `DELETE` | `/api/student-rd-problems/:code/saved` | Lưu → 200 `{ saved: true }` (lưu lại vẫn 200) / bỏ lưu → 204; 404 |
