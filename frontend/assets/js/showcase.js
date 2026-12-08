@@ -172,12 +172,15 @@
     var leftTeam = item.ineligibleReason === 'NOT_MEMBER';
     // Chưa công khai: chủ hồ sơ vẫn thấy mục (làm mờ) để không tưởng nó đã biến mất
     var notPublic = item.ineligibleReason === 'NOT_PUBLISHED';
-    var badge = leftTeam ? 'Đã rời nhóm' : notPublic ? 'Chưa công khai' : 'Không còn đủ điều kiện';
+    var beforeJoin = item.ineligibleReason === 'BEFORE_JOIN';
+    var badge = leftTeam ? 'Đã rời nhóm' : notPublic ? 'Chưa công khai' : beforeJoin ? 'Công bố trước khi bạn vào nhóm' : 'Không còn đủ điều kiện';
     var reasonText = leftTeam
       ? 'Bạn không còn trong nhóm sở hữu công trình này nên không được ghi sở hữu hay tác quyền trên hồ sơ và CV. Bạn chỉ có thể gỡ mục này.'
       : notPublic
         ? 'Công trình này chưa được công khai nên không hiện trên CV. Khi được công bố, mục này tự hiện lại.'
-        : 'Công trình này không có phiếu thẩm định đạt nên không được đưa lên CV.';
+        : beforeJoin
+          ? 'Nhóm công bố công trình này trước khi bạn vào nhóm nên không đưa lên CV của bạn được. Bạn chỉ có thể gỡ mục này.'
+          : 'Công trình này không có phiếu thẩm định đạt nên không được đưa lên CV.';
 
     var el = h('article', 'rounded-lg bg-white p-4 sm:p-5 border shadow-xs flex items-start gap-3 ' + (item.isShownOnCv && item.eligible ? 'border-[#E1E5EA]' : 'border-dashed border-slate-300') + (notPublic ? ' opacity-70' : ''), [
       h('div', 'flex flex-col items-center gap-1 shrink-0', [
@@ -194,7 +197,7 @@
               : h('span', 'px-2.5 py-0.5 rounded-xl bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-200', [badge]),
             item.trlLevel && h('span', 'px-1.5 py-0.5 rounded-sm bg-[#1F4E78] text-white font-mono text-xs font-medium', ['TRL ' + item.trlLevel])
           ]),
-          !leftTeam && toggle
+          !leftTeam && !beforeJoin && toggle
         ]),
         h('h3', 'text-base font-semibold text-[#1F4E78] break-words', [item.title]),
         item.role && h('p', 'text-xs font-medium text-[#1A1A1A] mt-0.5 break-words', [item.role]),
