@@ -193,8 +193,13 @@ export async function dangXuat(token) {
 // ---------- Quên mật khẩu ----------
 const guiGanNhat = new Map(); // email → lúc gửi (cả email không có tài khoản, để trả lời giống nhau)
 
-// "Gửi" mã: chưa có dịch vụ email (TBD) nên ghi ra log máy chủ
+// "Gửi" mã: chưa có dịch vụ email (TBD) nên ghi ra log máy chủ.
+// shortcut: NODE_ENV=production thì không in mã (ai đọc log cũng đặt lại được mật khẩu), nên quên mật khẩu không dùng được; nối dịch vụ email trước khi triển khai thật.
 function guiEmailMa(email, ma) {
+  if (process.env.NODE_ENV === 'production') {
+    console.warn('[Quên mật khẩu] Chưa có dịch vụ email: không gửi được mã xác thực (production không in mã ra log).');
+    return;
+  }
   console.log(`[Quên mật khẩu] Mã xác thực cho ${email}: ${ma} (hiệu lực 10 phút; chưa có dịch vụ email nên in ra log)`);
 }
 

@@ -6,7 +6,7 @@
 //           | 404 TEAM_NOT_FOUND / LECTURER_NOT_FOUND
 //           | 409 TEAM_INACTIVE / TEAM_HAS_ADVISOR / NOT_ACCEPTING / LECTURER_FULL / ALREADY_REQUESTED / REQUEST_LIMIT
 //   POST   /api/advisor-requests/:id/withdraw          -> 200 | 403 | 404 | 409 REQUEST_NOT_PENDING
-//   PUT    /api/advisor-requests/:id/files  (thân là PDF ≤ 5 MB, tên tệp ở header X-File-Name dạng encodeURIComponent)
+//   PUT    /api/advisor-requests/:id/files  (thân là PDF ≤ 25 MB, tên tệp ở header X-File-Name dạng encodeURIComponent)
 //          -> 201 { fileId, name, sizeKb } | 400 | 403 | 404 | 409 REQUEST_NOT_PENDING / FILE_LIMIT | 413 | 415
 //   DELETE /api/advisor-requests/:id/files/:fileId     -> 204 | 403 | 404 | 409
 //   GET    /api/advisor-requests/:id/files/:fileId     -> 302 liên kết ký 60 giây | 404

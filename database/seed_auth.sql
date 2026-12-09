@@ -61,8 +61,8 @@ ON CONFLICT (admin_id) DO UPDATE SET full_name = EXCLUDED.full_name, department 
 -- 4. Hai SV cho ca lỗi: chưa xác thực email (9103), bị khóa (9104)
 INSERT INTO account (account_id, email, password_hash, role, is_active, email_verified_at, terms_accepted_at)
 VALUES
-    (9103, '23529103@gm.uit.edu.vn', NULL, 'Student', true,  NULL,  now()),
-    (9104, '23529104@gm.uit.edu.vn', NULL, 'Student', false, now(), now())
+    (9103, '23529103@gm.uit.edu.vn', '!', 'Student', true,  NULL,  now()),
+    (9104, '23529104@gm.uit.edu.vn', '!', 'Student', false, now(), now())
 ON CONFLICT (account_id) DO UPDATE SET email = EXCLUDED.email, role = EXCLUDED.role,
     is_active = EXCLUDED.is_active, email_verified_at = EXCLUDED.email_verified_at;
 INSERT INTO student_profile (student_id, full_name, student_code, major_id, class_name, cohort, enrollment_year)

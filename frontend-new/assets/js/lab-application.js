@@ -97,8 +97,8 @@
       // R2: đơn đã tồn tại -> nút cũng chuyển sang "Đã ứng tuyển"
       setButtonState(button, 'applied');
       showResult('warning', body.message);
-    } else if (body.code === 'TOPIC_FULL') {
-      // R3
+    } else if (body.code === 'TOPIC_FULL' || body.code === 'TOPIC_CLOSED') {
+      // R3 hoặc đề tài đã ngừng nhận đơn
       setButtonState(button, 'idle');
       showResult('warning', body.message);
     } else {

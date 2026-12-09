@@ -55,7 +55,7 @@ test('TC-18 R3 giá trị biên: Accepted = slots → 409 TOPIC_FULL, không ghi
 test('TC-19 đoán lỗi: đề tài đã đóng (Closed) không được nhận đơn mới', async () => {
   await taoDeTai(9045, { status: 'Closed' });
   const r = await ungTuyen(9045);
-  assert.equal(r.status, 409, `máy chủ trả ${r.status} ${JSON.stringify(r.data)}`);
+  assert.deepEqual([r.status, r.data.code], [409, 'TOPIC_CLOSED'], `máy chủ trả ${r.status} ${JSON.stringify(r.data)}`);
   assert.equal((await soDon(9045, SV_A.id)).length, 0);
 });
 

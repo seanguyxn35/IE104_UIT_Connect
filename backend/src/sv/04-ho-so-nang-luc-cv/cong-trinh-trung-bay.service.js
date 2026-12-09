@@ -3,7 +3,8 @@
 //   1. Thuộc về SV: của nhóm SV ĐANG là thành viên, hoặc tài nguyên cá nhân do SV tạo (xem resourceOwnership.js).
 //      SV đã rời nhóm không được ghi sở hữu / tác quyền trên hồ sơ, kể cả khi là người tạo; VÀ
 //   2. Đã CÔNG KHAI: trạng thái Published VÀ có phiếu thẩm định 'Approved' (academic_review_log).
-//      'Approved' nghĩa là đạt nhưng không cho công bố, nên KHÔNG được ghim và không lên CV (CV là nơi người ngoài xem).
+//      'Approved' nghĩa là đạt nhưng không cho công bố, nên KHÔNG được ghim và không lên CV (CV là nơi người ngoài xem); VÀ
+//   3. Công trình nhóm phải công bố TỪ NGÀY SV vào nhóm trở đi: thành viên vào sau không ghim công trình nhóm làm trước đó.
 // Điều kiện được kiểm tra lại mỗi lần đọc: rời nhóm, tài nguyên bị ẩn / yêu cầu sửa thì không còn lên CV.
 // Dòng trưng bày không bị xóa, nên vào lại nhóm thì lựa chọn cũ có hiệu lực trở lại.
 import { supabase } from '../../db.js';
@@ -33,6 +34,13 @@ function appraisalOf(resource) {
     .filter((log) => log.decision === 'Approved')
     .sort((a, b) => b.review_date.localeCompare(a.review_date));
   return approved[0] ?? null;
+}
+
+// Công trình nhóm công bố trước ngày SV vào nhóm (published_at trống: không biết ngày, coi như không chặn)
+function publishedBeforeJoin(resource, teams) {
+  if (resource.owner_team_id === null || !resource.published_at) return false;
+  const joinedAt = teams.find((t) => t.teamId === resource.owner_team_id)?.joinedAt;
+  return Boolean(joinedAt) && resource.published_at.slice(0, 10) < joinedAt;
 }
 
 function toResourceDto(resource) {
@@ -81,6 +89,7 @@ function toItemDto(row, studentId, teams) {
   let reason = null;
   if (resource.status !== PUBLIC_STATUS) reason = 'NOT_PUBLISHED';
   else if (!appraisalOf(resource)) reason = 'NOT_REVIEWED';
+  else if (publishedBeforeJoin(resource, teams)) reason = 'BEFORE_JOIN';
   return {
     ...toResourceDto(resource),
     role: row.role_in_project,
@@ -130,7 +139,8 @@ export async function listAvailable(studentId) {
     supabase.from(TABLE).select('resource_id').eq('student_id', studentId).then(check),
   ]);
   const chosenIds = new Set(chosen.map((c) => c.resource_id));
-  return resources.filter((r) => !chosenIds.has(r.resource_id) && appraisalOf(r)).map(toResourceDto);
+  return resources.filter((r) => !chosenIds.has(r.resource_id) && appraisalOf(r) && !publishedBeforeJoin(r, teams))
+    .map(toResourceDto);
 }
 
 async function readItem(studentId, resourceId) {
@@ -157,6 +167,9 @@ export async function addToShowcase(studentId, { resourceId, role, highlights, i
   }
   if (!appraisalOf(resource)) {
     throw new AppError(409, 'NOT_REVIEWED', 'Chỉ trưng bày được công trình đã được giảng viên thẩm định đạt.');
+  }
+  if (publishedBeforeJoin(resource, teams)) {
+    throw new AppError(409, 'BEFORE_JOIN', 'Công trình này được nhóm công bố trước khi bạn vào nhóm nên không đưa lên hồ sơ của bạn được.');
   }
 
   const last = check(await supabase.from(TABLE).select('display_order').eq('student_id', studentId)

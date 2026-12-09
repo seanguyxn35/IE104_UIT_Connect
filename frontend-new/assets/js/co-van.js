@@ -2,7 +2,7 @@
 // - Có máy chủ: GET /api/advisors, GET /api/advisors/:id, GET|POST /api/advisor-requests,
 //   POST .../:id/withdraw, PUT|DELETE|GET .../:id/files (hợp đồng ở đầu backend/src/sv/08-co-van/*.routes.js).
 // - Quy tắc (máy chủ quyết định, giao diện chỉ hiển thị): theo nhóm chỉ Leader gửi; GV phải đang nhận và còn suất;
-//   mỗi nhóm / SV một yêu cầu chờ cho mỗi GV, tối đa 3 yêu cầu chờ; PDF ≤ 5 MB, tối đa 3 tệp.
+//   mỗi nhóm / SV một yêu cầu chờ cho mỗi GV, tối đa 3 yêu cầu chờ; PDF ≤ 25 MB, tối đa 3 tệp.
 // - Bộ lọc ghi lên địa chỉ trang (?q=&faculty=&field=&accepting=1&sort=&page=).
 // - Không có máy chủ (file://, GitHub Pages): lọc trên thẻ mẫu, popup hiện dữ liệu mẫu, bấm gửi chỉ báo "chưa gửi".
 // Mọi nội dung lấy từ dữ liệu đều gán bằng textContent, không ghép chuỗi HTML.
@@ -550,7 +550,7 @@
   }
   fileInput.addEventListener('change', function () {
     var maxFiles = requestsData ? requestsData.maxFiles : 3;
-    var maxBytes = requestsData ? requestsData.maxFileBytes : 5 * 1048576;
+    var maxBytes = requestsData ? requestsData.maxFileBytes : 25 * 1048576;
     var problems = [];
     Array.prototype.forEach.call(fileInput.files, function (f) {
       if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') problems.push(f.name + ': chỉ nhận PDF');
