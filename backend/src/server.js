@@ -36,6 +36,7 @@ import { napPhien, chiChoVaiTro } from './shared/authMiddleware.js';
 
 const app = express();
 const frontendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend');
+const frontendNewDir = path.resolve(frontendDir, '../frontend-new');
 
 app.use('/api/business-problems/import/confirm', express.json({ limit: '1mb' }));
 app.use(express.json());
@@ -87,6 +88,10 @@ app.use('/api', (req, res) => {
   res.status(404).json({ code: 'NOT_FOUND', message: 'API không tồn tại.' });
 });
 
+// Luồng SV dùng giao diện mới ở frontend-new/ (trang SV + assets); trang khác vẫn lấy từ frontend/.
+// assets của frontend-new chỉ khác frontend/ ở các file JS riêng của SV.
+app.use('/pages/sv', express.static(path.join(frontendNewDir, 'pages/sv')));
+app.use('/assets', express.static(path.join(frontendNewDir, 'assets')));
 app.use(express.static(frontendDir));
 
 // Bộ xử lý lỗi chung: mọi lỗi đều trả về dạng { code, message }

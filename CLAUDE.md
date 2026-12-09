@@ -105,6 +105,7 @@ prototyp@/                 (chủ sở hữu từng thư mục: TBD)
 ## 5. Kiến trúc backend
 
 - `server.js` phục vụ cả API (`/api/...`) và thư mục `frontend/` trên cùng cổng, nên không vướng CORS.
+  - Riêng `/pages/sv/` và `/assets/` lấy từ `frontend-new/` (giao diện đã unslop, 09/12/2026); sửa trang SV và JS của SV ở `frontend-new/`. GitHub Pages vẫn đưa `frontend/` (SV giao diện cũ).
 - Thư mục theo **vai trò → màn hình → chức năng**: `src/<sv|dn|gv|admin>/<số>-<tên-màn>/<chức-năng>.routes.js` + `.service.js` (sơ đồ đầy đủ ở `backend/README.md`). Đăng nhập ở `auth/`, API khách ở `public/`, code dùng chung ở `shared/` (`authMiddleware`, `errors`, `validation`, `resourceOwnership`, `rdFiles`).
 - Tách lớp: `*.routes.js` kiểm tra đầu vào → `*.service.js` nghiệp vụ + truy vấn Supabase. Không truy vấn CSDL trong route. Được import service của màn khác, không import route của màn khác.
 - Lỗi: ném `AppError(status, code, message)`; trả về luôn có dạng `{ code, message }`.
