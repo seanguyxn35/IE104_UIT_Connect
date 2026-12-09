@@ -180,9 +180,13 @@
 <span class="material-symbols-outlined text-[20px]">add_circle</span>
           Đăng bài toán mới
         </button>
+<button class="h-11 px-space-md rounded-full bg-white/10 hover:bg-white/20 text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs backdrop-blur-xs transition-colors" type="button" id="nut-nhap-excel" aria-haspopup="dialog">
+<span class="material-symbols-outlined text-[18px]">table</span>
+          Đăng nhiều bài từ Excel
+        </button>
 <button class="h-11 px-space-md rounded-full bg-white/10 hover:bg-white/20 text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs backdrop-blur-xs transition-colors" type="button" data-href="14_bieu-mau-de-bai.html">
 <span class="material-symbols-outlined text-[18px]">description</span>
-          Biểu mẫu đề bài
+          Hướng dẫn viết đề bài
         </button>
 </div>
 </div>
@@ -388,6 +392,28 @@
 </div>
 </div>
 </div>
+<!-- Bọc trong div: quy tắc main>:last-child xóa margin dưới làm hộp thoại dính đáy màn hình -->
+<div><dialog class="m-auto rounded-xl p-0 w-[min(640px,calc(100vw-32px))] shadow-xl backdrop:bg-slate-900/40" id="hop-nhap-excel" aria-labelledby="tieu-de-excel">
+<div class="p-5 space-y-3">
+<h2 class="font-headline-sm text-headline-sm text-primary" id="tieu-de-excel">Đăng nhiều bài toán từ Excel</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Tải file biểu mẫu về, điền tối đa 20 bài rồi tải lên. Bạn xem trước rồi mới xác nhận đăng.</p>
+<label class="flex items-start gap-2 font-body-sm text-body-sm text-on-surface cursor-pointer">
+<input class="mt-0.5 w-4 h-4 rounded text-primary focus:ring-primary" id="excel-nda" type="checkbox"/>
+<span>Tôi xác nhận nội dung trong tệp không thuộc diện bảo mật theo NDA. Ô viết khác mẫu (lĩnh vực, tiền, ngày) có thể được gửi tới Google Gemini.</span>
+</label>
+<input class="hidden" id="excel-tep" type="file" accept=".xlsx"/>
+<p class="hidden" id="excel-thong-bao" role="status"></p>
+<ul class="space-y-2 max-h-[40vh] overflow-y-auto" id="excel-bang"></ul>
+<div class="flex flex-wrap items-center justify-end gap-2 pt-2">
+<button class="h-10 px-4 rounded-lg text-on-surface-variant hover:bg-surface-container font-label-md text-label-md" type="button" id="excel-dong">Đóng</button>
+<a class="h-10 px-4 rounded-lg bg-primary-container hover:bg-brand-navy-dark text-on-primary font-label-md text-label-md inline-flex items-center gap-1.5" href="../../assets/mau/mau-nhap-bai-toan.xlsx" download>
+<span class="material-symbols-outlined text-[18px]">download</span>Tải file biểu mẫu về
+</a>
+<button class="h-10 px-4 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md disabled:opacity-60" type="button" id="excel-tai-len">Tải file biểu mẫu lên</button>
+<button class="hidden h-10 px-4 rounded-lg bg-tertiary-container text-on-tertiary font-label-md text-label-md disabled:opacity-60" type="button" id="excel-xac-nhan"></button>
+</div>
+</div>
+</dialog></div>
 <!-- ===== HẾT NỘI DUNG TRANG ===== -->
 </main>
 <!-- FOOTER -->
@@ -510,6 +536,8 @@
 </div>
 <script src="../../assets/js/dn-bai-toan-data.js"></script>
 <script src="../../assets/js/dn-bai-toan-list.js"></script>
+<script src="../../assets/js/dn-api.js"></script>
+<script src="../../assets/js/dn-nhap-excel.js"></script>
 <script src="../../assets/js/app-shell.js"></script>
 <script src="../../assets/js/ux-effects.js"></script>
 </body>

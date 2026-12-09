@@ -73,7 +73,21 @@ Trang chính: `http://localhost:3000/` (trang tổng quan công khai). Lối và
 - Đăng nhập xong, trang đích theo **vai trò của tài khoản do máy chủ trả về**, không theo tham số `?role=`.
   Tham số `?role=gv` / `?role=dn` trên các màn `pages/auth/` chỉ dùng cho giao diện (không có tham số = sinh viên).
 - Đăng nhập (auth/01, auth/02) và quên mật khẩu đã gọi API; màn đăng ký vẫn là giả lập.
-- Tài khoản thử: xem [CONTRIBUTING.md](CONTRIBUTING.md) mục 1.
+
+## Tài khoản thử
+
+Mật khẩu chung: `MatKhau@123`. Đây là dữ liệu giả, chỉ dùng được khi chạy máy chủ trên máy (`npm start`)
+với khóa Supabase của nhóm trong `backend/.env`.
+
+| Vai trò | Email | Đăng nhập tại | Ghi chú |
+|---|---|---|---|
+| Sinh viên | `23529101@gm.uit.edu.vn` | `http://localhost:3000/SV.html` (UIT SSO) | |
+| Sinh viên | `23529102@gm.uit.edu.vn` | `http://localhost:3000/SV.html` (UIT SSO) | Dùng để thử "Đề tài của tôi" |
+| Giảng viên | `test.gv@uit.edu.vn` | `http://localhost:3000/GV.html` (UIT SSO) | Trang giảng viên còn dữ liệu tĩnh |
+| Doanh nghiệp | `test.dn@vtech-global.example` | `http://localhost:3000/DN.html` (email và mật khẩu) | V-Tech Global, **chưa xác minh** |
+| Doanh nghiệp | `test.dn9525@rd-partner.example` | `http://localhost:3000/DN.html` (email và mật khẩu) | **Đã xác minh**: dùng để thử Trợ lý AI (cần `GEMINI_API_KEY` trong `.env`) và đăng bài từ Excel |
+
+Không đổi mật khẩu các tài khoản này vì cả nhóm dùng chung một CSDL.
 
 Kiểm thử API (máy chủ đang chạy, chạy ở terminal khác trong `backend/`): `npm run test:public`,
 `npm run test:sv-rd`, `npm run test:auth`. Đọc [CONTRIBUTING.md](CONTRIBUTING.md) mục 6 trước khi chạy,

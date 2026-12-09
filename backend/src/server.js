@@ -29,6 +29,7 @@ import { businessInboxRouter } from './dn/08-hop-thu-ket-noi/hop-thu.routes.js';
 import { businessNegotiationsRouter } from './dn/09-16-dam-phan/dam-phan.routes.js';
 import { businessDashboardRouter } from './dn/01-ban-lam-viec/ban-lam-viec.routes.js';
 import { studentRdProblemsRouter } from './sv/09-13-bai-toan-rd/bai-toan-rd.routes.js';
+import { businessProblemsRouter } from './dn/05-dang-bai-toan/bai-toan.routes.js';
 import { authRouter } from './auth/auth.routes.js';
 import { publicRouter } from './public/public.routes.js';
 import { napPhien, chiChoVaiTro } from './shared/authMiddleware.js';
@@ -36,6 +37,7 @@ import { napPhien, chiChoVaiTro } from './shared/authMiddleware.js';
 const app = express();
 const frontendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend');
 
+app.use('/api/business-problems/import/confirm', express.json({ limit: '1mb' }));
 app.use(express.json());
 
 // Ghi log mỗi yêu cầu API (đối chiếu với tab Network khi kiểm thử). Không ghi mật khẩu, mã xác thực, token.
@@ -76,6 +78,7 @@ app.use('/api/student-projects', chiSv, studentProjectsRouter);
 app.use('/api/student-teams', chiSv, teamProfileRouter, teamAvatarRouter, teamInviteRouter, teamMemberRouter,
   teamRecruitmentRouter, teamPortfolioRouter, studentTeamsRouter);
 app.use('/api/student-invitations', chiSv, myInvitationRouter);
+app.use('/api/business-problems', chiDn, businessProblemsRouter);
 app.use('/api/business-inbox', chiDn, businessInboxRouter);
 app.use('/api/business-negotiations', chiDn, businessNegotiationsRouter);
 app.use('/api/business-dashboard', chiDn, businessDashboardRouter);

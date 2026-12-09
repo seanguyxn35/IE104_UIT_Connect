@@ -32,7 +32,10 @@ database/
 │   ├── 012_sv_loi_moi_vao_nhom.sql     # Lời mời vào nhóm: cột lời nhắn / lý do, trạng thái Cancelled, hàm và trigger
 │   ├── 013_sv_thanh_vien_tin_tuyen_thanh_tich.sql  # Một Leader mỗi nhóm, hàm thành viên / tin tuyển, cột thành tích nhóm
 │   ├── 014_sv_yeu_cau_co_van.sql       # Yêu cầu cố vấn: chặn gửi trùng, hàm gửi / rút, đếm suất GV
-│   └── 015_sv_so_lieu_giang_vien.sql   # View v_giang_vien_so_lieu: số công bố, suất đã dùng, đề tài mở của từng GV
+│   ├── 015_sv_so_lieu_giang_vien.sql   # View v_giang_vien_so_lieu: số công bố, suất đã dùng, đề tài mở của từng GV
+│   ├── 016_dn_dang_bai_toan.sql        # Hàm tao_bai_toan_rd: DN đăng bài toán (bài, kỹ năng, mốc) trong một transaction
+│   ├── 017_dn_ai_luot_dung.sql         # Bảng ai_usage_log và hàm giu_luot_ai: hạn mức Trợ lý AI
+│   └── 018_dn_nhap_hang_loat.sql       # Đăng nhiều bài từ Excel: bảng problem_import_batch, hàm ghi cả lô
 └── test_supabase.sql     # Kiểm thử ở tầng CSDL (bảng PASS/FAIL), không thay đổi dữ liệu
 ```
 

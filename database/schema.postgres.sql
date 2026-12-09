@@ -500,6 +500,9 @@ CREATE TABLE business_problem (
     CONSTRAINT ck_business_problem_funding CHECK (funding >= 0)
 );
 CREATE INDEX ix_business_problem_list ON business_problem (status, problem_type, deadline);
+-- (+) migration 016: DN đăng bài bằng hàm tao_bai_toan_rd, xem migrations/016_dn_dang_bai_toan.sql
+-- (+) migration 017: bảng ai_usage_log và hàm giu_luot_ai (hạn mức Trợ lý AI), xem migrations/017_dn_ai_luot_dung.sql
+-- (+) migration 018: đăng hàng loạt (problem_import_batch, tao_lo_bai_toan_rd), xem migrations/018_dn_nhap_hang_loat.sql
 
 CREATE TABLE problem_skill (
     problem_id  INT NOT NULL CONSTRAINT fk_problem_skill_problem REFERENCES business_problem(problem_id) ON DELETE CASCADE,
