@@ -19,7 +19,7 @@
    Ràng buộc sẵn có phải thỏa:
      - ck_account_email_domain: SV đuôi @gm.uit.edu.vn, GV đuôi @uit.edu.vn
      - student_profile.major_id NOT NULL, lecturer_profile.faculty_id NOT NULL
-     - password_hash NOT NULL (migration 016): '!' = chưa đặt mật khẩu; seed_auth.sql đặt mật khẩu thử
+     - password_hash NOT NULL (migration 019): '!' = chưa đặt mật khẩu; seed_auth.sql đặt mật khẩu thử
      - uq_lab_application (topic_id, student_id): DB chặn đơn trùng (R2)
 
    Lưu ý: ID được chèn tường minh nên sequence IDENTITY không tăng theo.
