@@ -53,7 +53,7 @@
     xemTruoc = null;
     veBang();
     bao('Đang đọc "' + tep.name + '"...');
-    fetch('/api/business-problems/import/preview', {
+    TaiTepLon.fetch('/api/business-problems/import/preview', {
       method: 'POST',
       headers: { 'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'X-Nda-Confirmed': 'true' },
       body: tep

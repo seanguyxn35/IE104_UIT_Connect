@@ -75,7 +75,7 @@
     var headers, body;
     if (opts.json) { headers = { 'Content-Type': 'application/json' }; body = JSON.stringify(opts.json); }
     if (opts.file) { headers = { 'Content-Type': opts.file.type }; body = opts.file; }
-    return fetch(API_URL + (path || ''), {
+    return TaiTepLon.fetch(API_URL + (path || ''), {
       method: opts.method || 'GET',
       headers: headers,
       body: body,

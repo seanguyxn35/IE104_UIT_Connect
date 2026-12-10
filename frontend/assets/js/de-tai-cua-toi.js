@@ -613,7 +613,7 @@ function checkPdf(file) {
 }
 
 function uploadFile(resourceId, file) {
-  return fetch(API_URL + '/' + encodeURIComponent(resourceId) + '/file', {
+  return TaiTepLon.fetch(API_URL + '/' + encodeURIComponent(resourceId) + '/file', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/pdf' },
     body: file,

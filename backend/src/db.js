@@ -8,14 +8,14 @@ const DB_TIMEOUT_MS = 10_000;
 // Riêng việc đẩy tệp lên kho lưu trữ (PDF tới 10 MB) cần lâu hơn khi mạng chậm (đo thực tế có mạng ~7 giây/MB).
 const UPLOAD_TIMEOUT_MS = 180_000;
 
-function isUpload(url, method) {
+// Đẩy tệp lên và tải tệp về kho (tệp tạm tới 25 MB, shared/taiTepLon.js)
+function isUpload(url) {
   const target = String(url);
-  return (method === 'POST' || method === 'PUT')
-    && target.includes('/storage/v1/object/') && !target.includes('/storage/v1/object/sign/');
+  return target.includes('/storage/v1/object/') && !target.includes('/storage/v1/object/sign/');
 }
 
 function fetchWithTimeout(url, options = {}) {
-  const timeout = AbortSignal.timeout(isUpload(url, options.method) ? UPLOAD_TIMEOUT_MS : DB_TIMEOUT_MS);
+  const timeout = AbortSignal.timeout(isUpload(url) ? UPLOAD_TIMEOUT_MS : DB_TIMEOUT_MS);
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout;
   return fetch(url, { ...options, signal });
 }

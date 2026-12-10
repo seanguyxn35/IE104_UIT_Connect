@@ -288,7 +288,9 @@
       tuyChon.headers = Object.assign({ 'Content-Type': 'application/json' }, tuyChon.headers || {});
       delete tuyChon.json;
     }
-    return fetch(duongDan, tuyChon).then(function (res) {
+    // Tệp (nộp proposal SV-13) đi qua TaiTepLon để tệp lớn không bị Vercel chặn
+    var gui = tuyChon.body instanceof Blob && window.TaiTepLon ? window.TaiTepLon.fetch : fetch;
+    return gui(duongDan, tuyChon).then(function (res) {
       if (res.status === 204) return {};
       return res.json().catch(function () { return {}; }).then(function (data) {
         if (!res.ok) { var e = new Error(data.message || 'Máy chủ trả lỗi ' + res.status); e.status = res.status; e.code = data.code; throw e; }

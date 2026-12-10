@@ -17,7 +17,8 @@ backend/
 │   │   ├── errors.js              # AppError(status, code, message)
 │   │   ├── validation.js          # kiểm tra số nguyên, chuỗi, lịch hẹn
 │   │   ├── resourceOwnership.js   # quy tắc SV sở hữu tài nguyên (nhóm đang tham gia / cá nhân)
-│   │   └── rdFiles.js             # bucket "rd-files" của bài toán R&D, thời hạn liên kết ký tạm
+│   │   ├── rdFiles.js             # bucket "rd-files" của bài toán R&D, thời hạn liên kết ký tạm
+│   │   └── taiTepLon.js           # /api/uploads + tepDaTai(): tệp > 4 MB đi thẳng lên Storage (Vercel chặn thân > 4,5 MB)
 │   ├── auth/                      # /api/auth – đăng nhập, đăng xuất, quên mật khẩu (auth/01, 02, 07, 08, 14, 15)
 │   ├── public/                    # /api/public – trang tổng quan, trang khách (không cần đăng nhập)
 │   ├── sv/
@@ -68,6 +69,7 @@ npm start                # http://localhost:3000   (npm run dev: tự khởi đ�
 |---|---|---|
 | `GET` | `/api/public/overview` | **Không cần đăng nhập.** Trang tổng quan: `{ stats: { openProblems, inProgressProblems, partners, totalFunding }, problems, partners }`. Chỉ bài Open / In_Progress; không có dữ liệu sinh viên, tệp đính kèm, dữ liệu riêng của người xem. Lưu đệm 60 giây |
 | `GET` | `/api/public/problems/:code` | **Không cần đăng nhập.** Chi tiết đề bài (mô tả, mốc, quy mô nhóm...) không có tệp đính kèm → 200; chưa công khai / không có → 404 `PROBLEM_NOT_FOUND`; mã sai → 400 |
+| `POST` | `/api/uploads` | SV / DN. Tệp lớn (Vercel chặn thân yêu cầu > 4,5 MB): `{ size }` (≤ 25 MB) → 201 `{ key, url }`; trình duyệt PUT tệp lên `url` (Supabase Storage, bucket riêng tư `uploads`), rồi gọi API tải tệp như cũ **không kèm thân**, chỉ kèm header `X-Upload-Key: <key>`. Áp dụng cho minh chứng, PDF SV-05, tệp SV-08, proposal SV-13, Excel DN. Key sai / của người khác / đã dùng → 400 `UPLOAD_NOT_FOUND`; vượt giới hạn của API → 413 `FILE_TOO_LARGE`. Giao diện gọi qua `frontend/assets/js/tai-tep-lon.js` |
 | `POST` | `/api/auth/login` | Đăng nhập `{ email, password, remember?, portal: "uit"|"business" }` → 200 `{ user }` + cookie HttpOnly `uitc_session`. 400 `INVALID_INPUT` / `INVALID_EMAIL` (SV phải là MSSV 8 số @gm.uit.edu.vn), 401 `INVALID_CREDENTIALS`, 403 `WRONG_PORTAL` / `ACCOUNT_DISABLED` / `EMAIL_NOT_VERIFIED`, 429 `TOO_MANY_ATTEMPTS` (vừa nhập sai mật khẩu: chờ 30 giây mới nhập lại) |
 | `GET` / `POST` | `/api/auth/me`, `/api/auth/logout` | Người dùng của phiên → 200 `{ user }` / 401 `UNAUTHENTICATED`; đăng xuất → 204 (thu hồi phiên) |
 | `POST` | `/api/auth/password-reset/request|verify|confirm` | Quên mật khẩu: gửi mã 6 số (202, gửi lại sau 60 giây, mã in ra log máy chủ vì chưa có dịch vụ email) → xác thực mã (200 `{ resetToken }`, 400 `INVALID_CODE`, 410 `CODE_EXPIRED`) → đặt mật khẩu mới (204, 400 `WEAK_PASSWORD`, 410 `TOKEN_EXPIRED`; thu hồi mọi phiên cũ) |

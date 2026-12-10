@@ -27,6 +27,7 @@
     "node": ">=20.6"
   },
   "dependencies": {
+    "@sparticuz/chromium-min": "158.0.1",
     "@supabase/supabase-js": "^2.119.0",
     "exceljs": "^4.4.0",
     "express": "^5.3.0",

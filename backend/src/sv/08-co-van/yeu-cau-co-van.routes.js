@@ -10,6 +10,7 @@
 //          -> 201 { fileId, name, sizeKb } | 400 | 403 | 404 | 409 REQUEST_NOT_PENDING / FILE_LIMIT | 413 | 415
 //   DELETE /api/advisor-requests/:id/files/:fileId     -> 204 | 403 | 404 | 409
 //   GET    /api/advisor-requests/:id/files/:fileId     -> 302 liên kết ký 60 giây | 404
+import { tepDaTai } from '../../shared/taiTepLon.js';
 import express, { Router } from 'express';
 import { AppError } from '../../shared/errors.js';
 import {
@@ -82,6 +83,7 @@ advisorRequestsRouter.post('/:id/withdraw', async (req, res) => {
 advisorRequestsRouter.put(
   '/:id/files',
   express.raw({ type: 'application/pdf', limit: MAX_FILE_BYTES }),
+  tepDaTai(MAX_FILE_BYTES),
   async (req, res) => {
     const id = parseId(req.params.id, 'Mã yêu cầu');
     if (!Buffer.isBuffer(req.body)) throw new AppError(415, 'UNSUPPORTED_TYPE', 'Chỉ nhận tệp PDF (Content-Type: application/pdf).');
