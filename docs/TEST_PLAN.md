@@ -17,7 +17,7 @@
 ## 3. Chiến lược
 | Chức năng | Unit | Integration | E2E | Vì sao |
 |---|---|---|---|---|
-| Đăng nhập | 5 (định dạng email, cổng, mật khẩu mạnh, băm) | 5 (đúng/sai, trạng thái tài khoản, 401/403, khóa sau 5 lần sai) | 2 | Rủi ro cao nhất nên test đủ 3 mức; là luồng người dùng nào cũng đi qua nên đáng làm E2E. |
+| Đăng nhập | 5 (định dạng email, cổng, mật khẩu mạnh, băm) | 5 (đúng/sai, trạng thái tài khoản, 401/403, chờ 30 giây sau khi nhập sai) | 2 | Rủi ro cao nhất nên test đủ 3 mức; là luồng người dùng nào cũng đi qua nên đáng làm E2E. |
 | SV-08 | 2 (độ dài tiêu đề, thư ngỏ) | 4 (gửi/rút, trùng, giới hạn 3 yêu cầu, giới hạn tệp) | – | Lỗi nằm ở giới hạn đếm trong CSDL và Storage, chỉ integration mới thấy; giao diện không thêm rủi ro riêng. |
 | SV-07 | 3 (chuẩn hóa từ khóa, mã số, chuỗi) | 5 (R1, R2, R3 biên, đề tài đã đóng, đầu vào sai) | – | Quy tắc R1–R3 cần dữ liệu thật trong CSDL; luồng giao diện chỉ là một nút bấm. |
 

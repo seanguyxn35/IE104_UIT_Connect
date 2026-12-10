@@ -13,7 +13,7 @@
 //        200 { user: { accountId, role, email, fullName } }  + Set-Cookie: uitc_session=...; HttpOnly; SameSite=Lax; Path=/
 //        400 INVALID_INPUT | 401 INVALID_CREDENTIALS (sai email hoặc mật khẩu, không nói rõ cái nào)
 //        403 WRONG_PORTAL (vai trò không thuộc cổng này) | 403 EMAIL_NOT_VERIFIED | 403 ACCOUNT_DISABLED
-//        429 TOO_MANY_ATTEMPTS (sai 5 lần / 15 phút)
+//        429 TOO_MANY_ATTEMPTS (vừa nhập sai mật khẩu: chờ 30 giây mới được nhập lại; message có sẵn số giây còn lại)
 //   GET  /api/auth/me      200 { user } | 401 UNAUTHENTICATED
 //   POST /api/auth/logout  204 (thu hồi phiên, xóa cookie; gọi khi chưa đăng nhập vẫn 204)
 //   Quên mật khẩu (bảng verification_code, purpose 'Password_Reset'; mã 6 chữ số, hết hạn 10 phút, sai tối đa 5 lần):
@@ -61,7 +61,6 @@
     INVALID_CREDENTIALS: 'Email hoặc mật khẩu không đúng.',
     EMAIL_NOT_VERIFIED: 'Tài khoản chưa xác thực email. Hãy nhập mã xác thực đã gửi tới email của bạn.',
     ACCOUNT_DISABLED: 'Tài khoản đang bị khóa. Liên hệ Ban quản trị UIT Connect để được hỗ trợ.',
-    TOO_MANY_ATTEMPTS: 'Bạn đã nhập sai quá nhiều lần. Hãy thử lại sau 15 phút.',
     WRONG_PORTAL: 'Tài khoản này không đăng nhập ở cổng này.',
     RESEND_TOO_SOON: 'Bạn vừa yêu cầu gửi mã. Hãy chờ hết thời gian đếm ngược rồi gửi lại.',
     INVALID_CODE: 'Mã xác thực không đúng.',

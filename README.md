@@ -84,10 +84,12 @@ với khóa Supabase của nhóm trong `backend/.env`.
 | Sinh viên | `23529101@gm.uit.edu.vn` | `http://localhost:3000/SV.html` (UIT SSO) | |
 | Sinh viên | `23529102@gm.uit.edu.vn` | `http://localhost:3000/SV.html` (UIT SSO) | Dùng để thử "Đề tài của tôi" |
 | Giảng viên | `test.gv@uit.edu.vn` | `http://localhost:3000/GV.html` (UIT SSO) | Trang giảng viên còn dữ liệu tĩnh |
-| Doanh nghiệp | `test.dn@vtech-global.example` | `http://localhost:3000/DN.html` (email và mật khẩu) | V-Tech Global, **chưa xác minh** |
+| Doanh nghiệp | `test.dn@vtech-global.example` | `http://localhost:3000/DN.html` (email và mật khẩu) | V-Tech Global, **đã xác minh**: dùng được Trợ lý AI và đăng bài từ Excel |
 | Doanh nghiệp | `test.dn9525@rd-partner.example` | `http://localhost:3000/DN.html` (email và mật khẩu) | **Đã xác minh**: dùng để thử Trợ lý AI (cần `GEMINI_API_KEY` trong `.env`) và đăng bài từ Excel |
 
-Không đổi mật khẩu các tài khoản này vì cả nhóm dùng chung một CSDL.
+- **Nhập sai mật khẩu thì phải chờ 30 giây** mới được nhập lại (trang hiện số giây còn lại); trong lúc chờ nhập đúng cũng bị chặn.
+- Hai tài khoản doanh nghiệp ở trên đều **đã xác minh**, nên dùng được Trợ lý AI và đăng bài từ Excel. Chỉ doanh nghiệp đã xác minh mới dùng được hai chức năng này; doanh nghiệp chưa xác minh bị chặn (403 `BUSINESS_NOT_VERIFIED`).
+- Không đổi mật khẩu các tài khoản này vì cả nhóm dùng chung một CSDL.
 
 ### Danh sách đầy đủ tài khoản trên CSDL chung
 
@@ -102,12 +104,12 @@ Mật khẩu `MatKhau@123` chỉ có sau khi chạy `seed_auth.sql`; chạy lạ
 | 9104 | SV | `23529104@gm.uit.edu.vn` | bị khóa → 403 `ACCOUNT_DISABLED` |
 | 9201 | GV | `test.gv@uit.edu.vn` | |
 | 9701–9703 | GV | `test.dn.gv9701@uit.edu.vn` … `test.dn.gv9703@uit.edu.vn` | |
-| 9501 | DN | `test.dn@vtech-global.example` | V-Tech Global, `TEST_BUSINESS_ID`, chưa xác minh |
+| 9501 | DN | `test.dn@vtech-global.example` | V-Tech Global, `TEST_BUSINESS_ID`, đã xác minh |
 | 9511–9525 | DN / Lab | `test.dn9511@rd-partner.example` … `test.dn9525@rd-partner.example` | đã xác minh |
 | 9601–9639 | SV | `<MSSV>@gm.uit.edu.vn` (danh sách dưới) | SV của dữ liệu DN |
 | 9111 | SV | `23529111@gm.uit.edu.vn` | **mật khẩu chưa xác nhận** |
 | 9211 | GV | `test.gv.dev1@uit.edu.vn` | **mật khẩu chưa xác nhận** |
-| 9531 | DN | `test.dn.dev1@dev1-test.example` | **mật khẩu chưa xác nhận** |
+| 9531 | DN | `test.dn.dev1@dev1-test.example` | **chưa xác minh** (bị chặn Trợ lý AI và đăng Excel); **mật khẩu chưa xác nhận** |
 
 - 9111, 9211, 9531 có bản băm mật khẩu hợp lệ nhưng không seed nào của repo đặt mật khẩu cho các ID này, nên chưa chắc là `MatKhau@123`. `TBD`: hỏi người tạo rồi ghi lại.
 - SV 9601–9639 (ID → MSSV): 9601 `21521544`, 9602 `21521560`, 9603 `21521602`, 9604 `21521619`, 9605 `21520733`, 9606 `21520781`, 9607 `21522210`, 9608 `21522245`, 9609 `21522288`, 9610 `20520412`, 9611 `21520530`, 9612 `21520561`, 9613 `21520890`, 9614 `21521415`, 9615 `21521877`, 9616 `21520001`, 9617 `21520342`, 9618 `21520678`, 9619 `21521960`, 9620 `21521977`, 9621 `22520845`, 9622 `21521655`, 9623 `21521802`, 9624 `21520915`, 9625 `21522040`, 9626 `21522118`, 9627 `21522231`, 9628 `21522306`, 9629 `20521140`, 9630 `21521322`, 9631 `22521077`, 9632 `22521090`, 9633 `22521104`, 9634 `21521789`, 9635 `21521811`, 9636 `21521836`, 9637 `20521560`, 9638 `20521588`, 9639 `20521603`.

@@ -22,6 +22,6 @@ Lỗi được ghi nguyên trạng, **không sửa test để test xanh**. Test 
 - **Đã sửa:** bỏ dòng trùng và giữ bản `(lecturer_id, status)`, khớp `migrations/014_sv_yeu_cau_co_van.sql`.
 
 ## Đã thử nhưng không thấy lỗi
-- Đăng nhập: email không tồn tại và sai mật khẩu trả cùng thông báo; sai 5 lần thì bị khóa; tài khoản bị khóa / chưa xác thực bị chặn; người chưa đăng nhập bị 401; sai vai trò bị 403.
+- Đăng nhập: email không tồn tại và sai mật khẩu trả cùng thông báo; sai mật khẩu thì phải chờ 30 giây mới nhập lại; tài khoản bị khóa / chưa xác thực bị chặn; người chưa đăng nhập bị 401; sai vai trò bị 403.
 - SV-08: giới hạn 3 yêu cầu chờ, 3 tệp, kích thước tệp (khi đó 5 MB), chặn tệp không phải PDF đều đúng.
 - SV-07: R1, R2, R3 (kể cả biên `Accepted = slots`) đúng.

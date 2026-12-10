@@ -60,7 +60,7 @@ INSERT INTO account (account_id, email, password_hash, role, is_active, email_ve
 VALUES (9501, 'test.dn@vtech-global.example', 'seed-khong-dang-nhap', 'Business', true, now(), now())
 ON CONFLICT (account_id) DO UPDATE SET email = EXCLUDED.email, role = EXCLUDED.role, is_active = true;
 INSERT INTO business_profile (business_id, company_name, tax_code, website, industry, address, verified_status)
-VALUES (9501, 'V-Tech Global', 'TEST-9501', 'https://vtech-global.example', 'Công nghệ thông tin', 'Khu Công nghệ cao TP.HCM', 'Pending')
+VALUES (9501, 'V-Tech Global', 'TEST-9501', 'https://vtech-global.example', 'Công nghệ thông tin', 'Khu Công nghệ cao TP.HCM', 'Verified')
 ON CONFLICT (business_id) DO UPDATE SET company_name = EXCLUDED.company_name, verified_status = EXCLUDED.verified_status;
 
 -- 3. Chuyên ngành cho khoa HTTT (danh mục gốc chưa có)
