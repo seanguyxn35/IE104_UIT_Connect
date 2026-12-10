@@ -32,6 +32,7 @@ import { studentRdProblemsRouter } from './sv/09-13-bai-toan-rd/bai-toan-rd.rout
 import { businessProblemsRouter } from './dn/05-dang-bai-toan/bai-toan.routes.js';
 import { authRouter } from './auth/auth.routes.js';
 import { publicRouter } from './public/public.routes.js';
+import { uploadsRouter } from './shared/taiTepLon.js';
 import { napPhien, chiChoVaiTro } from './shared/authMiddleware.js';
 
 const app = express();
@@ -79,6 +80,7 @@ app.use('/api/student-teams', chiSv, teamProfileRouter, teamAvatarRouter, teamIn
   teamRecruitmentRouter, teamPortfolioRouter, studentTeamsRouter);
 app.use('/api/student-invitations', chiSv, myInvitationRouter);
 app.use('/api/business-problems', chiDn, businessProblemsRouter);
+app.use('/api/uploads', chiChoVaiTro('Student', 'Business'), uploadsRouter);
 app.use('/api/business-inbox', chiDn, businessInboxRouter);
 app.use('/api/business-negotiations', chiDn, businessNegotiationsRouter);
 app.use('/api/business-dashboard', chiDn, businessDashboardRouter);

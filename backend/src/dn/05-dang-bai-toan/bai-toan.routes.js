@@ -13,6 +13,7 @@
 //     trlLevel?, deliverables, selectionCriteria?, ndaRequired?, budgetNegotiable? | budgetMin + budgetMax (triệu VNĐ),
 //     deadline, startDate?, durationWeeks, workMode, location?, milestones: [{ name, week, percent }], confirmed: true }
 //   -> 201 { problemId, code, status: 'Pending_Approval' } | 400 INVALID_INPUT / FIELD_NOT_FOUND | 404 BUSINESS_NOT_FOUND
+import { tepDaTai } from '../../shared/taiTepLon.js';
 import express, { Router } from 'express';
 import { AppError } from '../../shared/errors.js';
 import { chuoiTuyChon, soNguyenDuong } from '../../shared/validation.js';
@@ -42,7 +43,7 @@ businessProblemsRouter.post('/ai-description', async (req, res) => {
 const XLSX = ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/octet-stream'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-businessProblemsRouter.post('/import/preview', express.raw({ type: XLSX, limit: TOI_DA_BYTE }), async (req, res) => {
+businessProblemsRouter.post('/import/preview', express.raw({ type: XLSX, limit: TOI_DA_BYTE }), tepDaTai(TOI_DA_BYTE), async (req, res) => {
   if (req.get('x-nda-confirmed') !== 'true') {
     throw new AppError(400, 'NDA_CONFIRM_REQUIRED', 'Hãy xác nhận nội dung trong tệp không thuộc diện bảo mật theo NDA.');
   }

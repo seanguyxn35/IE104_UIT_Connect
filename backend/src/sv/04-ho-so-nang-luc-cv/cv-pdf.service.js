@@ -11,6 +11,8 @@ const assetsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 
 // Trình duyệt dùng để in, thử lần lượt. PDF_BROWSER_CHANNEL trong .env để chỉ định loại khác (vd chrome).
 const CHANNELS = process.env.PDF_BROWSER_CHANNEL ? [process.env.PDF_BROWSER_CHANNEL] : ['msedge', 'chrome'];
+// Bản Chromium cho Vercel, khớp phiên bản gói @sparticuz/chromium-min trong package.json
+const SERVERLESS_CHROMIUM = 'https://github.com/Sparticuz/chromium/releases/download/v158.0.1/chromium-v158.0.1-pack.x64.tar';
 const STEP_TIMEOUT_MS = 15_000;
 const ASSET_TIMEOUT_MS = 8_000; // chờ phông chữ và ảnh đại diện; quá hạn vẫn xuất PDF
 const MAX_CONCURRENT = 2;       // mỗi lần xuất mở một trình duyệt, giới hạn để không cạn bộ nhớ
@@ -56,6 +58,21 @@ async function launchBrowser() {
   } catch (err) {
     console.error('Thiếu thư viện playwright-core (chạy npm install trong backend/):', err.message);
     throw unavailable();
+  }
+  // Vercel không có Edge / Chrome: tải Chromium bản serverless về /tmp ở lần chạy đầu (~60 MB), các lần sau dùng lại
+  if (process.env.VERCEL) {
+    try {
+      const { default: serverless } = await import('@sparticuz/chromium-min');
+      return await chromium.launch({
+        executablePath: await serverless.executablePath(SERVERLESS_CHROMIUM),
+        args: serverless.args,
+        headless: true,
+        timeout: STEP_TIMEOUT_MS,
+      });
+    } catch (err) {
+      console.error('Không mở được Chromium serverless để tạo PDF:', err.message.split('\n')[0]);
+      throw unavailable();
+    }
   }
   const errors = [];
   for (const channel of CHANNELS) {

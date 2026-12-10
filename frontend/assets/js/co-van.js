@@ -103,7 +103,7 @@
   function request(method, url, body, headers) {
     if (location.protocol === 'file:') return Promise.reject(Object.assign(new Error('file'), { offline: true }));
     var isJson = body && !(body instanceof Blob);
-    return fetch(url, {
+    return TaiTepLon.fetch(url, {
       method: method,
       cache: 'no-store',
       headers: Object.assign(isJson ? { 'Content-Type': 'application/json' } : {}, headers || {}),

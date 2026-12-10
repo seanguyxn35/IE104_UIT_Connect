@@ -12,6 +12,7 @@
 //   POST   /api/student-rd-problems/:code/proposals/:id/withdraw  -> 200 | 404 REQUEST_NOT_FOUND | 409 INVALID_STATE
 //   GET    /api/student-rd-problems/:code/attachments/:attachmentId[?download=1]                 -> 200 { url, fileName, expiresIn }
 //   GET    /api/student-rd-problems/:code/proposals/:id/attachments/:attachmentId[?download=1]  -> 200 { url, fileName, expiresIn }
+import { tepDaTai } from '../../shared/taiTepLon.js';
 import express, { Router } from 'express';
 import { AppError } from '../../shared/errors.js';
 import { soNguyenDuong, chuoiTuyChon } from '../../shared/validation.js';
@@ -73,6 +74,7 @@ studentRdProblemsRouter.get('/', async (req, res) => {
 studentRdProblemsRouter.post(
   '/proposal-files',
   express.raw({ type: () => true, limit: MAX_PROPOSAL_FILE_BYTES }),
+  tepDaTai(MAX_PROPOSAL_FILE_BYTES),
   async (req, res) => {
     if (!Buffer.isBuffer(req.body) || !req.body.length) {
       throw new AppError(400, 'INVALID_INPUT', 'Thiếu nội dung tệp PDF.');
