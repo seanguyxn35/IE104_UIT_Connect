@@ -156,10 +156,10 @@
       return '<li class="flex items-center justify-between gap-2 p-2.5 rounded bg-surface-container-low"><div class="flex items-center gap-2 min-w-0">' +
         '<span class="material-symbols-outlined text-[20px] text-status-error shrink-0">picture_as_pdf</span><div class="min-w-0">' +
         '<p class="font-label-md text-label-md text-on-surface truncate" title="' + esc(t.ten) + '">' + esc(t.ten) + '</p>' +
-        '<p class="font-code-sm text-[10px] text-text-muted">' + esc(t.kichThuoc + ' · ' + t.loai) + '</p></div></div>' +
+        '<p class="font-code-sm text-[11px] text-text-muted">' + esc(t.kichThuoc + ' · ' + t.loai) + '</p></div></div>' +
         '<div class="flex shrink-0"><button class="p-1.5 rounded hover:bg-surface-container-lowest text-on-surface-variant hover:text-primary" type="button" title="Xem" aria-label="Xem ' + esc(t.ten) + '" data-xem-tep="' + i + '"><span class="material-symbols-outlined text-[16px]">visibility</span></button>' +
         '<button class="p-1.5 rounded hover:bg-surface-container-lowest text-on-surface-variant hover:text-primary" type="button" title="Tải xuống" aria-label="Tải ' + esc(t.ten) + '" data-tai-tep="' + i + '"><span class="material-symbols-outlined text-[16px]">download</span></button></div></li>';
-    }).join('') + '</ul><p class="mt-2 font-code-sm text-[10px] text-text-muted">Tệp minh họa (bản demo): chưa có kho tệp trên máy chủ.</p>';
+    }).join('') + '</ul><p class="mt-2 font-code-sm text-[11px] text-text-muted">Tệp minh họa (bản demo): chưa có kho tệp trên máy chủ.</p>';
   }
 
   function doiTacHtml() {
