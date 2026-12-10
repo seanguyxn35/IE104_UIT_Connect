@@ -58,6 +58,14 @@ test('DN-NH04 đổi tiền và ngày bằng code; dạng lạ trả null', () =
   assert.equal(docNgay('cuối tháng sau'), null);
 });
 
+test('DN-NH06 ngày không phụ thuộc cài đặt vùng của máy: gõ chữ dd/mm/yyyy, hoặc dán ô ngày thật (số thứ tự ngày)', () => {
+  assert.equal(docNgay('05/03/2099'), '2099-03-05'); // ngày trước, tháng sau, luôn như vậy
+  assert.equal(docNgay(72716), '2099-01-31');
+  assert.equal(docNgay(46433), '2027-02-15');
+  assert.equal(docNgay(5), null); // số nhỏ không phải ngày
+  assert.equal(docNgay(2027.5), null);
+});
+
 test('DN-NH05 ô mơ hồ: dùng kết quả AI hợp lệ, bỏ kết quả bịa; AI lỗi thì báo sửa tay', async () => {
   const la = [...BAI];
   la[2] = 'nhìn máy';
