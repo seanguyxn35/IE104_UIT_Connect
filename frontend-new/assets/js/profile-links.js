@@ -8,7 +8,7 @@
     githubUrl: { name: 'GitHub', host: /^(www\.)?github\.com$/, placeholder: 'https://github.com/ten-cua-ban' },
     linkedinUrl: { name: 'LinkedIn', host: /^((www|[a-z]{2})\.)?linkedin\.com$/, placeholder: 'https://linkedin.com/in/ten-cua-ban' }
   };
-  var EMPTY_CLASSES = ['italic', 'text-slate-400'];
+  var EMPTY_CLASSES = ['text-slate-400'];
 
   function toast(msg) { if (typeof triggerToast === 'function') triggerToast(msg); }
 

@@ -119,7 +119,7 @@
 
   function infoRow(iconName, content) {
     return h('div', 'flex items-start gap-2', [
-      h('div', 'w-5 h-5 rounded-xl bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center shrink-0', [icon(iconName)]),
+      h('div', 'w-5 h-5 text-slate-500 flex items-center justify-center shrink-0', [icon(iconName)]),
       h('span', 'min-w-0 leading-5', content)
     ]);
   }
