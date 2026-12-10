@@ -19,7 +19,7 @@
 
   function the(tieuDe, icon, noiDung) {
     return '<section class="bg-surface-container-lowest rounded-lg border border-border-color p-5 space-y-3">' +
-      '<h2 class="text-base font-bold text-text-main flex items-center gap-2"><span class="material-symbols-outlined text-[20px] text-primary-container">' + icon + '</span>' + tieuDe + '</h2>' +
+      '<h2 class="text-base font-semibold text-text-main flex items-center gap-2"><span class="material-symbols-outlined text-[20px] text-primary-container">' + icon + '</span>' + tieuDe + '</h2>' +
       noiDung + '</section>';
   }
   function dong(nhan, giaTri) {
@@ -33,7 +33,7 @@
       return '<div class="rounded-lg bg-surface-container px-4 py-3 text-body-sm text-text-secondary flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">block</span>' + esc(nhan.ten) + '</div>';
     }
     if (user && user.role === 'Student') {
-      return '<a class="h-11 px-5 rounded-lg bg-primary-container hover:bg-brand-blue-hover text-white text-body-sm font-bold flex items-center justify-center gap-1.5" href="' +
+      return '<a class="h-11 px-5 rounded-lg bg-primary-container hover:bg-brand-blue-hover text-white text-body-sm font-semibold flex items-center justify-center gap-1.5" href="' +
         C.GOC + 'pages/sv/13_chi-tiet-bai-toan-rd.html?ma=' + encodeURIComponent(b.ma) + '"><span class="material-symbols-outlined text-[18px]">send</span>Mở trang ứng tuyển</a>';
     }
     if (user) {
@@ -42,7 +42,7 @@
         esc(A.VAI_TRO[user.role].ten) + '.</p>' +
         (nha ? '<a class="h-10 px-4 rounded-lg border border-primary-container text-primary-container hover:bg-brand-light text-body-sm font-semibold flex items-center justify-center" href="' + nha + '">Vào trang của tôi</a>' : '');
     }
-    return '<a class="h-11 px-5 rounded-lg bg-primary-container hover:bg-brand-blue-hover text-white text-body-sm font-bold flex items-center justify-center gap-1.5" href="' + C.dangNhapDeUngTuyen(b.ma) + '" data-dang-nhap-ung-tuyen>' +
+    return '<a class="h-11 px-5 rounded-lg bg-primary-container hover:bg-brand-blue-hover text-white text-body-sm font-semibold flex items-center justify-center gap-1.5" href="' + C.dangNhapDeUngTuyen(b.ma) + '" data-dang-nhap-ung-tuyen>' +
       '<span class="material-symbols-outlined text-[18px]">login</span>Đăng nhập để ứng tuyển</a>' +
       '<p class="text-body-xs text-text-secondary">Sinh viên đăng nhập UIT SSO (MSSV@gm.uit.edu.vn) để nộp proposal. Đăng nhập xong sẽ vào thẳng trang ứng tuyển bài này.</p>';
   }
@@ -65,7 +65,7 @@
     var dau = '<section class="bg-surface-container-lowest rounded-lg border border-border-color p-5 sm:p-6 space-y-4">' +
       '<div class="flex items-start gap-4">' + C.logo(dn, 'size-16') +
         '<div class="min-w-0 space-y-1">' +
-          '<p class="text-sm font-bold text-text-main">' + esc(dn.ten) + '</p>' +
+          '<p class="text-sm font-semibold text-text-main">' + esc(dn.ten) + '</p>' +
           '<p class="text-body-xs text-text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span>' + esc(dn.diaChi) + '</p>' +
           '<div class="flex flex-wrap gap-1.5 pt-1">' +
             '<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-semibold border ' + loai.lop + '">' + esc(loai.ten) + '</span>' +
@@ -75,7 +75,7 @@
           '</div>' +
         '</div>' +
       '</div>' +
-      '<h1 class="text-xl lg:text-2xl font-bold tracking-tight text-text-main">' + esc(b.tieuDe) + '</h1>' +
+      '<h1 class="text-xl lg:text-2xl font-semibold tracking-tight text-text-main">' + esc(b.tieuDe) + '</h1>' +
       '<p class="text-body-md text-text-secondary leading-relaxed">' + esc(b.tomTat || D.chuTuHtml(b.moTa)) + '</p>' +
       '<div class="flex flex-wrap gap-x-5 gap-y-1 text-body-sm text-text-secondary">' +
         '<span class="flex items-center gap-1 font-semibold text-primary-container"><span class="material-symbols-outlined text-[18px]">payments</span>' + esc(S.chuoiKinhPhi(b)) + '</span>' +
@@ -93,7 +93,7 @@
         return '<li class="flex items-center gap-2 text-body-sm text-text-main"><span class="material-symbols-outlined text-[18px] text-emerald-600">check_circle</span>' + esc(sp) + '</li>';
       }).join('') + '</ul>') : '') +
       ((b.moc || []).length ? the('Kế hoạch & mốc nghiệm thu', 'flag', '<ol class="space-y-2">' + b.moc.map(function (m, i) {
-        return '<li class="flex items-center gap-3 rounded border border-border-color px-3 py-2"><span class="size-7 rounded-full bg-brand-light text-primary-container text-xs font-bold flex items-center justify-center shrink-0">' + (i + 1) + '</span>' +
+        return '<li class="flex items-center gap-3 rounded border border-border-color px-3 py-2"><span class="size-7 rounded-full bg-brand-light text-primary-container text-xs font-semibold flex items-center justify-center shrink-0">' + (i + 1) + '</span>' +
           '<span class="flex-1 text-body-sm text-text-main">' + esc(m.ten) + '</span><span class="text-body-xs text-text-secondary whitespace-nowrap">Tuần ' + esc(m.tuan) + (m.phanTram ? ' · ' + esc(m.phanTram) + '% kinh phí' : '') + '</span></li>';
       }).join('') + '</ol>') : '') +
       (b.tieuChi ? the('Tiêu chí chọn đối tác', 'rule', '<p class="text-body-md text-text-main leading-relaxed">' + esc(b.tieuChi) + '</p>') : '');
@@ -101,7 +101,7 @@
     var doiTuong = (b.doiTuong || []).map(function (d) { return D.DOI_TUONG[d] || d; }).join('<br>');
     var quyMo = b.quyMoNhom ? (b.quyMoNhom.min === b.quyMoNhom.max ? b.quyMoNhom.min : b.quyMoNhom.min + ' – ' + b.quyMoNhom.max) + ' người' : '–';
     var phai = '<section class="bg-surface-container-lowest rounded-lg border-2 border-primary-container/30 p-5 space-y-3" id="kc-hanh-dong">' +
-        '<h2 class="text-base font-bold text-text-main">Ứng tuyển bài toán này</h2>' + hopHanhDong(b, user) + '</section>' +
+        '<h2 class="text-base font-semibold text-text-main">Ứng tuyển bài toán này</h2>' + hopHanhDong(b, user) + '</section>' +
       the('Thông tin nhanh', 'info', '<dl>' +
         dong('Kinh phí', esc(S.chuoiKinhPhi(b))) +
         dong('Thời gian thực hiện', b.thoiGian ? esc(b.thoiGian) + ' tuần' : '–') +
