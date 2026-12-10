@@ -29,7 +29,7 @@
   };
   var POST_STATE = { Filled: 'đủ chỉ tiêu', Closed: 'đã đóng', Expired: 'hết hạn' };
   var TYPE_LABEL = { Project: 'Đề tài', Product: 'Sản phẩm', Paper: 'Bài báo', Thesis: 'Luận văn' };
-  var FILTER_ON = ['bg-[#1F4E78]', 'text-white', 'font-bold', 'shadow-xs', 'border-[#1F4E78]'];
+  var FILTER_ON = ['bg-[#1F4E78]', 'text-white', 'font-semibold', 'shadow-xs', 'border-[#1F4E78]'];
   var FILTER_OFF = ['bg-slate-100', 'text-slate-700', 'hover:bg-slate-200', 'font-medium', 'border-slate-200'];
   var CHIP = 'px-2 py-0.5 rounded-sm font-mono bg-slate-100 text-slate-700 border border-slate-200 font-medium';
 
@@ -71,7 +71,7 @@
   function identity(a, extra) {
     var person = a.applicant;
     var school = [person.cohort, person.major].filter(Boolean).join(' · ');
-    var box = h('div', 'w-10 h-10 shrink-0 rounded-xl overflow-hidden bg-[#E6F0F7] text-[#1F4E78] font-bold flex items-center justify-center text-xs', [initials(person.fullName)]);
+    var box = h('div', 'w-10 h-10 shrink-0 rounded-xl overflow-hidden bg-[#E6F0F7] text-[#1F4E78] font-semibold flex items-center justify-center text-xs', [initials(person.fullName)]);
     if (person.avatarUrl) {
       var img = h('img', 'w-full h-full object-cover');
       img.alt = '';
@@ -82,7 +82,7 @@
     var post = a.recruitment;
     return h('div', 'flex items-center gap-3 min-w-0', [box, h('div', 'flex flex-col min-w-0', [
       h('div', 'flex flex-wrap items-center gap-2', [
-        h('h3', 'text-sm font-bold text-[#1A1A1A]', [person.fullName || 'Sinh viên']),
+        h('h3', 'text-sm font-semibold text-[#1A1A1A]', [person.fullName || 'Sinh viên']),
         person.studentCode && h('span', 'text-xs font-mono bg-slate-100 px-2 py-0.5 rounded-sm text-slate-700 border border-slate-200', [person.studentCode]),
         (school || extra) && h('span', 'inline-flex items-center gap-0.5 px-2.5 py-0.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200', [
           icon('school', 'text-[14px]'), [school, extra].filter(Boolean).join(' ')
@@ -90,7 +90,7 @@
       ]),
       h('div', 'flex flex-wrap items-center gap-x-2 mt-0.5', [
         h('span', 'text-xs text-slate-500', ['Ứng tuyển tin:']),
-        h('span', 'text-xs font-bold text-[#1F4E78]', [post.title + (POST_STATE[post.state] ? ' (' + POST_STATE[post.state] + ')' : '')])
+        h('span', 'text-xs font-semibold text-[#1F4E78]', [post.title + (POST_STATE[post.state] ? ' (' + POST_STATE[post.state] + ')' : '')])
       ])
     ])]);
   }

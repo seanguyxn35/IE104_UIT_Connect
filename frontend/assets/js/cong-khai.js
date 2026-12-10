@@ -111,7 +111,7 @@
     lop = lop || 'size-12';
     if (dn.logo) return '<div class="' + lop + ' rounded-lg bg-surface-container border border-border-color overflow-hidden shrink-0"><img class="w-full h-full object-cover" alt="Logo ' + esc(dn.ten) + '" src="' + GOC + 'assets/img/' + esc(dn.logo) + '"></div>';
     if (dn.icon) return '<div class="' + lop + ' rounded-lg bg-brand-light flex items-center justify-center text-primary-container border border-border-color shrink-0"><span class="material-symbols-outlined text-[24px]">' + esc(dn.icon) + '</span></div>';
-    return '<div class="' + lop + ' rounded-lg bg-primary-container text-white flex items-center justify-center font-bold text-sm border border-border-color shrink-0">' + esc(dn.kyHieu || String(dn.ten).slice(0, 2)) + '</div>';
+    return '<div class="' + lop + ' rounded-lg bg-primary-container text-white flex items-center justify-center font-semibold text-sm border border-border-color shrink-0">' + esc(dn.kyHieu || String(dn.ten).slice(0, 2)) + '</div>';
   }
 
   function chuKinhPhi(trieu) {

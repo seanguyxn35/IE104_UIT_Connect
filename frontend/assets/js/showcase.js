@@ -162,7 +162,7 @@
     var toggle = h('label', 'relative inline-flex items-center gap-2 cursor-pointer select-none', [
       h('span', 'text-xs font-semibold ' + (item.isShownOnCv && item.eligible ? 'text-[#1F4E78]' : 'text-[#5F6368]'), [!item.isShownOnCv ? 'Ẩn khỏi CV' : item.eligible ? 'Hiển thị trên CV' : 'Hiện khi đủ điều kiện']),
       checkbox,
-      h('span', "relative w-9 h-5 shrink-0 bg-[#E1E5EA] rounded-xl peer-focus-visible:ring-2 peer-focus-visible:ring-[#2E86AB] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-xl after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full peer-checked:bg-[#1F4E78]")
+      h('span', "relative w-9 h-5 shrink-0 bg-[#E1E5EA] rounded-xl peer-focus-visible:ring-2 peer-focus-visible:ring-[#2E86AB] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-xl after:h-4 after:w-4 after:transition peer-checked:after:translate-x-full peer-checked:bg-[#1F4E78]")
     ]);
 
     toggle.dataset.noRipple = ''; // cùng cách hoạt động với các công tắc ẩn/hiện khác trên trang
@@ -185,7 +185,7 @@
     var el = h('article', 'rounded-lg bg-white p-4 sm:p-5 border shadow-xs flex items-start gap-3 ' + (item.isShownOnCv && item.eligible ? 'border-[#E1E5EA]' : 'border-dashed border-slate-300') + (notPublic ? ' opacity-70' : ''), [
       h('div', 'flex flex-col items-center gap-1 shrink-0', [
         up,
-        h('span', 'w-5 h-5 rounded-sm bg-[#1F4E78] text-white text-xs font-bold flex items-center justify-center', [index + 1]),
+        h('span', 'w-5 h-5 rounded-sm bg-[#1F4E78] text-white text-xs font-semibold flex items-center justify-center', [index + 1]),
         down
       ]),
       h('div', 'flex-1 min-w-0', [

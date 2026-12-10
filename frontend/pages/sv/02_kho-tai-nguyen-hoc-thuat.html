@@ -55,11 +55,11 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[22px]">menu</span>
 </button>
 <a class="flex items-center gap-2.5 group" href="01_trang-chu.html">
-<div class="w-9 h-9 rounded-lg bg-[#1F4E78] flex items-center justify-center text-white font-bold text-base tracking-tight shadow-xs transition-transform group-hover:scale-105">
+<div class="w-9 h-9 rounded-lg bg-[#1F4E78] flex items-center justify-center text-white font-semibold text-base tracking-tight shadow-xs transition-transform">
           UIT
         </div>
 <div class="hidden sm:flex flex-col">
-<span class="font-bold text-[17px] text-[#1F4E78] leading-none tracking-tight">UIT CONNECT</span>
+<span class="font-semibold text-[18px] text-[#1F4E78] leading-none tracking-tight">UIT CONNECT</span>
 <span class="text-[11px] text-[#5F6368] font-medium leading-none mt-1">Cổng Kết Nối Tri Thức UIT</span>
 </div>
 </a>
@@ -72,9 +72,9 @@ tailwind.config = {
 <div class="flex items-center gap-3 shrink-0">
 <button aria-label="Thông báo" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" type="button">
 <span class="material-symbols-outlined text-[22px]">notifications</span>
-<span class="absolute top-2 right-2 w-4 h-4 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">3</span>
+<span class="absolute top-2 right-2 w-4 h-4 bg-red-600 text-white text-[11px] font-semibold rounded-full flex items-center justify-center shadow-xs">3</span>
 </button>
-<div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-bold text-xs shadow-xs cursor-pointer hover:ring-2 hover:ring-[#1F4E78]/30 transition-all" onclick="openLogoutModal()">
+<div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-semibold text-xs shadow-xs cursor-pointer hover:ring-2 hover:ring-[#1F4E78]/30 transition" onclick="openLogoutModal()">
         AN
       </div>
 </div>
@@ -82,10 +82,10 @@ tailwind.config = {
 <!-- MAIN APP BODY: Sidebar + Content -->
 <div class="app-body flex-1 flex w-full relative">
 <!-- SIDEBAR -->
-<aside class="w-[260px] bg-white border-r border-slate-200 flex flex-col justify-between py-4 px-3 shrink-0 transition-all duration-300 ease-in-out overflow-y-auto" id="sidebar">
+<aside class="w-[260px] bg-white border-r border-slate-200 flex flex-col justify-between py-4 px-3 shrink-0 transition duration-300 ease-in-out overflow-y-auto" id="sidebar">
 <div class="flex flex-col">
 <nav class="flex flex-col space-y-1" aria-label="Điều hướng chính">
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-3 pb-1 transition-all duration-200">Tổng quan &amp; Học thuật</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-3 pb-1 transition duration-200">Tổng quan &amp; Học thuật</div>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="01_trang-chu.html" title="Trang chủ">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">home</span>
 <span class="sidebar-text truncate">Trang chủ</span>
@@ -108,13 +108,13 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">groups</span>
 <span class="sidebar-text truncate">Nhóm nghiên cứu &amp; Lab</span>
 </a>
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition-all duration-200">Kết nối &amp; Ứng tuyển</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Kết nối &amp; Ứng tuyển</div>
 <a class="nav-item has-badge group flex items-center justify-between h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors" href="07_cho-ghep-nhom.html" title="Chợ ghép nhóm">
 <div class="flex items-center gap-3 min-w-0">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">diversity_3</span>
 <span class="sidebar-text truncate">Chợ ghép nhóm</span>
 </div>
-<span class="sidebar-badge text-[12px] font-bold text-slate-800">2</span>
+<span class="sidebar-badge text-[12px] font-semibold text-slate-800">2</span>
 </a>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="08_danh-ba-giang-vien-co-van.html" title="Đề xuất cố vấn">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">psychology</span>
@@ -128,7 +128,7 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">payments</span>
 <span class="sidebar-text truncate">Học bổng &amp; Tài trợ</span>
 </a>
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition-all duration-200">Tài liệu &amp; Cài đặt</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Tài liệu &amp; Cài đặt</div>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="12_kho-tai-nguyen-da-luu.html" title="Kho tài nguyên đã lưu">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">bookmark</span>
 <span class="sidebar-text truncate">Kho tài nguyên đã lưu</span>
@@ -160,7 +160,7 @@ tailwind.config = {
 <!-- Breadcrumb -->
 <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[12px] text-slate-500">
 <a class="hover:text-[#1F4E78] transition-colors flex items-center gap-1" href="01_trang-chu.html">
-<span class="material-symbols-outlined text-[15px]">home</span>
+<span class="material-symbols-outlined text-[16px]">home</span>
               Trang chủ
             </a>
 <span class="text-slate-300">/</span>
@@ -171,11 +171,10 @@ tailwind.config = {
 <!-- Page Title & Headline Section -->
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
 <div>
-<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[12px] font-semibold mb-2.5">
-<span class="material-symbols-outlined text-[15px]">school</span>
+<div class="text-[12px] font-semibold text-slate-500 mb-2">
               KHO TÀI NGUYÊN HỌC THUẬT UIT
             </div>
-<h1 class="text-2xl lg:text-3xl font-bold text-[#1A1A1A] leading-tight mb-2 tracking-tight">
+<h1 class="text-2xl lg:text-3xl font-semibold text-[#1A1A1A] leading-tight mb-2 tracking-tight">
               Kho Tài nguyên &amp; Đề tài Nghiên cứu Khoa học
             </h1>
 <p class="text-sm text-slate-600 max-w-3xl leading-relaxed">
@@ -197,7 +196,7 @@ tailwind.config = {
 <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-xs">
 <div class="relative w-full">
 <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-[20px]">search</span>
-<input class="w-full h-11 pl-10 pr-28 rounded-lg border border-slate-200 text-sm text-[#1A1A1A] placeholder:text-slate-400 focus:outline-none focus:border-[#1F4E78] focus:ring-1 focus:ring-[#1F4E78] transition-all" placeholder="Tìm theo tên đề tài, mã công trình, từ khóa nghiên cứu, giảng viên hướng dẫn..." type="text" value="Computer Vision">
+<input class="w-full h-11 pl-10 pr-28 rounded-lg border border-slate-200 text-sm text-[#1A1A1A] placeholder:text-slate-400 focus:outline-none focus:border-[#1F4E78] focus:ring-1 focus:ring-[#1F4E78] transition" placeholder="Tìm theo tên đề tài, mã công trình, từ khóa nghiên cứu, giảng viên hướng dẫn..." type="text" value="Computer Vision">
 <button class="absolute right-1.5 top-1.5 h-8 px-4 bg-[#1F4E78] hover:bg-[#163A59] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer shadow-xs">
                 Tìm kiếm
               </button>
@@ -205,8 +204,8 @@ tailwind.config = {
 <!-- Trending Chips -->
 <div class="flex items-center flex-wrap gap-2 mt-3 pt-3 border-t border-slate-100">
 <span class="text-xs font-medium text-slate-500 flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px] text-[#1F4E78]">trending_up</span>
-                Xu hướng:
+<span class="material-symbols-outlined text-[16px] text-[#1F4E78]">trending_up</span>
+                Xu hướng
               </span>
 <button class="px-2.5 py-1 rounded-full bg-[#F1F4FA] hover:bg-[#E6F0F7] text-[#1F4E78] text-xs font-medium transition-colors">
                 Edge AI
@@ -233,7 +232,7 @@ tailwind.config = {
 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
 <div class="flex items-center gap-1.5">
 <span class="material-symbols-outlined text-[18px] text-[#1F4E78]">tune</span>
-<span class="text-sm font-bold text-[#1A1A1A]">Bộ lọc nâng cao</span>
+<span class="text-sm font-semibold text-[#1A1A1A]">Bộ lọc nâng cao</span>
 </div>
 <button class="text-xs font-semibold text-[#1F4E78] hover:underline cursor-pointer">
                   Đặt lại
@@ -241,21 +240,21 @@ tailwind.config = {
 </div>
 <!-- 1. Resource Type -->
 <div>
-<label class="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2">Loại tài nguyên</label>
+<label class="block text-xs font-semibold text-[#1A1A1A] uppercase tracking-wider mb-2">Loại tài nguyên</label>
 <div class="space-y-1">
-<button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#1F4E78] text-white text-xs font-semibold shadow-xs transition-all text-left">
+<button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#1F4E78] text-white text-xs font-semibold shadow-xs transition text-left">
 <span class="">Tất cả</span>
 <span class="text-[11px] bg-white/20 px-1.5 py-0.5 rounded">1,280</span>
 </button>
-<button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium transition-all text-left">
+<button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium transition text-left">
 <span class="">Đề tài NCKH</span>
 <span class="text-[11px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">620</span>
 </button>
-<button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium transition-all text-left">
+<button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium transition text-left">
 <span class="">Sản phẩm công nghệ</span>
 <span class="text-[11px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">410</span>
 </button>
-<button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium transition-all text-left">
+<button class="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 text-xs font-medium transition text-left">
 <span class="">Bài báo / Luận văn</span>
 <span class="text-[11px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">250</span>
 </button>
@@ -263,7 +262,7 @@ tailwind.config = {
 </div>
 <div class="border-t border-slate-100 pt-3">
 <!-- 2. Faculty -->
-<label class="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2">Khoa đào tạo</label>
+<label class="block text-xs font-semibold text-[#1A1A1A] uppercase tracking-wider mb-2">Khoa đào tạo</label>
 <div class="space-y-2 text-xs">
 <label class="flex items-center justify-between cursor-pointer group">
 <div class="flex items-center gap-2">
@@ -304,7 +303,7 @@ tailwind.config = {
 </div>
 <div class="border-t border-slate-100 pt-3">
 <!-- 3. Key Research Field -->
-<label class="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2">Lĩnh vực trọng điểm</label>
+<label class="block text-xs font-semibold text-[#1A1A1A] uppercase tracking-wider mb-2">Lĩnh vực trọng điểm</label>
 <div class="space-y-2 text-xs">
 <label class="flex items-center justify-between cursor-pointer group">
 <div class="flex items-center gap-2">
@@ -338,15 +337,15 @@ tailwind.config = {
 </div>
 <div class="border-t border-slate-100 pt-3">
 <!-- 4. Technology & Skills -->
-<label class="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2">Công nghệ &amp; Kỹ năng</label>
+<label class="block text-xs font-semibold text-[#1A1A1A] uppercase tracking-wider mb-2">Công nghệ &amp; Kỹ năng</label>
 <div class="flex flex-wrap gap-1.5 mb-2">
 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-semibold">
                     PyTorch
-                    <span class="material-symbols-outlined text-[13px] cursor-pointer hover:text-red-600">close</span>
+                    <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-red-600">close</span>
 </span>
 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-semibold">
                     TensorRT
-                    <span class="material-symbols-outlined text-[13px] cursor-pointer hover:text-red-600">close</span>
+                    <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-red-600">close</span>
 </span>
 </div>
 <div class="flex flex-wrap gap-1">
@@ -359,8 +358,8 @@ tailwind.config = {
 <div class="border-t border-slate-100 pt-3">
 <!-- 5. TRL (1 - 9) -->
 <div class="flex items-center justify-between mb-2">
-<label class="text-xs font-bold text-[#1A1A1A] uppercase tracking-wider">Mức sẵn sàng (TRL)</label>
-<span class="px-2 py-0.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-bold font-mono">TRL 4 - 8</span>
+<label class="text-xs font-semibold text-[#1A1A1A] uppercase tracking-wider">Mức sẵn sàng (TRL)</label>
+<span class="px-2 py-0.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-semibold font-mono">TRL 4 - 8</span>
 </div>
 <div class="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden relative mb-2">
 <div class="absolute left-[33%] right-[11%] top-0 bottom-0 bg-[#1F4E78] rounded-full"></div>
@@ -378,7 +377,7 @@ tailwind.config = {
 <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 mb-4">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 <div class="text-sm text-slate-700">
-                    Tìm thấy <strong class="text-[#1F4E78] font-bold">182</strong> kết quả công trình
+                    Tìm thấy <strong class="text-[#1F4E78] font-semibold">182</strong> kết quả công trình
                   </div>
 <div class="flex items-center gap-3 self-end sm:self-auto">
 <!-- Sort Dropdown -->
@@ -407,15 +406,15 @@ tailwind.config = {
 <span class="text-xs text-slate-500">Đang áp dụng:</span>
 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F1F4FA] text-slate-700 text-xs border border-slate-200">
                     Khoa học Máy tính
-                    <span class="material-symbols-outlined text-[13px] cursor-pointer hover:text-red-600">close</span>
+                    <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-red-600">close</span>
 </span>
 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F1F4FA] text-slate-700 text-xs border border-slate-200">
                     Trí tuệ nhân tạo (AI)
-                    <span class="material-symbols-outlined text-[13px] cursor-pointer hover:text-red-600">close</span>
+                    <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-red-600">close</span>
 </span>
 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-xs font-semibold">
                     TRL: 4 - 8
-                    <span class="material-symbols-outlined text-[13px] cursor-pointer hover:text-red-600">close</span>
+                    <span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-red-600">close</span>
 </span>
 <button class="text-xs text-red-600 hover:underline cursor-pointer ml-1 font-medium">
                     Xóa tất cả
@@ -425,7 +424,7 @@ tailwind.config = {
 <!-- RESOURCE CARDS GRID (3 Columns) -->
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
 <!-- CARD 1 -->
-<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between h-full group">
+<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition flex flex-col justify-between h-full group">
 <div>
 <!-- Row 1: Badges & TRL -->
 <div class="flex items-center justify-between gap-1 mb-2.5">
@@ -439,19 +438,19 @@ tailwind.config = {
 </div>
 <!-- TRL Badge -->
 <div class="flex items-center gap-1.5 shrink-0 bg-[#F1F4FA] px-2 py-0.5 rounded">
-<span class="text-[11px] font-bold font-mono text-[#1F4E78]">TRL 6</span>
+<span class="text-[11px] font-semibold font-mono text-[#1F4E78]">TRL 6</span>
 <div class="w-7 h-1.5 bg-slate-200 rounded-full overflow-hidden">
 <div class="bg-[#1F4E78] h-full w-[66%]"></div>
 </div>
 </div>
 </div>
 <!-- Row 2: Title -->
-<h3 class="text-base font-bold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
+<h3 class="text-base font-semibold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
                       Hệ thống AI Edge giám sát an toàn giao thông đô thị thông minh
                     </h3>
 <!-- Row 3: Meta -->
 <div class="text-xs text-slate-600 flex items-center gap-1.5 mb-2.5">
-<span class="material-symbols-outlined text-[15px] text-slate-400">groups</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
 <span class="truncate">Nhóm VisionLab · GVHD: TS. Nguyễn Văn A</span>
 </div>
 <!-- Row 4: Single line tag + skills -->
@@ -470,12 +469,12 @@ tailwind.config = {
 <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
 <span class="text-xs text-slate-500 font-medium">15/10/2024</span>
 <a class="text-xs font-semibold text-[#1F4E78] hover:text-[#163A59] flex items-center gap-1" href="03_chi-tiet-tai-nguyen.html">
-                      Xem chi tiết <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                      Xem chi tiết <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
 </div>
 </article>
 <!-- CARD 2 -->
-<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between h-full group">
+<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition flex flex-col justify-between h-full group">
 <div>
 <div class="flex items-center justify-between gap-1 mb-2.5">
 <div class="flex items-center gap-1.5 flex-wrap">
@@ -487,17 +486,17 @@ tailwind.config = {
                         </span>
 </div>
 <div class="flex items-center gap-1.5 shrink-0 bg-[#F1F4FA] px-2 py-0.5 rounded">
-<span class="text-[11px] font-bold font-mono text-[#1F4E78]">TRL 7</span>
+<span class="text-[11px] font-semibold font-mono text-[#1F4E78]">TRL 7</span>
 <div class="w-7 h-1.5 bg-slate-200 rounded-full overflow-hidden">
 <div class="bg-[#1F4E78] h-full w-[77%]"></div>
 </div>
 </div>
 </div>
-<h3 class="text-base font-bold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
+<h3 class="text-base font-semibold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
                       Kiến trúc Vi mạch AI NPU tăng tốc xử lý tín hiệu Radar trên UAV
                     </h3>
 <div class="text-xs text-slate-600 flex items-center gap-1.5 mb-2.5">
-<span class="material-symbols-outlined text-[15px] text-slate-400">groups</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
 <span class="truncate">Nhóm CE-Robotics · GVHD: TS. Lê Thị B</span>
 </div>
 <div class="flex items-center gap-1 overflow-hidden whitespace-nowrap mb-3 text-xs">
@@ -513,12 +512,12 @@ tailwind.config = {
 <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
 <span class="text-xs text-slate-500 font-medium">02/10/2024</span>
 <a class="text-xs font-semibold text-[#1F4E78] hover:text-[#163A59] flex items-center gap-1" href="03_chi-tiet-tai-nguyen.html">
-                      Xem chi tiết <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                      Xem chi tiết <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
 </div>
 </article>
 <!-- CARD 3 -->
-<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between h-full group">
+<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition flex flex-col justify-between h-full group">
 <div>
 <div class="flex items-center justify-between gap-1 mb-2.5">
 <div class="flex items-center gap-1.5 flex-wrap">
@@ -530,17 +529,17 @@ tailwind.config = {
                         </span>
 </div>
 <div class="flex items-center gap-1.5 shrink-0 bg-[#F1F4FA] px-2 py-0.5 rounded">
-<span class="text-[11px] font-bold font-mono text-[#1F4E78]">TRL 5</span>
+<span class="text-[11px] font-semibold font-mono text-[#1F4E78]">TRL 5</span>
 <div class="w-7 h-1.5 bg-slate-200 rounded-full overflow-hidden">
 <div class="bg-[#1F4E78] h-full w-[55%]"></div>
 </div>
 </div>
 </div>
-<h3 class="text-base font-bold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
+<h3 class="text-base font-semibold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
                       Mô hình ngôn ngữ lớn thu gọn cho trợ lý học tập cá nhân hóa sinh viên
                     </h3>
 <div class="text-xs text-slate-600 flex items-center gap-1.5 mb-2.5">
-<span class="material-symbols-outlined text-[15px] text-slate-400">groups</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
 <span class="truncate">Nhóm EduAI · GVHD: PGS.TS. Trần Văn C</span>
 </div>
 <div class="flex items-center gap-1 overflow-hidden whitespace-nowrap mb-3 text-xs">
@@ -556,12 +555,12 @@ tailwind.config = {
 <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
 <span class="text-xs text-slate-500 font-medium">28/09/2024</span>
 <a class="text-xs font-semibold text-[#1F4E78] hover:text-[#163A59] flex items-center gap-1" href="03_chi-tiet-tai-nguyen.html">
-                      Xem chi tiết <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                      Xem chi tiết <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
 </div>
 </article>
 <!-- CARD 4 -->
-<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between h-full group">
+<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition flex flex-col justify-between h-full group">
 <div>
 <div class="flex items-center justify-between gap-1 mb-2.5">
 <div class="flex items-center gap-1.5 flex-wrap">
@@ -573,17 +572,17 @@ tailwind.config = {
                         </span>
 </div>
 <div class="flex items-center gap-1.5 shrink-0 bg-[#F1F4FA] px-2 py-0.5 rounded">
-<span class="text-[11px] font-bold font-mono text-[#1F4E78]">TRL 4</span>
+<span class="text-[11px] font-semibold font-mono text-[#1F4E78]">TRL 4</span>
 <div class="w-7 h-1.5 bg-slate-200 rounded-full overflow-hidden">
 <div class="bg-[#1F4E78] h-full w-[44%]"></div>
 </div>
 </div>
 </div>
-<h3 class="text-base font-bold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
+<h3 class="text-base font-semibold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
                       Nền tảng Federated Learning bảo mật thông tin y tế đa trung tâm
                     </h3>
 <div class="text-xs text-slate-600 flex items-center gap-1.5 mb-2.5">
-<span class="material-symbols-outlined text-[15px] text-slate-400">groups</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
 <span class="truncate">Nhóm HealthTech · GVHD: TS. Nguyễn Văn A</span>
 </div>
 <div class="flex items-center gap-1 overflow-hidden whitespace-nowrap mb-3 text-xs">
@@ -599,12 +598,12 @@ tailwind.config = {
 <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
 <span class="text-xs text-slate-500 font-medium">20/09/2024</span>
 <a class="text-xs font-semibold text-[#1F4E78] hover:text-[#163A59] flex items-center gap-1" href="03_chi-tiet-tai-nguyen.html">
-                      Xem chi tiết <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                      Xem chi tiết <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
 </div>
 </article>
 <!-- CARD 5 -->
-<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between h-full group">
+<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition flex flex-col justify-between h-full group">
 <div>
 <div class="flex items-center justify-between gap-1 mb-2.5">
 <div class="flex items-center gap-1.5 flex-wrap">
@@ -616,17 +615,17 @@ tailwind.config = {
                         </span>
 </div>
 <div class="flex items-center gap-1.5 shrink-0 bg-[#F1F4FA] px-2 py-0.5 rounded">
-<span class="text-[11px] font-bold font-mono text-[#1F4E78]">TRL 8</span>
+<span class="text-[11px] font-semibold font-mono text-[#1F4E78]">TRL 8</span>
 <div class="w-7 h-1.5 bg-slate-200 rounded-full overflow-hidden">
 <div class="bg-[#1F4E78] h-full w-[88%]"></div>
 </div>
 </div>
 </div>
-<h3 class="text-base font-bold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
+<h3 class="text-base font-semibold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
                       Hệ thống truy xuất nguồn gốc chuỗi cung ứng bằng Consortium Blockchain
                     </h3>
 <div class="text-xs text-slate-600 flex items-center gap-1.5 mb-2.5">
-<span class="material-symbols-outlined text-[15px] text-slate-400">groups</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
 <span class="truncate">Nhóm TrustChain · GVHD: TS. Lê Thị B</span>
 </div>
 <div class="flex items-center gap-1 overflow-hidden whitespace-nowrap mb-3 text-xs">
@@ -642,12 +641,12 @@ tailwind.config = {
 <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
 <span class="text-xs text-slate-500 font-medium">12/09/2024</span>
 <a class="text-xs font-semibold text-[#1F4E78] hover:text-[#163A59] flex items-center gap-1" href="03_chi-tiet-tai-nguyen.html">
-                      Xem chi tiết <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                      Xem chi tiết <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
 </div>
 </article>
 <!-- CARD 6 -->
-<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition-all flex flex-col justify-between h-full group">
+<article class="bg-white rounded-xl border border-slate-200 shadow-xs p-4 hover:shadow-md hover:border-slate-300 transition flex flex-col justify-between h-full group">
 <div>
 <div class="flex items-center justify-between gap-1 mb-2.5">
 <div class="flex items-center gap-1.5 flex-wrap">
@@ -659,17 +658,17 @@ tailwind.config = {
                         </span>
 </div>
 <div class="flex items-center gap-1.5 shrink-0 bg-[#F1F4FA] px-2 py-0.5 rounded">
-<span class="text-[11px] font-bold font-mono text-[#1F4E78]">TRL 5</span>
+<span class="text-[11px] font-semibold font-mono text-[#1F4E78]">TRL 5</span>
 <div class="w-7 h-1.5 bg-slate-200 rounded-full overflow-hidden">
 <div class="bg-[#1F4E78] h-full w-[55%]"></div>
 </div>
 </div>
 </div>
-<h3 class="text-base font-bold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
+<h3 class="text-base font-semibold text-[#1A1A1A] group-hover:text-[#1F4E78] transition-colors line-clamp-2 mb-2 leading-snug">
                       Phát hiện tấn công phân tán trên hạ tầng mạng bằng Graph Neural Networks
                     </h3>
 <div class="text-xs text-slate-600 flex items-center gap-1.5 mb-2.5">
-<span class="material-symbols-outlined text-[15px] text-slate-400">groups</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">groups</span>
 <span class="truncate">Nhóm NetSec · GVHD: PGS.TS. Trần Văn C</span>
 </div>
 <div class="flex items-center gap-1 overflow-hidden whitespace-nowrap mb-3 text-xs">
@@ -685,7 +684,7 @@ tailwind.config = {
 <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
 <span class="text-xs text-slate-500 font-medium">05/09/2024</span>
 <a class="text-xs font-semibold text-[#1F4E78] hover:text-[#163A59] flex items-center gap-1" href="03_chi-tiet-tai-nguyen.html">
-                      Xem chi tiết <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                      Xem chi tiết <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
 </div>
 </article>
@@ -700,7 +699,7 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[16px]">chevron_left</span>
 <span class="">Trước</span>
 </button>
-<button class="w-8 h-8 rounded-lg bg-[#1F4E78] text-white text-xs font-bold flex items-center justify-center shadow-xs">1</button>
+<button class="w-8 h-8 rounded-lg bg-[#1F4E78] text-white text-xs font-semibold flex items-center justify-center shadow-xs">1</button>
 <button class="w-8 h-8 rounded-lg text-[#1A1A1A] hover:bg-[#F1F4FA] text-xs font-medium flex items-center justify-center transition-colors">2</button>
 <button class="w-8 h-8 rounded-lg text-[#1A1A1A] hover:bg-[#F1F4FA] text-xs font-medium flex items-center justify-center transition-colors">3</button>
 <span class="px-1 text-slate-400 text-xs">...</span>
@@ -725,7 +724,7 @@ tailwind.config = {
   <div class="site-footer-grid">
     <!-- Column 1: Brand & Overview -->
     <div class="flex flex-col">
-      <div class="flex items-center gap-2 font-bold text-white text-xl">
+      <div class="flex items-center gap-2 font-semibold text-white text-xl">
         <div class="w-8 h-8 rounded-lg bg-white text-[#163A59] flex items-center justify-center font-extrabold text-sm shadow-xs">
           UIT
         </div>
@@ -805,7 +804,7 @@ tailwind.config = {
 <!-- LOGOUT CONFIRMATION MODAL -->
 <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs transition-opacity duration-300 opacity-0 pointer-events-none" id="logout-modal">
 <div class="fixed inset-0" id="logout-modal-backdrop" onclick="closeLogoutModal()"></div>
-<div class="relative w-full max-w-md bg-white rounded-xl shadow-md border border-[#E1E5EA] p-6 z-10 transform transition-all duration-300 scale-95" id="logout-modal-card">
+<div class="relative w-full max-w-md bg-white rounded-xl shadow-md border border-[#E1E5EA] p-6 z-10 transform transition duration-300 scale-95" id="logout-modal-card">
 <!-- Header -->
 <div class="flex items-start justify-between pb-3 border-b border-[#E1E5EA]">
 <div class="flex items-center gap-3">
@@ -813,7 +812,7 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[24px]">logout</span>
 </div>
 <div>
-<h3 class="text-base font-bold text-[#1A1A1A] leading-tight">Xác nhận đăng xuất</h3>
+<h3 class="text-base font-semibold text-[#1A1A1A] leading-tight">Xác nhận đăng xuất</h3>
 <p class="text-xs text-[#5F6368] mt-0.5">Phiên làm việc: Nguyễn Văn An (K18 KHMT)</p>
 </div>
 </div>
@@ -856,15 +855,15 @@ tailwind.config = {
       emptyBtn.addEventListener('click', function () {
         emptyBox.classList.remove('hidden');
         skeletonBox.classList.add('hidden');
-        emptyBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-[#1F4E78] shadow-xs transition-all cursor-pointer";
-        skeletonBtn.className = "px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-[#1A1A1A] transition-all cursor-pointer";
+        emptyBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-[#1F4E78] shadow-xs transition cursor-pointer";
+        skeletonBtn.className = "px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-[#1A1A1A] transition cursor-pointer";
       });
 
       skeletonBtn.addEventListener('click', function () {
         skeletonBox.classList.remove('hidden');
         emptyBox.classList.add('hidden');
-        skeletonBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-[#1F4E78] shadow-xs transition-all cursor-pointer";
-        emptyBtn.className = "px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-[#1A1A1A] transition-all cursor-pointer";
+        skeletonBtn.className = "px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-[#1F4E78] shadow-xs transition cursor-pointer";
+        emptyBtn.className = "px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-[#1A1A1A] transition cursor-pointer";
       });
     }
 })();

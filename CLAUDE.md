@@ -92,7 +92,6 @@ Bản hướng dẫn từng bước trên VS Code cho thành viên mới dùng G
 ```
 IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
 ├── frontend/   index.html (trang tổng quan công khai), pages/{auth,sv,gv,dn,khach}/, assets/{css,js,img}/
-├── frontend-new/ giao diện SV đã unslop; máy chủ lấy /pages/sv/ và /assets/ từ đây
 ├── backend/    src/{server,config,db}.js, src/{shared,auth,public}/, src/{sv,dn}/<NN-màn>/, scripts/, tests/
 ├── database/   schema.postgres.sql, migrations/, seed*.sql, reset.sql, test_supabase.sql
 ├── docs/       DESIGN.md (design system), datab.pdf (yêu cầu dữ liệu), BUGS.md, TEST_*.md, ai/ (thiết kế AI)
@@ -108,7 +107,6 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
 ## 5. Kiến trúc backend
 
 - `server.js` phục vụ cả API (`/api/...`) và thư mục `frontend/` trên cùng cổng, nên không vướng CORS.
-  - Riêng trang chủ, `/pages/{auth,khach,sv,dn}/` và `/assets/` lấy từ `frontend-new/` (giao diện đã unslop, 10/12/2026); sửa các trang và JS này ở `frontend-new/`. Trang GV vẫn ở `frontend/`. GitHub Pages vẫn đưa `frontend/` (giao diện cũ).
 - Thư mục theo **vai trò → màn hình → chức năng**: `src/<sv|dn|gv|admin>/<số>-<tên-màn>/<chức-năng>.routes.js` + `.service.js` (sơ đồ đầy đủ ở `backend/README.md`). Đăng nhập ở `auth/`, API khách ở `public/`, code dùng chung ở `shared/` (`authMiddleware`, `errors`, `validation`, `resourceOwnership`, `rdFiles`).
 - Tách lớp: `*.routes.js` kiểm tra đầu vào → `*.service.js` nghiệp vụ + truy vấn Supabase. Không truy vấn CSDL trong route. Được import service của màn khác, không import route của màn khác.
 - Lỗi: ném `AppError(status, code, message)`; trả về luôn có dạng `{ code, message }`.
@@ -173,7 +171,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
   - Frontend gọi các API DN qua `assets/js/dn-api.js`. Mở bằng `file://` hoặc máy chủ lỗi thì dùng dữ liệu mẫu và báo "chưa lưu".
     DN-04/14/15 chưa có API; DN-05 mới có API đăng bài (chưa có lưu nháp, sửa, xóa, tệp đính kèm).
 - Thêm API mới: tạo file trong thư mục màn hình, gắn route ở `server.js` kèm `chiSv` / `chiDn` / `chiChoVaiTro(...)`, cập nhật `backend/README.md` (các bước ở `CONTRIBUTING.md` mục 6).
-- `sv/04-ho-so-nang-luc-cv/cv-pdf.service.js` đọc `frontend/assets/` bằng đường dẫn tương đối: đổi độ sâu thư mục thì phải sửa và thử xuất PDF (chưa bộ test nào phủ phần này). PDF đọc `frontend/assets/` dù trang SV chạy từ `frontend-new/`: sửa `cv-preview.*` thì sửa cả hai.
+- `sv/04-ho-so-nang-luc-cv/cv-pdf.service.js` đọc `frontend/assets/` bằng đường dẫn tương đối: đổi độ sâu thư mục thì phải sửa và thử xuất PDF (chưa bộ test nào phủ phần này).
 - Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `020`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
 - Bài học kỹ thuật (đã gặp lỗi thật):
   - Supabase trả **tối đa 1000 dòng mỗi truy vấn**, cắt bớt không báo lỗi. Không tải cả bảng về để tự đếm; để CSDL đếm (view, hàm SQL), ví dụ `v_giang_vien_so_lieu` (migration 015).

@@ -233,11 +233,11 @@ main > :last-child { margin-bottom: 0 !important; }
 <span class="material-symbols-outlined text-[22px]">menu</span>
 </button>
 <a class="flex items-center gap-2.5 group" href="01_trang-chu.html">
-<div class="w-9 h-9 rounded-lg bg-[#1F4E78] flex items-center justify-center text-white font-bold text-base tracking-tight shadow-xs transition-transform group-hover:scale-105">
+<div class="w-9 h-9 rounded-lg bg-[#1F4E78] flex items-center justify-center text-white font-semibold text-base tracking-tight shadow-xs transition-transform">
           UIT
         </div>
 <div class="hidden sm:flex flex-col">
-<span class="font-bold text-[17px] text-[#1F4E78] leading-none tracking-tight">UIT CONNECT</span>
+<span class="font-semibold text-[18px] text-[#1F4E78] leading-none tracking-tight">UIT CONNECT</span>
 <span class="text-[11px] text-[#5F6368] font-medium leading-none mt-1">Cổng Kết Nối Tri Thức UIT</span>
 </div>
 </a>
@@ -250,9 +250,9 @@ main > :last-child { margin-bottom: 0 !important; }
 <div class="flex items-center gap-3 shrink-0">
 <button aria-label="Thông báo" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" type="button">
 <span class="material-symbols-outlined text-[22px]">notifications</span>
-<span class="absolute top-2 right-2 w-4 h-4 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">3</span>
+<span class="absolute top-2 right-2 w-4 h-4 bg-red-600 text-white text-[11px] font-semibold rounded-full flex items-center justify-center shadow-xs">3</span>
 </button>
-<div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-bold text-xs shadow-xs cursor-pointer hover:ring-2 hover:ring-[#1F4E78]/30 transition-all" onclick="openLogoutModal()">
+<div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-semibold text-xs shadow-xs cursor-pointer hover:ring-2 hover:ring-[#1F4E78]/30 transition" onclick="openLogoutModal()">
         AN
       </div>
 </div>
@@ -260,10 +260,10 @@ main > :last-child { margin-bottom: 0 !important; }
 <!-- MAIN APP BODY: Sidebar + Content -->
 <div class="app-body flex-1 flex w-full relative">
 <!-- SIDEBAR -->
-<aside class="w-[260px] bg-white border-r border-slate-200 flex flex-col justify-between py-4 px-3 shrink-0 transition-all duration-300 ease-in-out overflow-y-auto" id="sidebar">
+<aside class="w-[260px] bg-white border-r border-slate-200 flex flex-col justify-between py-4 px-3 shrink-0 transition duration-300 ease-in-out overflow-y-auto" id="sidebar">
 <div class="flex flex-col">
 <nav class="flex flex-col space-y-1" aria-label="Điều hướng chính">
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-3 pb-1 transition-all duration-200">Tổng quan &amp; Học thuật</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-3 pb-1 transition duration-200">Tổng quan &amp; Học thuật</div>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="01_trang-chu.html" title="Trang chủ">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">home</span>
 <span class="sidebar-text truncate">Trang chủ</span>
@@ -286,13 +286,13 @@ main > :last-child { margin-bottom: 0 !important; }
 <span class="material-symbols-outlined text-[20px] text-[#001d35] shrink-0">groups</span>
 <span class="sidebar-text truncate">Nhóm nghiên cứu &amp; Lab</span>
 </a>
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition-all duration-200">Kết nối &amp; Ứng tuyển</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Kết nối &amp; Ứng tuyển</div>
 <a class="nav-item has-badge group flex items-center justify-between h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors" href="07_cho-ghep-nhom.html" title="Chợ ghép nhóm">
 <div class="flex items-center gap-3 min-w-0">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">diversity_3</span>
 <span class="sidebar-text truncate">Chợ ghép nhóm</span>
 </div>
-<span class="sidebar-badge text-[12px] font-bold text-slate-800">2</span>
+<span class="sidebar-badge text-[12px] font-semibold text-slate-800">2</span>
 </a>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="08_danh-ba-giang-vien-co-van.html" title="Đề xuất cố vấn">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">psychology</span>
@@ -306,7 +306,7 @@ main > :last-child { margin-bottom: 0 !important; }
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">payments</span>
 <span class="sidebar-text truncate">Học bổng &amp; Tài trợ</span>
 </a>
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition-all duration-200">Tài liệu &amp; Cài đặt</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Tài liệu &amp; Cài đặt</div>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="12_kho-tai-nguyen-da-luu.html" title="Kho tài nguyên đã lưu">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">bookmark</span>
 <span class="sidebar-text truncate">Kho tài nguyên đã lưu</span>
@@ -339,7 +339,7 @@ main > :last-child { margin-bottom: 0 !important; }
 <div class="flex flex-col gap-1">
 <nav class="flex items-center gap-2 text-slate-500 text-xs font-medium">
 <a class="hover:text-[#1F4E78] transition-colors flex items-center gap-1" href="01_trang-chu.html">
-<span class="material-symbols-outlined text-[15px]">home</span>
+<span class="material-symbols-outlined text-[16px]">home</span>
 <span class="">Trang chủ</span>
 </a>
 <span class="text-slate-300">/</span>
@@ -353,7 +353,7 @@ main > :last-child { margin-bottom: 0 !important; }
 <div class="flex flex-col @6xl:flex-row @6xl:items-center justify-between gap-5">
 <div class="flex flex-col @md:flex-row @md:items-center gap-4 @md:gap-6 min-w-0">
 <div class="relative shrink-0 self-start @md:self-center">
-<div id="team-logo" class="overflow-hidden w-24 h-24 @2xl:w-28 @2xl:h-28 rounded-2xl bg-[#1F4E78] text-white flex items-center justify-center font-bold text-2xl @2xl:text-3xl tracking-wider shadow-md shrink-0">
+<div id="team-logo" class="overflow-hidden w-24 h-24 @2xl:w-28 @2xl:h-28 rounded-2xl bg-[#1F4E78] text-white flex items-center justify-center font-semibold text-2xl @2xl:text-3xl tracking-wider shadow-md shrink-0">
         VLAB
       </div>
 <button id="team-avatar-btn" type="button" class="hidden absolute -bottom-2 -right-2 w-10 h-10 rounded-full bg-white text-[#1F4E78] border border-slate-200 shadow-sm hover:bg-[#E6F0F7] flex items-center justify-center" aria-label="Đổi ảnh nhóm" title="Đổi ảnh nhóm" aria-haspopup="dialog">
@@ -362,9 +362,9 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 <div class="flex flex-col min-w-0">
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-<h1 id="team-title" class="min-w-0 text-3xl @2xl:text-4xl font-bold text-[#1A1A1A] tracking-tight break-words">VisionLab UIT - K18</h1>
+<h1 id="team-title" class="min-w-0 text-3xl @2xl:text-4xl font-semibold text-[#1A1A1A] tracking-tight break-words">VisionLab UIT - K18</h1>
 <span id="team-status" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-<span id="team-status-dot" class="w-2.5 h-2.5 shrink-0 rounded-xl bg-emerald-500 animate-pulse"></span>
+<span id="team-status-dot" class="w-2.5 h-2.5 shrink-0 rounded-xl bg-emerald-500"></span>
 <span id="team-status-text">Đang hoạt động (HK1 2026-2027)</span>
           </span>
 <select id="team-picker" aria-label="Chọn nhóm đang xem" class="hidden max-w-full h-9 py-0 pl-3 pr-8 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-[#1F4E78]"></select>
@@ -375,9 +375,9 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 </div>
 <div class="flex flex-wrap items-center gap-3 shrink-0 @6xl:self-center">
-<button id="invite-open" aria-haspopup="dialog" class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-[#1F4E78] text-white font-semibold text-sm whitespace-nowrap shadow-xs hover:bg-[#163A59] transition-all" type="button">
+<button id="invite-open" aria-haspopup="dialog" class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-[#1F4E78] text-white font-semibold text-sm whitespace-nowrap shadow-xs hover:bg-[#163A59] transition" type="button">
 <span class="material-symbols-outlined text-[20px]">person_add</span>
-<span class="">Mời thành viên mới (+)</span>
+<span class="">Mời thành viên</span>
 </button>
 </div>
 </div>
@@ -385,7 +385,7 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 <!-- Lời mời vào nhóm gửi cho người đang đăng nhập (hiện cả khi chưa có nhóm); nhom-loi-moi.js điền -->
 <section id="my-invitations" class="hidden p-4 sm:p-5 rounded-lg bg-white border-2 border-[#1F4E78]/25 shadow-xs flex-col gap-3" aria-labelledby="my-invitations-title">
-<h2 id="my-invitations-title" class="flex items-center gap-2 text-base font-bold text-[#1A1A1A]">
+<h2 id="my-invitations-title" class="flex items-center gap-2 text-base font-semibold text-[#1A1A1A]">
 <span class="material-symbols-outlined text-[22px] text-[#1F4E78]" aria-hidden="true">mail</span>
 Lời mời dành cho bạn
 </h2>
@@ -393,15 +393,12 @@ Lời mời dành cho bạn
 </section>
 <!-- TEAM SUMMARY STATS STRIP (KPIs) -->
 <div id="team-kpis" data-team-region class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
+<div class="p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:border-[#1F4E78] transition-colors">
 <div class="flex items-center justify-between">
 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Thành viên hiện tại</span>
-<div class="w-9 h-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">groups</span>
-</div>
 </div>
 <div class="mt-3 flex items-baseline gap-1.5">
-<span id="kpi-members" class="text-3xl font-bold text-[#1A1A1A]">4</span>
+<span id="kpi-members" class="text-3xl font-semibold tabular-nums text-[#1A1A1A]">4</span>
 <span id="kpi-members-max" class="text-sm text-slate-500 font-medium">/ 6 SV</span>
 </div>
 <div class="mt-1 flex items-center gap-1 text-xs text-emerald-700 font-medium">
@@ -412,67 +409,49 @@ Lời mời dành cho bạn
 <div id="kpi-members-bar" class="bg-[#1F4E78] h-full rounded-xl" style="width: 66.6%;"></div>
 </div>
 </div>
-<div class="p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
+<div class="p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:border-[#1F4E78] transition-colors">
 <div class="flex items-center justify-between">
 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Đơn xin gia nhập</span>
-<div class="w-9 h-9 rounded bg-red-50 text-red-600 flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">mark_email_unread</span>
-</div>
 </div>
 <div class="mt-3 flex items-baseline gap-1.5">
-<span id="kpi-pending" class="text-3xl font-bold text-[#DC2626]">3</span>
+<span id="kpi-pending" class="text-3xl font-semibold tabular-nums text-[#DC2626]">3</span>
 <span class="text-sm text-slate-500 font-medium">đơn chờ duyệt</span>
 </div>
 <div class="mt-1 flex items-center gap-1 text-xs text-[#DC2626] font-medium">
 <span class="w-1.5 h-1.5 rounded-xl bg-red-500"></span>
 <span id="kpi-pending-hint">2 đơn nộp trong 24 giờ qua</span>
 </div>
-<div class="w-full bg-slate-100 h-1.5 rounded-xl mt-3 overflow-hidden">
-<div id="kpi-pending-bar" class="bg-red-500 h-full rounded-xl" style="width: 75%;"></div>
 </div>
-</div>
-<div class="p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
+<div class="p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:border-[#1F4E78] transition-colors">
 <div class="flex items-center justify-between">
 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tin tuyển quân</span>
-<div class="w-9 h-9 rounded bg-sky-50 text-[#1F4E78] flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">campaign</span>
-</div>
 </div>
 <div class="mt-3 flex items-baseline gap-1.5">
-<span id="kpi-posts" class="text-3xl font-bold text-[#1F4E78]">2</span>
+<span id="kpi-posts" class="text-3xl font-semibold tabular-nums text-[#1F4E78]">2</span>
 <span class="text-sm text-slate-500 font-medium">bài đăng</span>
 </div>
 <div class="mt-1 flex items-center gap-1 text-xs text-slate-500 font-medium">
 <span class="w-1.5 h-1.5 rounded-xl bg-[#1F4E78]"></span>
 <span id="kpi-posts-hint">1 đang mở • 1 đủ chỉ tiêu</span>
 </div>
-<div class="w-full bg-slate-100 h-1.5 rounded-xl mt-3 overflow-hidden">
-<div id="kpi-posts-bar" class="bg-[#1F4E78] h-full rounded-xl" style="width: 50%;"></div>
 </div>
-</div>
-<div class="p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
+<div class="p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:border-[#1F4E78] transition-colors">
 <div class="flex items-center justify-between">
 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Mức TRL cao nhất</span>
-<div class="w-9 h-9 rounded bg-emerald-50 text-emerald-700 flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">rocket_launch</span>
-</div>
 </div>
 <div class="mt-3 flex items-baseline gap-1.5">
-<span id="kpi-trl" class="text-3xl font-bold text-emerald-700 font-mono">TRL 6</span>
+<span id="kpi-trl" class="text-3xl font-semibold text-[#1A1A1A] font-mono tabular-nums">TRL 6</span>
 <span class="text-xs font-mono text-slate-500">/ 9</span>
 </div>
-<div class="mt-1 flex items-center gap-1 text-xs text-emerald-700 font-medium">
+<div class="mt-1 flex items-center gap-1 text-xs text-slate-500 font-medium">
 <span class="material-symbols-outlined text-[16px]">science</span>
 <span id="kpi-trl-hint" class="min-w-0 truncate">Edge AI - Đang thử nghiệm thực tế</span>
-</div>
-<div class="w-full bg-slate-100 h-1.5 rounded-xl mt-3 overflow-hidden">
-<div id="kpi-trl-bar" class="bg-emerald-600 h-full rounded-xl" style="width: 66.6%;"></div>
 </div>
 </div>
 </div>
 <!-- TAB NAVIGATION BAR -->
 <div id="team-tabbar" data-team-region class="bg-white rounded-lg border border-slate-200 shadow-xs grid grid-cols-5 text-sm overflow-hidden">
-<button class="tab-btn flex items-center justify-center gap-2 py-3.5 px-3 font-bold text-[#1F4E78] border-b-2 border-[#1F4E78] bg-slate-50/50 transition-colors cursor-pointer active" onclick="switchTab('tab-info', this)" type="button">
+<button class="tab-btn flex items-center justify-center gap-2 py-3.5 px-3 font-semibold text-[#1F4E78] border-b-2 border-[#1F4E78] bg-slate-50/50 transition-colors cursor-pointer active" onclick="switchTab('tab-info', this)" type="button">
 <span class="material-symbols-outlined text-[18px]">info</span>
 <span class="truncate">Thông tin nhóm</span>
 </button>
@@ -499,7 +478,7 @@ Lời mời dành cho bạn
 </div>
 <div id="team-empty" class="hidden p-10 rounded-lg bg-white border border-slate-200 shadow-xs text-center">
 <span class="material-symbols-outlined text-[40px] text-slate-400">group_off</span>
-<h2 class="mt-2 text-base font-bold text-[#1A1A1A]">Bạn chưa tham gia nhóm nghiên cứu nào</h2>
+<h2 class="mt-2 text-base font-semibold text-[#1A1A1A]">Bạn chưa tham gia nhóm nghiên cứu nào</h2>
 <a class="inline-block mt-3 text-sm font-semibold text-[#1F4E78] hover:underline" href="07_cho-ghep-nhom.html">Tìm nhóm ở Chợ ghép nhóm</a>
 </div>
 <!-- ================= TAB 1: THÔNG TIN NHÓM ================= -->
@@ -512,7 +491,7 @@ Lời mời dành cho bạn
 <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
 <div class="flex items-center gap-2 min-w-0">
 <span class="material-symbols-outlined shrink-0 text-[#1F4E78] text-[22px]">domain</span>
-<h2 class="text-base font-bold text-[#1A1A1A]">Hồ sơ định danh nhóm nghiên cứu</h2>
+<h2 class="text-base font-semibold text-[#1A1A1A]">Hồ sơ định danh nhóm nghiên cứu</h2>
 </div>
 <button class="shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-white text-[#1F4E78] border border-slate-200 hover:bg-[#E6F0F7] hover:border-[#1F4E78]/40 text-xs font-semibold transition-colors" type="button" id="profile-edit" aria-haspopup="dialog">
 <span class="material-symbols-outlined text-[16px]">edit</span>
@@ -522,11 +501,11 @@ Lời mời dành cho bạn
 <dl class="grid grid-cols-1 @lg:grid-cols-[minmax(0,1fr)_auto] @lg:items-center gap-3 p-4 rounded-lg bg-[#E6F0F7]/60 border border-[#1F4E78]/15">
 <div class="min-w-0">
 <dt class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Tên chính thức</dt>
-<dd id="profile-name" class="mt-1 text-lg font-bold text-[#1F4E78] break-words">VisionLab UIT - K18</dd>
+<dd id="profile-name" class="mt-1 text-lg font-semibold text-[#1F4E78] break-words">VisionLab UIT - K18</dd>
 </div>
 <div class="min-w-0 @lg:text-right">
 <dt class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Mã định danh hệ sinh thái</dt>
-<dd class="mt-1.5"><span class="inline-block max-w-full break-all text-xs font-mono font-bold text-[#1F4E78] bg-white border border-[#1F4E78]/20 px-2.5 py-1 rounded-md" id="profile-code">UIT-TEAM-2024-VLAB01</span></dd>
+<dd class="mt-1.5"><span class="inline-block max-w-full break-all text-xs font-mono font-semibold text-[#1F4E78] bg-white border border-[#1F4E78]/20 px-2.5 py-1 rounded-md" id="profile-code">UIT-TEAM-2024-VLAB01</span></dd>
 </div>
 </dl>
 <div>
@@ -567,7 +546,7 @@ Lời mời dành cho bạn
 <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
 <div class="flex items-center gap-2 min-w-0">
 <span class="material-symbols-outlined shrink-0 text-[#1F4E78] text-[22px]">school</span>
-<h2 class="text-base font-bold text-[#1A1A1A]">Cố vấn học thuật</h2>
+<h2 class="text-base font-semibold text-[#1A1A1A]">Cố vấn học thuật</h2>
 </div>
 <span id="advisor-badge" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-semibold whitespace-nowrap bg-emerald-50 text-emerald-800 border border-emerald-200">
 <span class="material-symbols-outlined text-[14px]">verified</span>
@@ -583,12 +562,12 @@ Lời mời dành cho bạn
 </div>
 <div id="advisor-body" class="grid grid-cols-1 @xl:grid-cols-2 @xl:items-center gap-4">
 <div class="flex flex-col items-center text-center gap-3 min-w-0">
-<div class="relative w-28 h-28 shrink-0 rounded-2xl bg-[#1F4E78] text-white flex items-center justify-center text-3xl font-bold tracking-wide shadow-md ring-4 ring-[#E6F0F7]">
+<div class="relative w-28 h-28 shrink-0 rounded-2xl bg-[#1F4E78] text-white flex items-center justify-center text-3xl font-semibold tracking-wide shadow-md ring-4 ring-[#E6F0F7]">
 <span id="advisor-initials">TQD</span>
-            <span class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm ring-4 ring-white font-bold" aria-hidden="true">✓</span>
+            <span class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-sm ring-4 ring-white font-semibold" aria-hidden="true">✓</span>
 </div>
 <div class="min-w-0 mt-1">
-<h3 id="advisor-name" class="text-lg font-bold text-[#1A1A1A] leading-snug break-words">PGS.TS. Trần Quốc Dũng</h3>
+<h3 id="advisor-name" class="text-lg font-semibold text-[#1A1A1A] leading-snug break-words">PGS.TS. Trần Quốc Dũng</h3>
 <p id="advisor-position" class="text-sm text-slate-500 mt-0.5">Trưởng Phòng Thí nghiệm CV&amp;PR UIT</p>
 </div>
 </div>
@@ -629,7 +608,7 @@ Lời mời dành cho bạn
 <div class="tab-content flex flex-col gap-4 hidden" id="tab-members">
 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
 <div class="flex items-center gap-3">
-<h2 id="members-heading" class="text-base font-bold text-[#1A1A1A]">Danh sách thành viên hiện diện (4/6)</h2>
+<h2 id="members-heading" class="text-base font-semibold text-[#1A1A1A]">Danh sách thành viên hiện diện (4/6)</h2>
 <span id="members-semester" class="text-xs text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-xl font-medium border border-slate-200">Kỳ 1 (2024-2025)</span>
 </div>
 <div class="flex flex-wrap items-center gap-2">
@@ -664,7 +643,7 @@ Lời mời dành cho bạn
 <tr class="hover:bg-slate-50 transition-colors">
 <td class="py-3.5 px-6">
 <div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-xl bg-[#1F4E78] text-white font-bold flex items-center justify-center text-xs">
+<div class="w-8 h-8 rounded-xl bg-[#1F4E78] text-white font-semibold flex items-center justify-center text-xs">
                   TL
                 </div>
 <div class="flex flex-col">
@@ -678,7 +657,7 @@ Lời mời dành cho bạn
 </td>
 <td class="py-3.5 px-4">
 <div class="flex flex-col">
-<span class="font-mono font-bold text-slate-800">21520001</span>
+<span class="font-mono font-semibold text-slate-800">21520001</span>
 <span class="text-[11px] text-slate-500">Khoa KHMT (K18)</span>
 </div>
 </td>
@@ -693,13 +672,13 @@ Lời mời dành cho bạn
 <span class="text-xs text-slate-700 bg-slate-50 border border-slate-200 px-2 py-1 rounded-md">Quản lý dự án, Thiết kế kiến trúc Pipeline</span>
 </td>
 <td class="py-3.5 px-6 text-right">
-<span class="text-xs text-slate-400 italic">Nhóm trưởng</span>
+<span class="text-xs text-slate-400">Nhóm trưởng</span>
 </td>
 </tr>
 <tr class="hover:bg-slate-50 transition-colors">
 <td class="py-3.5 px-6">
 <div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-xl bg-emerald-700 text-white font-bold flex items-center justify-center text-xs">
+<div class="w-8 h-8 rounded-xl bg-emerald-700 text-white font-semibold flex items-center justify-center text-xs">
                   NA
                 </div>
 <div class="flex flex-col">
@@ -713,7 +692,7 @@ Lời mời dành cho bạn
 </td>
 <td class="py-3.5 px-4">
 <div class="flex flex-col">
-<span class="font-mono font-bold text-slate-800">21520045</span>
+<span class="font-mono font-semibold text-slate-800">21520045</span>
 <span class="text-[11px] text-slate-500">Khoa KHMT (K18)</span>
 </div>
 </td>
@@ -741,7 +720,7 @@ Lời mời dành cho bạn
 <tr class="hover:bg-slate-50 transition-colors">
 <td class="py-3.5 px-6">
 <div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-xl bg-sky-700 text-white font-bold flex items-center justify-center text-xs">
+<div class="w-8 h-8 rounded-xl bg-sky-700 text-white font-semibold flex items-center justify-center text-xs">
                   LN
                 </div>
 <div class="flex flex-col">
@@ -755,7 +734,7 @@ Lời mời dành cho bạn
 </td>
 <td class="py-3.5 px-4">
 <div class="flex flex-col">
-<span class="font-mono font-bold text-slate-800">21520892</span>
+<span class="font-mono font-semibold text-slate-800">21520892</span>
 <span class="text-[11px] text-slate-500">Khoa KTMT (K18)</span>
 </div>
 </td>
@@ -783,7 +762,7 @@ Lời mời dành cho bạn
 <tr class="hover:bg-slate-50 transition-colors">
 <td class="py-3.5 px-6">
 <div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-xl bg-slate-700 text-white font-bold flex items-center justify-center text-xs">
+<div class="w-8 h-8 rounded-xl bg-slate-700 text-white font-semibold flex items-center justify-center text-xs">
                   TH
                 </div>
 <div class="flex flex-col">
@@ -797,7 +776,7 @@ Lời mời dành cho bạn
 </td>
 <td class="py-3.5 px-4">
 <div class="flex flex-col">
-<span class="font-mono font-bold text-slate-800">22520114</span>
+<span class="font-mono font-semibold text-slate-800">22520114</span>
 <span class="text-[11px] text-slate-500">Khoa HTTT (K19)</span>
 </div>
 </td>
@@ -831,7 +810,7 @@ Lời mời dành cho bạn
 <div class="tab-content flex flex-col gap-4 hidden" id="tab-applicants">
 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-2">
 <div id="applicants-filter" class="flex flex-wrap items-center gap-2" role="group" aria-label="Lọc đơn theo trạng thái">
-<button data-app-filter="Pending" aria-pressed="true" class="px-4 py-1.5 rounded-xl bg-[#1F4E78] text-white text-xs font-bold shadow-xs border border-[#1F4E78]" type="button">Chờ duyệt (<span data-app-count>3</span>)</button>
+<button data-app-filter="Pending" aria-pressed="true" class="px-4 py-1.5 rounded-xl bg-[#1F4E78] text-white text-xs font-semibold shadow-xs border border-[#1F4E78]" type="button">Chờ duyệt (<span data-app-count>3</span>)</button>
 <button data-app-filter="Accepted" aria-pressed="false" class="px-4 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-medium transition-colors border border-slate-200" type="button">Đã chấp nhận (<span data-app-count>12</span>)</button>
 <button data-app-filter="Rejected" aria-pressed="false" class="px-4 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-medium transition-colors border border-slate-200" type="button">Đã từ chối (<span data-app-count>4</span>)</button>
 </div>
@@ -844,12 +823,12 @@ Lời mời dành cho bạn
 <div class="p-6 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col gap-4 hover:shadow-md transition-shadow">
 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-[#E6F0F7] text-[#1F4E78] font-bold flex items-center justify-center text-xs">
+<div class="w-10 h-10 rounded-xl bg-[#E6F0F7] text-[#1F4E78] font-semibold flex items-center justify-center text-xs">
             HM
           </div>
 <div class="flex flex-col">
 <div class="flex items-center gap-2">
-<h3 class="text-sm font-bold text-[#1A1A1A]">Phạm Hoàng Minh</h3>
+<h3 class="text-sm font-semibold text-[#1A1A1A]">Phạm Hoàng Minh</h3>
 <span class="text-xs font-mono bg-slate-100 px-2 py-0.5 rounded-sm text-slate-700 border border-slate-200">22520334</span>
 <span class="inline-flex items-center gap-0.5 px-2.5 py-0.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
 <span class="material-symbols-outlined text-[14px]">school</span>
@@ -858,7 +837,7 @@ Lời mời dành cho bạn
 </div>
 <div class="flex items-center gap-2 mt-0.5">
 <span class="text-xs text-slate-500">Ứng tuyển vị trí:</span>
-<span class="text-xs font-bold text-[#1F4E78]">Kỹ sư AI &amp; Edge Computing (Bài đăng 01)</span>
+<span class="text-xs font-semibold text-[#1F4E78]">Kỹ sư AI &amp; Edge Computing (Bài đăng 01)</span>
 </div>
 </div>
 </div>
@@ -898,7 +877,7 @@ Lời mời dành cho bạn
 </div>
 <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg text-slate-700 text-xs leading-relaxed">
 <span class="font-semibold text-slate-500 block mb-1">Thư ngỏ từ sinh viên:</span>
-<p class="italic text-slate-700">
+<p class="text-slate-700">
           "Chào anh Long và team VisionLab! Em đã theo dõi đề tài EdgeVision của team và rất hứng thú với hướng tối ưu trên Jetson Orin. Em đã có kinh nghiệm thực tế về TensorRT C++ và muốn cống hiến vào đợt Euréka sắp tới. Em có thể dành ít nhất 20 giờ/tuần cho lab ạ!"
         </p>
 </div>
@@ -930,10 +909,10 @@ Lời mời dành cho bạn
 <div class="tab-content flex flex-col gap-4 hidden" id="tab-recruitment">
 <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
 <div>
-<h2 class="text-base font-bold text-[#1A1A1A]">Quản lý tin tuyển thành viên đổi mới sáng tạo</h2>
+<h2 class="text-base font-semibold text-[#1A1A1A]">Quản lý tin tuyển thành viên đổi mới sáng tạo</h2>
 <p class="text-xs text-slate-500 mt-0.5">Đơn ứng tuyển vào các tin được duyệt ở tab "Đơn xin gia nhập". Tối đa 5 tin đang mở mỗi nhóm.</p>
 </div>
-<button id="recruit-new" aria-haspopup="dialog" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1F4E78] text-white font-semibold text-xs shadow-xs hover:bg-[#163A59] transition-all" type="button">
+<button id="recruit-new" aria-haspopup="dialog" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1F4E78] text-white font-semibold text-xs shadow-xs hover:bg-[#163A59] transition" type="button">
 <span class="material-symbols-outlined text-[18px]">add_circle</span>
 <span class="">Đăng tin tuyển mới</span>
 </button>
@@ -944,15 +923,15 @@ Lời mời dành cho bạn
 <div class="flex flex-col gap-1">
 <div class="flex items-center justify-between">
 <span class="px-2.5 py-0.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1">
-<span class="w-1.5 h-1.5 rounded-xl bg-emerald-600 animate-pulse"></span>
+<span class="w-1.5 h-1.5 rounded-xl bg-emerald-600"></span>
             Đang mở tuyển (1/3 slot trống)
           </span>
 <span class="text-xs text-slate-500">Đăng ngày 12/09/2024</span>
 </div>
-<h3 class="text-sm font-bold text-[#1A1A1A] mt-2">Cần 1 bạn mảng AI &amp; Edge Computing</h3>
+<h3 class="text-sm font-semibold text-[#1A1A1A] mt-2">Cần 1 bạn mảng AI &amp; Edge Computing</h3>
 <div class="flex items-center gap-2 mt-1">
 <span class="text-xs text-slate-500">Gắn với đề tài:</span>
-<span class="text-xs font-bold text-[#1F4E78]">EdgeVision-Traffic (TRL 6)</span>
+<span class="text-xs font-semibold text-[#1F4E78]">EdgeVision-Traffic (TRL 6)</span>
 </div>
 <p class="text-xs text-slate-600 mt-2 leading-relaxed">
           Yêu cầu có nền tảng vững về PyTorch, C++, TensorRT và tư duy tối ưu latency. Ưu tiên sinh viên có sẵn kit thử nghiệm hoặc từng làm đồ án Thị giác máy tính.
@@ -964,7 +943,7 @@ Lời mời dành cho bạn
 </div>
 </div>
 <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-<div class="flex items-center gap-1 text-[#DC2626] text-xs font-bold">
+<div class="flex items-center gap-1 text-[#DC2626] text-xs font-semibold">
 <span class="material-symbols-outlined text-[18px]">group</span>
           3 hồ sơ mới ứng tuyển
         </div>
@@ -987,10 +966,10 @@ Lời mời dành cho bạn
           </span>
 <span class="text-xs text-slate-500">Đăng ngày 01/08/2024</span>
 </div>
-<h3 class="text-sm font-bold text-[#1A1A1A] mt-2">Cần 1 bạn Thiết kế Vi mạch &amp; FPGA</h3>
+<h3 class="text-sm font-semibold text-[#1A1A1A] mt-2">Cần 1 bạn Thiết kế Vi mạch &amp; FPGA</h3>
 <div class="flex items-center gap-2 mt-1">
 <span class="text-xs text-slate-500">Gắn với đề tài:</span>
-<span class="text-xs font-bold text-[#1F4E78]">Hardware Accelerator Edge-AI</span>
+<span class="text-xs font-semibold text-[#1F4E78]">Hardware Accelerator Edge-AI</span>
 </div>
 <p class="text-xs text-slate-600 mt-2 leading-relaxed">
           Tuyển sinh viên làm phần cứng Verilog/VHDL tăng tốc nhân ma trận. Đã tuyển thành công bạn Lê Hoàng Nam (K18 KTMT).
@@ -1018,7 +997,7 @@ Lời mời dành cho bạn
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-[#1F4E78] text-[22px]">workspace_premium</span>
-<h2 class="text-base font-bold text-[#1A1A1A]">Thành tích &amp; Giải thưởng nổi bật</h2>
+<h2 class="text-base font-semibold text-[#1A1A1A]">Thành tích &amp; Giải thưởng nổi bật</h2>
 </div>
 <button id="achievement-new" aria-haspopup="dialog" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors shadow-xs" type="button">
 <span class="material-symbols-outlined text-[16px]">add</span>
@@ -1030,12 +1009,12 @@ Lời mời dành cho bạn
 <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-200">
 <span class="material-symbols-outlined text-[22px]">emoji_events</span>
 </div>
-<h3 class="text-xs font-bold text-[#1A1A1A] mt-1">Giải Nhất NCKH Sinh viên Cấp Trường 2024</h3>
+<h3 class="text-xs font-semibold text-[#1A1A1A] mt-1">Giải Nhất NCKH Sinh viên Cấp Trường 2024</h3>
 <p class="text-xs text-slate-500 leading-relaxed">
           Trao bởi Hội đồng Khoa học Trường ĐH Công nghệ Thông tin - ĐHQG-HCM, tháng 05/2024.
         </p>
 <div class="mt-auto pt-2 flex items-center justify-between text-xs">
-<span class="font-mono px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">UIT-NCKH-01</span>
+<span class="font-mono px-2 py-0.5 rounded-sm bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200">UIT-NCKH-01</span>
 <span class="material-symbols-outlined text-[18px] text-slate-400">verified</span>
 </div>
 </div>
@@ -1043,12 +1022,12 @@ Lời mời dành cho bạn
 <div class="w-9 h-9 rounded-lg bg-sky-50 text-[#1F4E78] flex items-center justify-center border border-sky-200">
 <span class="material-symbols-outlined text-[22px]">military_tech</span>
 </div>
-<h3 class="text-xs font-bold text-[#1A1A1A] mt-1">Top 10 Chung kết Euréka Lần XXVI</h3>
+<h3 class="text-xs font-semibold text-[#1A1A1A] mt-1">Top 10 Chung kết Euréka Lần XXVI</h3>
 <p class="text-xs text-slate-500 leading-relaxed">
           Giải thưởng Sinh viên Nghiên cứu Khoa học Euréka Thành phố Hồ Chí Minh, mảng CNTT.
         </p>
 <div class="mt-auto pt-2 flex items-center justify-between text-xs">
-<span class="font-mono px-2 py-0.5 rounded-sm bg-[#E6F0F7] text-[#1F4E78] font-bold border border-[#1F4E78]/20">Bảng Công nghệ</span>
+<span class="font-mono px-2 py-0.5 rounded-sm bg-[#E6F0F7] text-[#1F4E78] font-semibold border border-[#1F4E78]/20">Bảng Công nghệ</span>
 <span class="material-symbols-outlined text-[18px] text-slate-400">verified</span>
 </div>
 </div>
@@ -1056,12 +1035,12 @@ Lời mời dành cho bạn
 <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center border border-emerald-200">
 <span class="material-symbols-outlined text-[22px]">article</span>
 </div>
-<h3 class="text-xs font-bold text-[#1A1A1A] mt-1">Bài báo IEEE RIVF 2024 (Scopus Q2)</h3>
+<h3 class="text-xs font-semibold text-[#1A1A1A] mt-1">Bài báo IEEE RIVF 2024 (Scopus Q2)</h3>
 <p class="text-xs text-slate-500 leading-relaxed">
           "Low-latency Edge Vision Inference on Autonomous Embedded Nodes", chấp nhận xuất bản toàn văn.
         </p>
 <div class="mt-auto pt-2 flex items-center justify-between text-xs">
-<span class="font-mono px-2 py-0.5 rounded-sm bg-slate-100 text-slate-700 font-bold border border-slate-200">DOI: 10.1109/RIVF2024</span>
+<span class="font-mono px-2 py-0.5 rounded-sm bg-slate-100 text-slate-700 font-semibold border border-slate-200">DOI: 10.1109/RIVF2024</span>
 <span class="material-symbols-outlined text-[18px] text-slate-400">open_in_new</span>
 </div>
 </div>
@@ -1070,13 +1049,13 @@ Lời mời dành cho bạn
 <div class="flex flex-col gap-4">
 <div class="flex items-center gap-2">
 <span class="material-symbols-outlined text-[#1F4E78] text-[22px]">verified</span>
-<h2 class="text-base font-bold text-[#1A1A1A]">Công trình đã công khai</h2>
+<h2 class="text-base font-semibold text-[#1A1A1A]">Công trình đã công khai</h2>
 </div>
 <p class="text-xs text-slate-500 -mt-2">Đề tài, sản phẩm, bài báo của nhóm đã được giảng viên thẩm định và cho công khai.</p>
 <div id="works-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
 <div class="p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col gap-1.5">
 <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Đề tài · TRL 6</span>
-<h3 class="text-sm font-bold text-[#1A1A1A]">EdgeVision-Traffic: Nhận diện phương tiện thời gian thực trên thiết bị biên</h3>
+<h3 class="text-sm font-semibold text-[#1A1A1A]">EdgeVision-Traffic: Nhận diện phương tiện thời gian thực trên thiết bị biên</h3>
 <p class="text-xs text-slate-500">Đã thẩm định bởi PGS.TS. Trần Quốc Dũng</p>
 </div>
 </div>
@@ -1094,7 +1073,7 @@ Lời mời dành cho bạn
   <div class="site-footer-grid">
     <!-- Column 1: Brand & Overview -->
     <div class="flex flex-col">
-      <div class="flex items-center gap-2 font-bold text-white text-xl">
+      <div class="flex items-center gap-2 font-semibold text-white text-xl">
         <div class="w-8 h-8 rounded-lg bg-white text-[#163A59] flex items-center justify-center font-extrabold text-sm shadow-xs">
           UIT
         </div>
@@ -1174,7 +1153,7 @@ Lời mời dành cho bạn
 <!-- LOGOUT CONFIRMATION MODAL -->
 <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs transition-opacity duration-300 opacity-0 pointer-events-none" id="logout-modal">
 <div class="fixed inset-0" id="logout-modal-backdrop" onclick="closeLogoutModal()"></div>
-<div class="relative w-full max-w-md bg-white rounded-xl shadow-md border border-[#E1E5EA] p-6 z-10 transform transition-all duration-300 scale-95" id="logout-modal-card">
+<div class="relative w-full max-w-md bg-white rounded-xl shadow-md border border-[#E1E5EA] p-6 z-10 transform transition duration-300 scale-95" id="logout-modal-card">
 <!-- Header -->
 <div class="flex items-start justify-between pb-3 border-b border-[#E1E5EA]">
 <div class="flex items-center gap-3">
@@ -1182,7 +1161,7 @@ Lời mời dành cho bạn
 <span class="material-symbols-outlined text-[24px]">logout</span>
 </div>
 <div>
-<h3 class="text-base font-bold text-[#1A1A1A] leading-tight">Xác nhận đăng xuất</h3>
+<h3 class="text-base font-semibold text-[#1A1A1A] leading-tight">Xác nhận đăng xuất</h3>
 <p class="text-xs text-[#5F6368] mt-0.5">Phiên làm việc: Nguyễn Văn An (K18 KHMT)</p>
 </div>
 </div>
@@ -1220,7 +1199,7 @@ Lời mời dành cho bạn
 <script src="../../assets/js/nhom-tin-tuyen.js"></script>
 <script src="../../assets/js/nhom-portfolio.js"></script>
 <script>
-var TAB_ON = ['font-bold', 'text-[#1F4E78]', 'border-[#1F4E78]', 'bg-slate-50/50'];
+var TAB_ON = ['font-semibold', 'text-[#1F4E78]', 'border-[#1F4E78]', 'bg-slate-50/50'];
 var TAB_OFF = ['font-semibold', 'text-slate-500', 'hover:text-slate-800', 'border-transparent'];
 
 function switchTab(tabId, triggerBtn) {

@@ -45,7 +45,7 @@
     });
     return el;
   }
-  function icon(name, className) { return h('span', 'material-symbols-outlined ' + (className || 'text-[13px]'), [name]); }
+  function icon(name, className) { return h('span', 'material-symbols-outlined ' + (className || 'text-[14px]'), [name]); }
   function normalize(text) {
     return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
   }
@@ -119,7 +119,7 @@
 
   function infoRow(iconName, content) {
     return h('div', 'flex items-start gap-2', [
-      h('div', 'w-5 h-5 rounded-xl bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center shrink-0', [icon(iconName)]),
+      h('div', 'w-5 h-5 text-slate-500 flex items-center justify-center shrink-0', [icon(iconName)]),
       h('span', 'min-w-0 leading-5', content)
     ]);
   }
@@ -147,13 +147,13 @@
   function card(t) {
     var skills = t.skills.slice(0, 3).map(function (name) { return h('span', CHIP, [name]); });
     if (t.skills.length > 3) {
-      var more = h('span', 'text-[11px] px-2 py-1 rounded-md bg-[#E6F0F7] text-[#1F4E78] font-bold shrink-0', ['+' + (t.skills.length - 3)]);
+      var more = h('span', 'text-[11px] px-2 py-1 rounded-md bg-[#E6F0F7] text-[#1F4E78] font-semibold shrink-0', ['+' + (t.skills.length - 3)]);
       more.title = t.skills.slice(3).join(', ');
       skills.push(more);
     }
     var where = [t.lab && t.lab.name, t.faculty && t.faculty.name].filter(Boolean).join(' · ');
     var slotText = t.isFull ? 'Đã đủ ' + t.slots + '/' + t.slots + ' chỗ' : 'Còn ' + t.remaining + '/' + t.slots + ' chỗ';
-    return h('article', 'bg-white border border-slate-200 rounded-lg p-5 min-w-0 shadow-xs hover:shadow-md hover:border-slate-300 transition-all flex flex-col' + (t.isFull ? ' opacity-80' : ''), [
+    return h('article', 'bg-white border border-slate-200 rounded-lg p-5 min-w-0 shadow-xs hover:shadow-md hover:border-slate-300 transition flex flex-col' + (t.isFull ? ' opacity-80' : ''), [
       h('div', 'flex-1 flex flex-col gap-3', [
         h('div', 'flex items-start justify-between gap-2', [
           h('div', 'flex flex-wrap items-center gap-2 min-w-0', [
@@ -161,9 +161,9 @@
             t.isInterdisciplinary && badge('Ưu tiên liên khoa', 'bg-[#E6F0F7] text-[#1F4E78]'),
             t.applied && badge('Bạn đã ứng tuyển', 'bg-amber-50 text-amber-800 border border-amber-200')
           ]),
-          t.trlLevel && h('span', 'shrink-0 whitespace-nowrap font-mono text-xs px-2 py-0.5 bg-[#F5F7FA] border border-slate-200 text-[#1F4E78] font-bold rounded-sm', ['TRL-' + t.trlLevel])
+          t.trlLevel && h('span', 'shrink-0 whitespace-nowrap font-mono text-xs px-2 py-0.5 bg-[#F5F7FA] border border-slate-200 text-[#1F4E78] font-semibold rounded-sm', ['TRL-' + t.trlLevel])
         ]),
-        h('h3', '@2xl:min-h-[4.125rem] text-base font-bold text-[#1A1A1A] line-clamp-3 leading-snug break-words', [t.title]),
+        h('h3', '@2xl:min-h-[4.125rem] text-base font-semibold text-[#1A1A1A] line-clamp-3 leading-snug break-words', [t.title]),
         h('div', 'space-y-2 text-xs text-slate-600', [
           infoRow('person', [
             h('span', 'block', ['GVHD: ', h('strong', 'text-[#1A1A1A]', [t.lecturer || 'Chưa cập nhật'])]),

@@ -74,7 +74,7 @@
     return ((words.length > 1 ? words[words.length - 2][0] : '') + words[words.length - 1][0]).toUpperCase();
   }
   function avatar(url, name, className) {
-    var box = h('div', className + ' overflow-hidden bg-[#1F4E78] text-white font-bold flex items-center justify-center', [initials(name)]);
+    var box = h('div', className + ' overflow-hidden bg-[#1F4E78] text-white font-semibold flex items-center justify-center', [initials(name)]);
     if (url) {
       var img = h('img', 'w-full h-full object-cover');
       img.alt = '';
@@ -171,26 +171,26 @@
   }
   function stat(label, value, cls) {
     return h('div', 'flex flex-col-reverse justify-end px-1 py-2 min-w-0', [
-      h('dt', 'text-[11px] leading-4 text-slate-500', [label]), h('dd', 'text-sm font-bold ' + (cls || 'text-slate-800'), [String(value)])
+      h('dt', 'text-[11px] leading-4 text-slate-500', [label]), h('dd', 'text-sm font-semibold ' + (cls || 'text-slate-800'), [String(value)])
     ]);
   }
   function card(a) {
     var open = a.status === 'Open';
     var chips = a.fields.slice(0, 2).map(function (f) { return f.name; }).concat(a.skills.slice(0, 1));
     var more = a.fields.length + a.skills.length - chips.length;
-    var nameBtn = button('min-w-0 text-left text-sm leading-5 font-bold text-slate-800 hover:text-[#1F4E78] hover:underline', [a.fullName], function () { openProfile(a.lecturerId, nameBtn); });
+    var nameBtn = button('min-w-0 text-left text-sm leading-5 font-semibold text-slate-800 hover:text-[#1F4E78] hover:underline', [a.fullName], function () { openProfile(a.lecturerId, nameBtn); });
     nameBtn.setAttribute('aria-label', 'Xem hồ sơ ' + a.displayName);
     var send = button('ml-auto h-9 whitespace-nowrap px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs ' +
       (open ? 'bg-[#1F4E78] text-white hover:bg-[#163A59]' : 'bg-slate-100 text-slate-500 cursor-not-allowed'),
-      [icon(open ? 'send' : 'block', 'text-[15px]'), open ? 'Gửi yêu cầu' : STATUS_TEXT[a.status]], function () { if (open) chooseRecipient(a); });
+      [icon(open ? 'send' : 'block', 'text-[16px]'), open ? 'Gửi yêu cầu' : STATUS_TEXT[a.status]], function () { if (open) chooseRecipient(a); });
     send.disabled = !open;
     send.setAttribute('aria-label', (open ? 'Gửi yêu cầu cho ' : STATUS_TEXT[a.status] + ': ') + a.displayName);
-    return h('article', 'border border-slate-200 bg-white rounded-xl p-4 flex flex-col min-w-0 transition-all duration-200 hover:shadow-md ' + (open ? 'hover:border-sky-500' : 'opacity-90'), [
+    return h('article', 'border border-slate-200 bg-white rounded-xl p-4 flex flex-col min-w-0 transition duration-200 hover:shadow-md ' + (open ? 'hover:border-sky-500' : 'opacity-90'), [
       h('div', 'flex-1 flex flex-col', [
         h('div', 'flex flex-wrap items-start justify-between gap-2 mb-3', [avatar(a.avatarUrl, a.fullName, 'w-14 h-14 rounded-full text-sm shrink-0'), statusBadge(a.status)]),
         h('div', null, [
           h('div', 'flex items-start gap-1.5', [
-            a.academicTitle && h('span', 'shrink-0 mt-0.5 px-1.5 rounded bg-[#E6F0F7] text-[#1F4E78] text-[10px] font-bold', [a.academicTitle]),
+            a.academicTitle && h('span', 'shrink-0 mt-0.5 px-1.5 rounded bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-semibold', [a.academicTitle]),
             h('h3', 'min-w-0', [nameBtn])
           ]),
           h('p', 'mt-1 text-xs leading-5 text-slate-500', [
@@ -199,7 +199,7 @@
           ])
         ]),
         chips.length > 0 && h('div', 'flex flex-wrap items-center gap-1.5 mt-3', chips.map(function (c) { return h('span', CHIP, [c]); })
-          .concat(more > 0 ? [h('span', 'px-1.5 py-0.5 rounded-md bg-[#E6F0F7] text-[#1F4E78] text-[10px] font-bold', ['+' + more])] : [])),
+          .concat(more > 0 ? [h('span', 'px-1.5 py-0.5 rounded-md bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-semibold', ['+' + more])] : [])),
         a.myPendingRequests.length > 0 && h('p', 'mt-2 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1',
           ['Đang chờ trả lời: ' + a.myPendingRequests.join(', ')]),
         h('div', 'mt-auto pt-3', [h('dl', 'grid grid-cols-3 divide-x divide-slate-200 rounded-lg border border-slate-200 bg-slate-50 text-center', [
@@ -412,7 +412,7 @@
     var pubs = $('m-pubs');
     pubs.replaceChildren.apply(pubs, a.publications.length ? a.publications.map(function (p) {
       return h('div', 'p-3 rounded-lg bg-[#F5F7FA] border border-slate-200 text-xs', [
-        h('div', 'font-bold text-slate-800 text-[13px]', [p.title]),
+        h('div', 'font-semibold text-slate-800 text-[14px]', [p.title]),
         h('div', 'text-slate-500 mt-0.5', [[p.venue, p.year && '(' + p.year + ')', p.doi && 'DOI: ' + p.doi, p.indexedIn, p.quartile].filter(Boolean).join(' • ')])
       ]);
     }) : [h('p', 'text-sm text-slate-500 italic', ['Chưa có công bố trên hệ thống.'])]);
@@ -420,7 +420,7 @@
     $('m-topics-note').textContent = a.topics.length ? 'đang mở đăng ký' : '';
     topics.replaceChildren.apply(topics, a.topics.length ? a.topics.map(function (t) {
       var link = h('a', 'block p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 text-xs hover:border-emerald-400', [
-        h('div', 'font-bold text-[#1F4E78] text-[13px]', [t.title]),
+        h('div', 'font-semibold text-[#1F4E78] text-[14px]', [t.title]),
         h('p', 'text-slate-600 mt-1', [t.typeLabel + ' • ' + t.slots + ' chỗ' + (t.deadline ? ' • Hạn ' + viDate(t.deadline) : '')])
       ]);
       link.href = '07_cho-ghep-nhom.html?q=' + encodeURIComponent(t.title.slice(0, 60));
@@ -543,7 +543,7 @@
       var remove = button('shrink-0 flex text-slate-500 hover:text-rose-600', [icon('close', 'text-[18px]')], function () { queuedFiles.splice(i, 1); renderFiles(); });
       remove.setAttribute('aria-label', 'Bỏ tệp ' + f.name);
       return h('li', 'flex items-center justify-between gap-2 p-2.5 rounded-lg bg-[#F5F7FA] border border-slate-200', [
-        h('span', 'min-w-0 text-[13px] leading-5 text-[#1A1A1A] [overflow-wrap:anywhere]', [icon('description', 'text-[16px] align-middle text-[#2E86AB] mr-1'), f.name + ' (' + (f.size / 1048576).toFixed(1) + ' MB)']),
+        h('span', 'min-w-0 text-[14px] leading-5 text-[#1A1A1A] [overflow-wrap:anywhere]', [icon('description', 'text-[16px] align-middle text-[#2E86AB] mr-1'), f.name + ' (' + (f.size / 1048576).toFixed(1) + ' MB)']),
         remove
       ]);
     }));
@@ -649,13 +649,13 @@
       actions.appendChild(withdraw);
     }
     var files = r.files.map(function (f) {
-      var link = h('a', 'inline-flex items-center gap-1 text-[12px] text-[#1F4E78] hover:underline [overflow-wrap:anywhere]', [icon('picture_as_pdf', 'text-[15px]'), f.name]);
+      var link = h('a', 'inline-flex items-center gap-1 text-[12px] text-[#1F4E78] hover:underline [overflow-wrap:anywhere]', [icon('picture_as_pdf', 'text-[16px]'), f.name]);
       link.href = REQ_API + '/' + r.requestId + '/files/' + f.fileId;
       link.target = '_blank';
       link.rel = 'noopener';
       var item = h('li', 'flex items-center gap-2', [link]);
       if (r.canEditFiles) {
-        var del = button('text-slate-400 hover:text-rose-600 flex', [icon('close', 'text-[15px]')], function () {
+        var del = button('text-slate-400 hover:text-rose-600 flex', [icon('close', 'text-[16px]')], function () {
           del.disabled = true;
           request('DELETE', REQ_API + '/' + r.requestId + '/files/' + f.fileId).then(loadRequests, function (err) { del.disabled = false; toast('Không bỏ được tệp', err.message, false); });
         });
@@ -668,7 +668,7 @@
       var picker = h('input', 'sr-only');
       picker.type = 'file';
       picker.accept = 'application/pdf,.pdf';
-      var add = h('label', 'inline-flex items-center gap-1 text-[12px] font-semibold text-[#1F4E78] cursor-pointer hover:underline', [icon('attach_file', 'text-[15px]'), 'Thêm tệp PDF', picker]);
+      var add = h('label', 'inline-flex items-center gap-1 text-[12px] font-semibold text-[#1F4E78] cursor-pointer hover:underline', [icon('attach_file', 'text-[16px]'), 'Thêm tệp PDF', picker]);
       picker.addEventListener('change', function () {
         var f = picker.files[0];
         if (!f) return;
@@ -683,7 +683,7 @@
         h('span', 'font-semibold text-[#1A1A1A]', [r.lecturer.name || 'Giảng viên']),
         h('span', 'px-2 py-0.5 rounded-full border text-[11px] font-semibold ' + (STATUS_STYLE[r.status] || ''), [r.statusLabel])
       ]),
-      h('p', 'text-[13px] text-[#1F4E78] font-semibold break-words', [r.title]),
+      h('p', 'text-[14px] text-[#1F4E78] font-semibold break-words', [r.title]),
       h('p', 'text-slate-500', [(r.type === 'Team' ? 'Nhóm ' + (r.team ? r.team.name : '') : 'Cá nhân') + ' • Gửi ' + viDate(r.createdAt) +
         (r.resource ? ' • Công trình: ' + r.resource.title : '')]),
       r.responseNote && h('p', 'text-slate-700 bg-slate-50 rounded p-2 whitespace-pre-line break-words', ['Phản hồi: ' + r.responseNote]),
@@ -695,7 +695,7 @@
     var box = $('my-requests'), list = $('my-requests-list');
     box.classList.remove('hidden');
     list.replaceChildren.apply(list, requestsData.requests.length ? requestsData.requests.map(requestCard)
-      : [h('p', 'text-[13px] text-slate-500 italic', ['Bạn chưa gửi yêu cầu cố vấn nào.'])]);
+      : [h('p', 'text-[14px] text-slate-500 italic', ['Bạn chưa gửi yêu cầu cố vấn nào.'])]);
   }
   function loadRequests() {
     return request('GET', REQ_API).then(function (d) {

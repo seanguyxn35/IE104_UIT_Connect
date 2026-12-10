@@ -85,7 +85,7 @@
     }
     if (!badge) {
       badge = document.createElement('span');
-      badge.className = 'sidebar-badge ml-auto shrink-0 min-w-[20px] h-5 px-1.5 rounded-full bg-[#DC2626] text-white text-[11px] font-bold inline-flex items-center justify-center';
+      badge.className = 'sidebar-badge ml-auto shrink-0 min-w-[20px] h-5 px-1.5 rounded-full bg-[#DC2626] text-white text-[11px] font-semibold inline-flex items-center justify-center';
       badge.setAttribute('data-team-pending', '');
       var number = document.createElement('span');
       var hidden = document.createElement('span');
