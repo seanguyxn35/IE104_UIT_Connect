@@ -8,8 +8,6 @@
 <!-- LEFT BRAND PANEL -->
 <div class="w-full lg:w-5/12 bg-primary-container p-space-xl text-on-primary flex flex-col justify-between relative overflow-hidden">
 <!-- Ambient Visual Layer -->
-<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-secondary-container/10 blur-3xl pointer-events-none"></div>
-<div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-primary/30 blur-3xl pointer-events-none"></div>
 <!-- Top: Identity -->
 <div class="relative z-10 flex flex-col gap-space-xs">
 <div class="flex items-center gap-space-sm">
@@ -29,7 +27,7 @@
 <span class="material-symbols-outlined text-tertiary-fixed text-[18px]">verified_user</span>
 <span class="font-label-sm text-label-sm text-tertiary-fixed">Đăng ký tài khoản: Sinh viên UIT</span>
 </div>
-<h2 class="font-headline-lg text-headline-lg font-bold leading-tight text-on-primary">
+<h2 class="font-headline-lg text-headline-lg font-semibold leading-tight text-on-primary">
           Định danh sinh viên &amp; bảo mật quyền sở hữu trí tuệ
         </h2>
 <p class="font-body-md text-body-md text-on-primary/80 leading-relaxed">
@@ -120,12 +118,12 @@
 </label>
 <!-- 6 Digits Boxes -->
 <div class="grid grid-cols-6 gap-2 sm:gap-3 py-1">
-<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-bold text-xl sm:text-2xl rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed transition-colors" maxlength="1" pattern="[0-9]" type="text" value="8"/>
-<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-bold text-xl sm:text-2xl rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed transition-colors" maxlength="1" pattern="[0-9]" type="text" value="4"/>
-<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-bold text-xl sm:text-2xl rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed transition-colors" maxlength="1" pattern="[0-9]" type="text" value="2"/>
-<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-bold text-xl sm:text-2xl rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed transition-colors" maxlength="1" pattern="[0-9]" type="text" value="9"/>
-<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-bold text-xl sm:text-2xl rounded-md bg-error-container/20 text-error border border-error focus:outline-none focus:ring-2 focus:ring-error-container transition-colors" maxlength="1" pattern="[0-9]" type="text" value="0"/>
-<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-bold text-xl sm:text-2xl rounded-md bg-error-container/20 text-error border border-error focus:outline-none focus:ring-2 focus:ring-error-container transition-colors" maxlength="1" pattern="[0-9]" type="text" value="0"/>
+<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-semibold text-xl sm:text-2xl rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed transition-colors" maxlength="1" pattern="[0-9]" type="text" value="8"/>
+<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-semibold text-xl sm:text-2xl rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed transition-colors" maxlength="1" pattern="[0-9]" type="text" value="4"/>
+<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-semibold text-xl sm:text-2xl rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed transition-colors" maxlength="1" pattern="[0-9]" type="text" value="2"/>
+<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-semibold text-xl sm:text-2xl rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-fixed transition-colors" maxlength="1" pattern="[0-9]" type="text" value="9"/>
+<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-semibold text-xl sm:text-2xl rounded-md bg-error-container/20 text-error border border-error focus:outline-none focus:ring-2 focus:ring-error-container transition-colors" maxlength="1" pattern="[0-9]" type="text" value="0"/>
+<input autocomplete="one-time-code" class="w-full h-14 text-center font-caption-code font-semibold text-xl sm:text-2xl rounded-md bg-error-container/20 text-error border border-error focus:outline-none focus:ring-2 focus:ring-error-container transition-colors" maxlength="1" pattern="[0-9]" type="text" value="0"/>
 </div>
 <!-- Red Error Message Matching Step 2 style -->
 <div class="flex items-center gap-1.5 text-error font-body-md-medium text-caption mt-0.5">
@@ -157,7 +155,7 @@
 <span class="material-symbols-outlined text-[18px]">arrow_back</span>
 <span>Quay lại bước 2</span>
 </button>
-<button class="w-full sm:w-auto h-11 px-6 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-medium shadow-sm hover:shadow flex items-center justify-center gap-2 transition-all" data-path="kich-hoat-thanh-cong" type="submit">
+<button class="w-full sm:w-auto h-11 px-6 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-medium shadow-sm hover:shadow flex items-center justify-center gap-2 transition" data-path="kich-hoat-thanh-cong" type="submit">
 <span>Xác nhận &amp; kích hoạt tài khoản</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>

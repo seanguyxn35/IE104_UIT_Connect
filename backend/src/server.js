@@ -92,6 +92,10 @@ app.use('/api', (req, res) => {
 // assets của frontend-new chỉ khác frontend/ ở các file JS riêng của SV.
 app.use('/pages/sv', express.static(path.join(frontendNewDir, 'pages/sv')));
 app.use('/assets', express.static(path.join(frontendNewDir, 'assets')));
+// Trang khách và đăng nhập cũng dùng giao diện mới.
+app.get(['/', '/index.html'], (req, res) => res.sendFile('index.html', { root: frontendNewDir }));
+app.use('/pages/auth', express.static(path.join(frontendNewDir, 'pages/auth')));
+app.use('/pages/khach', express.static(path.join(frontendNewDir, 'pages/khach')));
 app.use(express.static(frontendDir));
 
 // Bộ xử lý lỗi chung: mọi lỗi đều trả về dạng { code, message }
