@@ -93,7 +93,7 @@ với khóa Supabase của nhóm trong `backend/.env`.
 
 ### Danh sách đầy đủ tài khoản trên CSDL chung
 
-Kiểm tra ngày 09/12/2026 (chỉ đọc, 62 tài khoản). Nguồn: `seed.sql`, `seed_dn.sql`, `seed_sv_rd.sql`, `seed_advisors.sql`, `seed_auth.sql`.
+Đăng nhập thử từng tài khoản ngày 10/12/2026: có 73 tài khoản, **65 đăng nhập được** bằng `MatKhau@123`, 8 không (9103, 9104, 9704–9709). Nguồn: `seed.sql`, `seed_dn.sql`, `seed_sv_rd.sql`, `seed_advisors.sql`, `seed_auth.sql`.
 Mật khẩu `MatKhau@123` chỉ có sau khi chạy `seed_auth.sql`; chạy lại seed khác thì chạy lại file này. SV, GV, Admin vào cổng UIT SSO (auth/02), DN vào auth/01; vào sai cổng → 403 `WRONG_PORTAL`.
 
 | ID | Vai trò | Email | Ghi chú |
@@ -107,11 +107,11 @@ Mật khẩu `MatKhau@123` chỉ có sau khi chạy `seed_auth.sql`; chạy lạ
 | 9501 | DN | `test.dn@vtech-global.example` | V-Tech Global, `TEST_BUSINESS_ID`, đã xác minh |
 | 9511–9525 | DN / Lab | `test.dn9511@rd-partner.example` … `test.dn9525@rd-partner.example` | đã xác minh |
 | 9601–9639 | SV | `<MSSV>@gm.uit.edu.vn` (danh sách dưới) | SV của dữ liệu DN |
-| 9111 | SV | `23529111@gm.uit.edu.vn` | **mật khẩu chưa xác nhận** |
-| 9211 | GV | `test.gv.dev1@uit.edu.vn` | **mật khẩu chưa xác nhận** |
-| 9531 | DN | `test.dn.dev1@dev1-test.example` | **chưa xác minh** (bị chặn Trợ lý AI và đăng Excel); **mật khẩu chưa xác nhận** |
+| 9111 | SV | `23529111@gm.uit.edu.vn` | có công trình trưng bày mẫu (`seed_showcase.sql`) |
+| 9211 | GV | `test.gv.dev1@uit.edu.vn` | |
+| 9531 | DN | `test.dn.dev1@dev1-test.example` | **chưa xác minh**: đăng nhập được, bị chặn Trợ lý AI và đăng Excel |
 
-- 9111, 9211, 9531 có bản băm mật khẩu hợp lệ nhưng không seed nào của repo đặt mật khẩu cho các ID này, nên chưa chắc là `MatKhau@123`. `TBD`: hỏi người tạo rồi ghi lại.
+- 9111, 9211, 9531 không có seed nào trong repo đặt mật khẩu, nhưng trên CSDL chung hiện đăng nhập được bằng `MatKhau@123`. Dựng CSDL mới từ seed thì chưa chắc có.
 - SV 9601–9639 (ID → MSSV): 9601 `21521544`, 9602 `21521560`, 9603 `21521602`, 9604 `21521619`, 9605 `21520733`, 9606 `21520781`, 9607 `21522210`, 9608 `21522245`, 9609 `21522288`, 9610 `20520412`, 9611 `21520530`, 9612 `21520561`, 9613 `21520890`, 9614 `21521415`, 9615 `21521877`, 9616 `21520001`, 9617 `21520342`, 9618 `21520678`, 9619 `21521960`, 9620 `21521977`, 9621 `22520845`, 9622 `21521655`, 9623 `21521802`, 9624 `21520915`, 9625 `21522040`, 9626 `21522118`, 9627 `21522231`, 9628 `21522306`, 9629 `20521140`, 9630 `21521322`, 9631 `22521077`, 9632 `22521090`, 9633 `22521104`, 9634 `21521789`, 9635 `21521811`, 9636 `21521836`, 9637 `20521560`, 9638 `20521588`, 9639 `20521603`.
 - Không đăng nhập được (chỉ để hiện trong danh bạ cố vấn): GV mẫu 9704–9709 (`pham.thi.e.mau`, `do.minh.f.mau`, `hoang.van.d.mau`, `vu.thanh.g.mau`, `ngo.bao.h.mau`, `dinh.quang.k.mau`, đều `@uit.edu.vn`).
 - Tài khoản tạm do các script `test-*.js` tạo (GV 9441–9446…) tự xóa sau khi test, không liệt kê.
