@@ -96,6 +96,7 @@ app.use('/assets', express.static(path.join(frontendNewDir, 'assets')));
 app.get(['/', '/index.html'], (req, res) => res.sendFile('index.html', { root: frontendNewDir }));
 app.use('/pages/auth', express.static(path.join(frontendNewDir, 'pages/auth')));
 app.use('/pages/khach', express.static(path.join(frontendNewDir, 'pages/khach')));
+app.use('/pages/dn', express.static(path.join(frontendNewDir, 'pages/dn')));
 app.use(express.static(frontendDir));
 
 // Bộ xử lý lỗi chung: mọi lỗi đều trả về dạng { code, message }
