@@ -15,7 +15,7 @@ export async function batMayChu(port) {
   if (process.env.SUPABASE_URL?.includes('rhqoitsmiuijefglhdoy')) throw new Error('Không chạy test trên CSDL dùng chung.');
   const proc = spawn(process.execPath, ['src/server.js'], {
     cwd: BACKEND,
-    env: { ...process.env, PORT: String(port), AUTH_MODE: 'session' },
+    env: { ...process.env, PORT: String(port), AUTH_MODE: 'session', DANG_NHAP_CHO_MS: '1500' }, // chờ 1,5 s thay vì 30 s sau khi nhập sai
     stdio: ['ignore', 'pipe', 'inherit'],
   });
   await new Promise((resolve, reject) => {

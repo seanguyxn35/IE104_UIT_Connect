@@ -41,3 +41,16 @@ test('TC-05 băm mật khẩu: không lưu bản gốc, cùng mật khẩu cho h
   assert.ok(!a.includes('MatKhau@123'));
   assert.notEqual(a, b);
 });
+
+test('DN-DN01 sai mật khẩu thì chờ đúng 30 giây: còn bao nhiêu giây, hết hạn thì được nhập lại, email khác không bị ảnh hưởng', async (t) => {
+  const { giayConPhaiCho, ghiSai } = await import('../../src/auth/auth.service.js');
+  t.mock.timers.enable({ apis: ['Date'], now: 1_000_000 });
+  assert.equal(giayConPhaiCho('a@gm.uit.edu.vn'), 0);
+  ghiSai('a@gm.uit.edu.vn');
+  assert.equal(giayConPhaiCho('a@gm.uit.edu.vn'), 30);
+  assert.equal(giayConPhaiCho('b@gm.uit.edu.vn'), 0);
+  t.mock.timers.tick(12_500);
+  assert.equal(giayConPhaiCho('a@gm.uit.edu.vn'), 18);
+  t.mock.timers.tick(17_500);
+  assert.equal(giayConPhaiCho('a@gm.uit.edu.vn'), 0);
+});

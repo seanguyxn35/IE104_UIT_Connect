@@ -121,7 +121,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
   - Route lấy danh tính từ `req.user.accountId`. `/api/student-*`, `/api/lab-applications`, `/api/lab-topics`, `/api/advisors`, `/api/advisor-requests`, `/api/profile-visibility` chỉ cho `Student`; `/api/business-*` chỉ cho `Business`.
   - `AUTH_MODE=test` (mặc định): gọi API không kèm phiên thì dùng `TEST_STUDENT_ID` / `TEST_BUSINESS_ID` (script test cũ vẫn chạy). `AUTH_MODE=session`: bắt buộc đăng nhập (401).
   - Quên mật khẩu: mã 6 số trong `verification_code` (`Password_Reset`), sau đó `Reset_Token`. Chưa có dịch vụ email nên mã **in ra log máy chủ**, trừ khi `NODE_ENV=production` (khi đó quên mật khẩu chưa dùng được). Dịch vụ email: `TBD`.
-  - Đếm "sai 5 lần / 15 phút" và "gửi lại sau 60 giây" nằm trong bộ nhớ máy chủ (khởi động lại thì xóa).
+  - Nhập sai mật khẩu thì phải chờ **30 giây** mới được nhập lại (nhập lại sớm bị 429 `TOO_MANY_ATTEMPTS`, kể cả mật khẩu đúng; `DANG_NHAP_CHO_MS` chỉ để test rút ngắn) và "gửi lại sau 60 giây" nằm trong bộ nhớ máy chủ (khởi động lại thì xóa).
   - Hai cổng đăng nhập:
     - auth/02 "UIT SSO": chỉ email UIT.
       - SV: đúng 8 chữ số MSSV + `@gm.uit.edu.vn` (vd `24521228@gm.uit.edu.vn`).

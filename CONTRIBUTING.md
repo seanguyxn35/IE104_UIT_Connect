@@ -29,7 +29,8 @@ npm start                # http://localhost:3000   (npm run dev: tự chạy l�
   `TEST_STUDENT_ID` / `TEST_BUSINESS_ID`; `AUTH_MODE=session` bắt buộc đăng nhập.
 - Tài khoản thử (mật khẩu chung `MatKhau@123`):
   - SV `23529101@gm.uit.edu.vn`, `23529102@gm.uit.edu.vn`: đăng nhập ở `pages/auth/02_dang-nhap-sso-microsoft365.html`.
-  - DN `test.dn@vtech-global.example`: đăng nhập ở `pages/auth/01_dang-nhap-email.html`.
+  - DN `test.dn@vtech-global.example` (đã xác minh): đăng nhập ở `pages/auth/01_dang-nhap-email.html`.
+  - Nhập sai mật khẩu thì phải chờ 30 giây mới nhập lại được. Danh sách đầy đủ tài khoản thử: [README.md](README.md).
 
 Danh sách API: [backend/README.md](backend/README.md).
 

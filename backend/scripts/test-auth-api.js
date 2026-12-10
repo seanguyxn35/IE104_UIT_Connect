@@ -1,7 +1,7 @@
 // Kiểm thử API đăng nhập theo vai trò (/api/auth) và phân quyền các API theo phiên.
 // Điều kiện: đã chạy migrations/007_dang_nhap.sql + database/seed_auth.sql; máy chủ đang chạy (npm start).
 // Chạy: cd backend && npm run test:auth          (BASE_URL mặc định http://localhost:3000)
-// Khởi động lại máy chủ trước mỗi lần chạy: bộ đếm "sai 5 lần" và "gửi lại sau 60 giây" nằm trong bộ nhớ máy chủ.
+// Khởi động lại máy chủ trước mỗi lần chạy: thời gian chờ sau khi nhập sai (30 giây) và "gửi lại sau 60 giây" nằm trong bộ nhớ máy chủ.
 // Dữ liệu tạo ra (phiên, mã, mật khẩu đã đổi) được dọn ở cuối, kể cả khi có ca lỗi.
 import crypto from 'node:crypto';
 import { supabase } from '../src/db.js';
@@ -58,9 +58,9 @@ async function chay() {
   kiem('email không tồn tại → 401 (không lộ email có tài khoản hay không)', la(await dangNhap('29999999@gm.uit.edu.vn', MK, 'uit'), 401, 'INVALID_CREDENTIALS'));
   kiem('chưa xác thực email → 403 EMAIL_NOT_VERIFIED', la(await dangNhap(TK.svChuaXacThuc, MK, 'uit'), 403, 'EMAIL_NOT_VERIFIED'));
   kiem('tài khoản bị khóa → 403 ACCOUNT_DISABLED', la(await dangNhap(TK.svBiKhoa, MK, 'uit'), 403, 'ACCOUNT_DISABLED'));
-  for (let i = 0; i < 5; i++) await dangNhap(TK.svKhoaTam, 'Sai@12345', 'uit');
-  kiem('sai 5 lần → lần 6 bị khóa tạm 429 TOO_MANY_ATTEMPTS', la(await dangNhap(TK.svKhoaTam, 'Sai@12345', 'uit'), 429, 'TOO_MANY_ATTEMPTS'));
-  kiem('đang bị khóa tạm thì mật khẩu đúng cũng 429', la(await dangNhap(TK.svKhoaTam, MK, 'uit'), 429, 'TOO_MANY_ATTEMPTS'));
+  kiem('sai mật khẩu lần đầu → 401', la(await dangNhap(TK.svKhoaTam, 'Sai@12345', 'uit'), 401, 'INVALID_CREDENTIALS'));
+  kiem('nhập lại ngay (sai) → phải chờ, 429 TOO_MANY_ATTEMPTS', la(await dangNhap(TK.svKhoaTam, 'Sai@12345', 'uit'), 429, 'TOO_MANY_ATTEMPTS'));
+  kiem('đang phải chờ thì mật khẩu đúng cũng 429', la(await dangNhap(TK.svKhoaTam, MK, 'uit'), 429, 'TOO_MANY_ATTEMPTS'));
 
   console.log('2. Đăng nhập – ca dương, phiên và phân quyền');
   let r = await dangNhap(TK.sv, MK, 'uit');

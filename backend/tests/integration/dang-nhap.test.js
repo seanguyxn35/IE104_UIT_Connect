@@ -48,11 +48,13 @@ test('TC-14 phân quyền: chưa đăng nhập gọi API SV → 401; DN gọi AP
   assert.equal(r.status, 403);
 });
 
-test('TC-15 chuyển trạng thái: sai 5 lần liên tiếp → lần 6 bị khóa 429 dù nhập đúng mật khẩu', async () => {
-  for (let i = 1; i <= 5; i++) {
-    const r = await goi(may.base, 'POST', '/api/auth/login', { body: { email: SV_B.email, password: `Sai@${i}2345`, portal: 'uit' } });
-    assert.equal(r.status, 401, `lần sai thứ ${i}`);
-  }
-  const r = await goi(may.base, 'POST', '/api/auth/login', { body: { email: SV_B.email, password: MK, portal: 'uit' } });
-  assert.deepEqual([r.status, r.data.code], [429, 'TOO_MANY_ATTEMPTS']);
+test('TC-15 chuyển trạng thái: sai mật khẩu → phải chờ, nhập lại ngay bị 429 dù đúng; hết thời gian chờ thì vào được', async () => {
+  const dangNhapB = (password) => goi(may.base, 'POST', '/api/auth/login', { body: { email: SV_B.email, password, portal: 'uit' } });
+  assert.equal((await dangNhapB('Sai@12345')).status, 401);
+  const ngay = await dangNhapB(MK);
+  assert.deepEqual([ngay.status, ngay.data.code], [429, 'TOO_MANY_ATTEMPTS']);
+  assert.match(ngay.data.message, /chờ \d+ giây/);
+  assert.equal((await dangNhapB('Sai@12345')).status, 429, 'đang chờ thì nhập sai cũng không được tính lại');
+  await new Promise((xong) => setTimeout(xong, 1700)); // DANG_NHAP_CHO_MS của máy chủ test là 1500
+  assert.equal((await dangNhapB(MK)).status, 200);
 });
