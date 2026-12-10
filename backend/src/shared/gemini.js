@@ -8,6 +8,21 @@ const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const TIMEOUT_MS = 30_000; // mỗi lần gọi
 const BI_CHAN = ['SAFETY', 'RECITATION', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII'];
 
+// Phân biệt lỗi cấu hình (khóa, model, vùng) với lỗi tạm thời, để người đọc biết cần sửa gì.
+// Thông báo chỉ có mã trạng thái của Google, không có khóa hay nội dung yêu cầu.
+export function loiTuGemini(status, loi, model) {
+  const ma = `${status}${loi?.status ? ' ' + loi.status : ''}`;
+  if (status === 429) return new AppError(502, 'AI_FAILED', 'Trợ lý AI đã hết hạn mức của nhà cung cấp, hãy thử lại sau.');
+  if (status === 404) {
+    return new AppError(502, 'AI_CONFIG', `Model "${model}" không tồn tại hoặc không được dùng với khóa này (Gemini ${ma}). Kiểm tra biến GEMINI_MODEL.`);
+  }
+  if (status === 401 || status === 403 || (status === 400 && /api key|permission|location|billing/i.test(loi?.message ?? ''))) {
+    return new AppError(502, 'AI_CONFIG', `Khóa Gemini bị từ chối (Gemini ${ma}). Kiểm tra GEMINI_API_KEY và việc dùng Gemini ở vùng đặt máy chủ.`);
+  }
+  if (status === 400) return new AppError(502, 'AI_CONFIG', `Gemini không nhận yêu cầu (${ma}). Báo người quản trị xem log.`);
+  return new AppError(502, 'AI_FAILED', `Trợ lý AI đang bận (Gemini ${ma}), thử lại sau.`);
+}
+
 export async function goiGemini(
   { system, user, schema, maxTokens },
   { apiKey = config.geminiApiKey, model = config.geminiModel, fetchFn = fetch } = {},
@@ -41,9 +56,7 @@ export async function goiGemini(
     if (res.ok) break;
     console.error(`Gemini ${model} lần ${lan} trả lỗi ${res.status}: ${data?.error?.status ?? ''}`);
     if (lan < 2 && [500, 503].includes(res.status)) continue;
-    throw new AppError(502, 'AI_FAILED', res.status === 429
-      ? 'Trợ lý AI đã hết hạn mức của nhà cung cấp, hãy thử lại sau.'
-      : 'Trợ lý AI đang bận, thử lại sau.');
+    throw loiTuGemini(res.status, data?.error, model);
   }
   const ketQua = data.candidates?.[0];
   if (data.promptFeedback?.blockReason || BI_CHAN.includes(ketQua?.finishReason)) {
