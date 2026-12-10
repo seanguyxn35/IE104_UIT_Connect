@@ -544,8 +544,8 @@
 
   var TRANG_THAI_PHONG = {
     'dang-trao-doi': { ten: 'Đang trao đổi', mau: 'bg-surface-container-low text-tertiary', cham: 'bg-tertiary-fixed-dim' },
-    'cho-xac-nhan': { ten: 'Chờ bạn xác nhận', mau: 'bg-error-container text-on-error-container', cham: 'bg-status-warning animate-ping' },
-    'cho-doi-tac': { ten: 'Chờ đối tác phản hồi', mau: 'bg-brand-light-blue text-primary', cham: 'bg-primary animate-pulse' },
+    'cho-xac-nhan': { ten: 'Chờ bạn xác nhận', mau: 'bg-error-container text-on-error-container', cham: 'bg-status-warning' },
+    'cho-doi-tac': { ten: 'Chờ đối tác phản hồi', mau: 'bg-brand-light-blue text-primary', cham: 'bg-primary' },
     'da-ky': { ten: 'Đã ký kết', mau: 'bg-surface-container-low text-tertiary', cham: 'bg-tertiary' }
   };
 
@@ -831,7 +831,7 @@
     if (b.trangThai === 'dang-mo') canhBao.push('Bài toán sẽ không còn hiển thị với sinh viên và phòng Lab.');
     hop.innerHTML = '<form class="w-full max-w-lg bg-white rounded-xl shadow-md p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="hop-ly-do-xoa-tieu-de" novalidate>' +
       '<div class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0"><span class="material-symbols-outlined">delete</span></span>' +
-      '<div><h3 class="text-base font-bold text-slate-900" id="hop-ly-do-xoa-tieu-de">Xóa bài đăng ' + escapeHtml(b.ma) + '</h3>' +
+      '<div><h3 class="text-base font-semibold text-slate-900" id="hop-ly-do-xoa-tieu-de">Xóa bài đăng ' + escapeHtml(b.ma) + '</h3>' +
       '<p class="text-xs text-slate-600 mt-0.5">' + escapeHtml(b.tieuDe) + '</p></div></div>' +
       '<p class="text-sm text-slate-700">Bài toán đã được Admin duyệt nên cần nêu lý do xóa. Lý do được lưu lại cho Ban Quản lý và các đối tác đã nộp proposal.</p>' +
       (canhBao.length ? '<ul class="text-xs text-amber-900 bg-amber-50 rounded-lg px-4 py-2 list-disc pl-6 space-y-0.5">' + canhBao.map(function (c) { return '<li>' + escapeHtml(c) + '</li>'; }).join('') + '</ul>' : '') +
@@ -839,7 +839,7 @@
       '<textarea class="w-full p-3 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-300" name="lyDo" rows="3" maxlength="500" placeholder="VD: Doanh nghiệp tạm dừng dự án do thay đổi kế hoạch đầu tư"></textarea></label>' +
       '<div class="flex items-center justify-between gap-2"><span class="text-[11px] text-slate-500" data-dem>0 / 500</span><p class="hidden text-xs text-red-600" data-loi></p></div>' +
       '<div class="flex justify-end gap-2"><button class="px-4 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50" type="button" data-huy>Hủy</button>' +
-      '<button class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-bold inline-flex items-center gap-1.5" type="submit"><span class="material-symbols-outlined text-[18px]">delete</span>Xóa bài đăng</button></div></form>';
+      '<button class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-semibold inline-flex items-center gap-1.5" type="submit"><span class="material-symbols-outlined text-[18px]">delete</span>Xóa bài đăng</button></div></form>';
     document.body.appendChild(hop);
     var form = hop.querySelector('form');
     var o = form.lyDo;
@@ -1127,9 +1127,9 @@
     }
     var mau = loai === 'loi' ? 'bg-[#93000a]' : (loai === 'canh-bao' ? 'bg-[#7a4b00]' : 'bg-[#163A59]');
     var icon = loai === 'loi' ? 'error' : (loai === 'canh-bao' ? 'warning' : 'check_circle');
-    el.className = 'dn-toast ' + mau + ' text-white text-[13px] leading-5 rounded-lg shadow-md px-4 py-3 flex items-start gap-2';
+    el.className = 'dn-toast ' + mau + ' text-white text-[14px] leading-5 rounded-lg shadow-md px-4 py-3 flex items-start gap-2';
     el.innerHTML = '<span class="material-symbols-outlined text-[18px] shrink-0">' + icon + '</span><span>' + escapeHtml(noiDung) + '</span>' +
-      (hanhDong ? '<button class="ml-2 shrink-0 font-bold underline underline-offset-2 hover:no-underline" type="button" data-hanh-dong>' + escapeHtml(hanhDong.chu) + '</button>' : '');
+      (hanhDong ? '<button class="ml-2 shrink-0 font-semibold underline underline-offset-2 hover:no-underline" type="button" data-hanh-dong>' + escapeHtml(hanhDong.chu) + '</button>' : '');
     if (hanhDong) {
       el.querySelector('[data-hanh-dong]').addEventListener('click', function () {
         el.classList.remove('is-visible');

@@ -128,7 +128,7 @@
   function danhDauDaSua() {
     if (daSua) return;
     daSua = true;
-    capNhatHuyHieuLuu('Có thay đổi chưa lưu', 'bg-status-warning animate-pulse');
+    capNhatHuyHieuLuu('Có thay đổi chưa lưu', 'bg-status-warning');
   }
 
   // ---------- Bước 1: các ô nhập ----------
@@ -400,7 +400,7 @@
   });
 
   $('ds-doi-tuong').innerHTML = Object.keys(D.DOI_TUONG).map(function (id) {
-    return '<label class="flex items-center gap-3 p-4 rounded-xl bg-surface-container-low has-[:checked]:bg-brand-light-blue has-[:checked]:ring-2 has-[:checked]:ring-primary-container cursor-pointer transition-all">' +
+    return '<label class="flex items-center gap-3 p-4 rounded-xl bg-surface-container-low has-[:checked]:bg-brand-light-blue has-[:checked]:ring-2 has-[:checked]:ring-primary-container cursor-pointer transition">' +
       '<input class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox" name="doi_tuong" value="' + id + '"/>' +
       '<span class="font-body-md text-body-md text-on-surface">' + esc(D.DOI_TUONG[id]) + '</span></label>';
   }).join('');

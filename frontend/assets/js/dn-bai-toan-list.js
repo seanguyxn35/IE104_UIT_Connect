@@ -37,7 +37,7 @@
   // ---------- Dựng từng phần của thẻ ----------
   function chip(lop, icon, chu) {
     return '<span class="px-2.5 py-0.5 rounded-full ' + lop + ' font-label-sm text-label-sm font-semibold flex items-center gap-1">' +
-      (icon ? '<span class="material-symbols-outlined text-[13px]">' + icon + '</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>') +
+      (icon ? '<span class="material-symbols-outlined text-[14px]">' + icon + '</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>') +
       esc(chu) + '</span>';
   }
 
@@ -85,10 +85,10 @@
       return '<div class="lg:col-span-3 flex flex-col justify-between h-full bg-surface-container-low rounded-xl p-space-md">' +
         '<div><div class="flex items-center justify-between mb-1.5">' +
         '<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Hồ sơ ứng tuyển</span>' +
-        (p.moi ? '<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">' + p.moi + ' mới</span>' : '') +
+        (p.moi ? '<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold">' + p.moi + ' mới</span>' : '') +
         '</div><div class="font-headline-md text-headline-md text-primary mb-1">' + p.tong +
         ' <span class="font-body-md text-body-md font-normal text-on-surface-variant">proposals</span></div>' +
-        '<p class="font-body-sm text-body-sm text-text-muted flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-secondary">send</span>' +
+        '<p class="font-body-sm text-body-sm text-text-muted flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">send</span>' +
         p.loiMoi + ' lời mời kết nối đã gửi</p></div>' +
         (avatar ? '<div class="pt-space-md mt-space-xs flex items-center justify-between"><div class="flex -space-x-2 overflow-hidden">' + avatar +
           '</div><span class="font-label-sm text-label-sm text-text-muted">' + esc(p.ghiChu || '') + '</span></div>' :
@@ -105,7 +105,7 @@
       return '<div class="lg:col-span-3 flex flex-col justify-between h-full bg-brand-light-blue/60 rounded-xl p-space-md">' +
         '<div><div class="flex items-center justify-between mb-1.5">' +
         '<span class="font-label-sm text-label-sm text-brand-navy-dark uppercase tracking-wider font-semibold">Tiến độ dự án</span>' +
-        '<span class="font-code-sm text-code-sm font-bold text-secondary">Milestone ' + (dangLam || daXong.length) + '/' + moc.length + '</span></div>' +
+        '<span class="font-code-sm text-code-sm font-semibold text-secondary">Milestone ' + (dangLam || daXong.length) + '/' + moc.length + '</span></div>' +
         '<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden mb-2"><div class="bg-secondary h-full rounded-full" style="width:' + giaiNgan + '%"></div></div>' +
         '<div class="font-body-sm text-body-sm text-on-surface mb-1 flex items-center justify-between"><span>Đã giải ngân:</span>' +
         '<span class="font-label-md text-label-md text-primary">' + giaiNgan + '% (' + tien.toLocaleString('vi-VN') + ' đ)</span></div></div>' +
@@ -125,17 +125,17 @@
       return '<div class="lg:col-span-3 flex flex-col justify-between h-full bg-surface-container-low rounded-xl p-space-md">' +
         '<div><div class="flex items-center justify-between mb-1.5">' +
         '<span class="font-label-sm text-label-sm text-text-muted uppercase tracking-wider">Trạng thái soạn thảo</span>' +
-        '<span class="font-code-sm text-code-sm text-on-surface-variant font-bold">' + td + '%</span></div>' +
+        '<span class="font-code-sm text-code-sm text-on-surface-variant font-semibold">' + td + '%</span></div>' +
         '<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden mb-2"><div class="bg-primary-container h-full rounded-full" style="width:' + td + '%"></div></div>' +
         '<p class="font-body-sm text-body-sm text-text-muted">Bản nháp cá nhân (chưa gửi Ban Quản lý duyệt).</p></div>' +
-        '<div class="pt-space-sm font-label-sm text-label-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">info</span>' +
+        '<div class="pt-space-sm font-label-sm text-label-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">info</span>' +
         (b.luuCucBo ? 'Lưu tạm trên trình duyệt này' : 'Dữ liệu mẫu') + '</div></div>';
     }
     return '<div class="lg:col-span-3 flex flex-col justify-center h-full bg-surface-container-low rounded-xl p-space-md">' +
       '<p class="font-body-sm text-body-sm text-text-muted">Bài toán đã đóng, không nhận thêm proposal.</p></div>';
   }
 
-  var LOP_NUT_CHINH = 'w-full h-10 px-space-md rounded-lg bg-primary-container text-on-primary hover:bg-brand-navy-dark font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition-all';
+  var LOP_NUT_CHINH = 'w-full h-10 px-space-md rounded-lg bg-primary-container text-on-primary hover:bg-brand-navy-dark font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm transition';
   var LOP_NUT_PHU = 'w-full h-9 px-space-md rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-body-md text-body-md flex items-center justify-center gap-1 transition-colors';
 
   function nut(href, lop, icon, chu, iconSau) {
@@ -186,14 +186,14 @@
     var kyNang = (b.kyNang || []).map(function (k) {
       return '<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-code-sm text-code-sm">' + esc(k) + '</span>';
     }).join('');
-    return '<article class="group ' + (b.trangThai === 'nhap' ? 'bg-surface-container-lowest/80' : 'bg-surface-container-lowest') + ' rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all">' +
+    return '<article class="group ' + (b.trangThai === 'nhap' ? 'bg-surface-container-lowest/80' : 'bg-surface-container-lowest') + ' rounded-xl p-space-lg shadow-sm hover:shadow-md transition">' +
       '<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">' +
       '<div class="lg:col-span-7 flex flex-col gap-space-xs">' +
       '<div class="flex flex-wrap items-center gap-space-xs mb-1">' +
       (loai ? chip(loai.mau, loai.icon, loai.ten) : '') +
       chip(tt.mau, tt.icon, tt.ten) +
-      (b.daSua ? '<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1" title="Bài đã được duyệt, doanh nghiệp sửa nội dung nên phải duyệt lại"><span class="material-symbols-outlined text-[13px]">edit_note</span>Đã sửa</span>' : '') +
-      (b.luuCucBo ? '<span class="px-2 py-0.5 rounded-full bg-status-warning/15 text-on-surface font-label-sm text-label-sm flex items-center gap-1" title="Chưa có API bài toán R&D: thay đổi chỉ nằm trên trình duyệt này"><span class="material-symbols-outlined text-[13px] text-status-warning">cloud_off</span>Chưa lưu lên máy chủ</span>' : '') +
+      (b.daSua ? '<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1" title="Bài đã được duyệt, doanh nghiệp sửa nội dung nên phải duyệt lại"><span class="material-symbols-outlined text-[14px]">edit_note</span>Đã sửa</span>' : '') +
+      (b.luuCucBo ? '<span class="px-2 py-0.5 rounded-full bg-status-warning/15 text-on-surface font-label-sm text-label-sm flex items-center gap-1" title="Chưa có API bài toán R&D: thay đổi chỉ nằm trên trình duyệt này"><span class="material-symbols-outlined text-[14px] text-status-warning">cloud_off</span>Chưa lưu lên máy chủ</span>' : '') +
       '<span class="font-code-sm text-code-sm text-text-muted ml-auto sm:ml-0">' + esc(nhanMa) + '</span></div>' +
       '<h2 class="font-title-md text-title-md lg:font-headline-sm lg:text-headline-sm text-on-surface group-hover:text-primary transition-colors">' +
       '<a class="hover:underline" href="15_chi-tiet-bai-toan.html?ma=' + encodeURIComponent(b.ma) + '">' + esc(b.tieuDe || '(Chưa có tiêu đề)') + '</a></h2>' +

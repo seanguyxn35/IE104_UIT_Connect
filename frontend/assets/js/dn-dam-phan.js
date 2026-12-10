@@ -52,7 +52,7 @@
     return '<div class="flex flex-col items-center text-center relative z-10"><div class="w-6 h-6 rounded-xl ' + vong + ' flex items-center justify-center mb-1 shadow-xs">' +
       (icon ? '<span class="material-symbols-outlined text-[14px]">' + icon + '</span>' : '<span class="w-2 h-2 rounded-xl bg-surface-container-lowest"></span>') + '</div>' +
       '<span class="font-label-sm text-label-sm ' + lopNhan + '">' + esc(nhan) + '</span>' +
-      '<span class="font-code-sm text-[10px] ' + lopPhu + '">' + esc(phu) + '</span></div>';
+      '<span class="font-code-sm text-[11px] ' + lopPhu + '">' + esc(phu) + '</span></div>';
   }
 
   function stepper(ph) {
@@ -61,9 +61,9 @@
       var x = ph.buoc[b.id];
       if (D.buocXong(x)) html += buocHtml('check', 'bg-tertiary text-on-tertiary', b.ten, 'text-on-surface', x.ghiChu || 'Hoàn tất', 'text-text-muted');
       else if (!D.buocDaMo(ph, b.id)) html += buocHtml('lock', 'bg-surface-container text-text-muted', b.ten, 'text-text-muted', x.ghiChu || 'Chưa mở', 'text-text-muted');
-      else if (x.doiTac && !x.dn) html += buocHtml('priority_high', 'bg-status-warning text-surface-container-lowest ring-4 ring-status-warning/20', b.ten, 'text-status-warning font-bold', 'Cần bạn xác nhận', 'text-status-error font-medium');
-      else if (x.dn && !x.doiTac) html += buocHtml('hourglass_top', 'bg-primary-fixed text-primary ring-4 ring-primary-fixed-dim/30', b.ten, 'text-primary font-bold', 'Chờ đối tác', 'text-primary font-medium');
-      else html += buocHtml('', 'bg-primary text-on-primary ring-4 ring-primary/15 animate-pulse', b.ten, 'text-primary font-bold', x.ghiChu || 'Đang thực hiện', 'text-primary');
+      else if (x.doiTac && !x.dn) html += buocHtml('priority_high', 'bg-status-warning text-surface-container-lowest ring-4 ring-status-warning/20', b.ten, 'text-status-warning font-semibold', 'Cần bạn xác nhận', 'text-status-error font-medium');
+      else if (x.dn && !x.doiTac) html += buocHtml('hourglass_top', 'bg-primary-fixed text-primary ring-4 ring-primary-fixed-dim/30', b.ten, 'text-primary font-semibold', 'Chờ đối tác', 'text-primary font-medium');
+      else html += buocHtml('', 'bg-primary text-on-primary ring-4 ring-primary/15', b.ten, 'text-primary font-semibold', x.ghiChu || 'Đang thực hiện', 'text-primary');
     });
     return '<div class="bg-surface-container-low rounded-lg p-space-md"><div class="grid grid-cols-4 relative items-center gap-2">' + html + '</div></div>';
   }
@@ -80,16 +80,16 @@
     }).join('');
     var nganSach = ph.nganSachDeXuat ? 'Ngân sách đề xuất: ' + ph.nganSachDeXuat + ' triệu VNĐ' : (bt && bt.nganSach ? 'Ngân sách: ' + D.dinhDangNganSach(bt.nganSach) : '');
     var hd = bt && bt.duAn && ph.trangThai === 'da-ky' ? bt.duAn.soHopDong : '';
-    return '<article id="' + esc(ph.cardId || ph.id) + '" class="bg-surface-container-lowest rounded-lg p-space-lg shadow-xs hover:shadow-md transition-all flex flex-col lg:flex-row items-start gap-space-lg relative overflow-hidden scroll-mt-20">' +
+    return '<article id="' + esc(ph.cardId || ph.id) + '" class="bg-surface-container-lowest rounded-lg p-space-lg shadow-xs hover:shadow-md transition flex flex-col lg:flex-row items-start gap-space-lg relative overflow-hidden scroll-mt-20">' +
       (ph.trangThai === 'cho-xac-nhan' ? '<div class="w-1.5 absolute top-0 left-0 bottom-0 bg-status-warning"></div>' : '') +
-      '<div class="w-full sm:w-[130px] h-24 rounded overflow-hidden flex-shrink-0 bg-gradient-to-br ' + ph.nen + ' relative flex items-center justify-center shadow-xs">' +
+      '<div class="w-full sm:w-[130px] h-24 rounded overflow-hidden flex-shrink-0 bg-[#1E3A5F] relative flex items-center justify-center shadow-xs">' +
       '<span class="material-symbols-outlined text-[48px] text-inverse-primary/30">handshake</span>' +
-      '<div class="absolute bottom-1 right-1.5 px-1.5 py-0.5 rounded-sm bg-brand-hero-dark/80 font-code-sm text-[10px] text-inverse-primary font-medium tracking-tight">' + esc(ph.nhan) + '</div></div>' +
+      '<div class="absolute bottom-1 right-1.5 px-1.5 py-0.5 rounded-sm bg-brand-hero-dark/80 font-code-sm text-[11px] text-inverse-primary font-medium tracking-tight">' + esc(ph.nhan) + '</div></div>' +
       '<div class="flex-1 min-w-0 space-y-space-md w-full">' +
       '<div class="flex flex-wrap items-center gap-space-xs">' +
       (loai ? '<span class="px-2.5 py-0.5 rounded-xl bg-brand-light-blue text-primary font-label-sm text-label-sm">' + esc(loai.ten) + '</span>' : '') +
       '<span class="px-2.5 py-0.5 rounded-xl ' + tt.mau + ' font-label-sm text-label-sm flex items-center gap-1.5"><span class="w-2 h-2 rounded-xl ' + tt.cham + '"></span>' + esc(tt.ten) + '</span>' +
-      (ph.moi || ph.luuCucBo ? '<span class="px-2.5 py-0.5 rounded-xl bg-status-warning/15 text-on-surface font-label-sm text-label-sm flex items-center gap-1" title="Chưa có API: thay đổi chỉ lưu trên trình duyệt này"><span class="material-symbols-outlined text-[13px] text-status-warning">cloud_off</span>Chưa lưu lên máy chủ</span>' : '') +
+      (ph.moi || ph.luuCucBo ? '<span class="px-2.5 py-0.5 rounded-xl bg-status-warning/15 text-on-surface font-label-sm text-label-sm flex items-center gap-1" title="Chưa có API: thay đổi chỉ lưu trên trình duyệt này"><span class="material-symbols-outlined text-[14px] text-status-warning">cloud_off</span>Chưa lưu lên máy chủ</span>' : '') +
       '</div>' +
       '<div class="space-y-1"><h2 class="font-title-md text-headline-sm text-text-main line-clamp-2"><a class="hover:text-primary transition-colors" href="16_phong-dam-phan.html?phong=' + maHoa + '">' + esc(bt ? bt.tieuDe : p.tieuDe) + '</a></h2>' +
       '<div class="flex flex-wrap items-center gap-2 font-body-sm text-body-sm text-text-muted">' +
@@ -113,7 +113,7 @@
       '<a class="flex-1 lg:flex-none h-9 px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-title-md transition-colors flex items-center justify-center gap-1.5 relative" href="16_phong-dam-phan.html?phong=' + maHoa + '#trao-doi"' +
       (ph.chuaDoc ? ' title="' + ph.chuaDoc + ' tin nhắn chưa đọc"' : '') + '>' +
       '<span class="material-symbols-outlined text-[18px]">chat</span>Nhắn tin' +
-      (ph.chuaDoc ? '<span class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-xl bg-status-error text-white text-[10px] font-bold flex items-center justify-center">' + ph.chuaDoc + '</span>' : '') + '</a>' +
+      (ph.chuaDoc ? '<span class="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-xl bg-status-error text-white text-[11px] font-semibold flex items-center justify-center">' + ph.chuaDoc + '</span>' : '') + '</a>' +
       (ph.trangThai === 'da-ky' ? '<a class="flex-1 lg:flex-none h-9 px-space-md rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors flex items-center justify-center gap-1.5" href="15_chi-tiet-bai-toan.html?ma=' + encodeURIComponent(p.baiToan) + '#ho-so-du-an">' +
         '<span class="material-symbols-outlined text-[16px]">folder_shared</span>Hồ sơ dự án</a>' : '') +
       '</div></article>';

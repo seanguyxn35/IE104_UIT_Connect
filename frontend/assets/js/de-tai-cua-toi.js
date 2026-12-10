@@ -118,7 +118,7 @@ function request(method, path, body) {
 
 // ---------- Dạng xem: danh sách / ô (lưới) ----------
 var VIEW_KEY = 'uitc_sv05_view'; // chỉ là tùy chọn hiển thị, lưu trên trình duyệt này
-var CARD_BASE = 'project-item bg-surface-container-lowest rounded-lg shadow-xs hover:shadow-md transition-all p-space-md gap-space-md cursor-pointer ';
+var CARD_BASE = 'project-item bg-surface-container-lowest rounded-lg shadow-xs hover:shadow-md transition p-space-md gap-space-md cursor-pointer ';
 // Dạng danh sách co theo bề rộng thật của danh sách (container query), không theo cửa sổ vì còn sidebar:
 // hẹp: xếp dọc; vừa: ảnh + nội dung, nút ở hàng dưới; rộng: ảnh, nội dung, nút trên một hàng
 var TITLE_CLASS = 'font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors mt-1.5 line-clamp-2 break-words text-left max-w-full';
@@ -164,7 +164,7 @@ function applyView() {
   listEl.querySelectorAll('.project-item').forEach(styleCard);
   document.querySelectorAll('#view-switcher [data-view]').forEach(function (b) {
     var on = b.dataset.view === viewMode;
-    b.className = 'w-8 h-8 rounded flex items-center justify-center transition-all ' +
+    b.className = 'w-8 h-8 rounded flex items-center justify-center transition ' +
       (on ? 'bg-surface-container-lowest text-primary shadow-xs' : 'text-outline hover:text-on-surface');
     b.setAttribute('aria-pressed', String(on));
   });

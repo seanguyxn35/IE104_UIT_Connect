@@ -6,7 +6,7 @@
 
   // Thông báo theo mã phản hồi (bảng 3.3 trong DESIGN.md)
   var MESSAGES = {
-    CREATED: 'Ứng tuyển thành công! Giảng viên sẽ phản hồi sớm.',
+    CREATED: 'Đã gửi đơn ứng tuyển. Giảng viên sẽ phản hồi sớm.',
     INVALID_INPUT: 'Dữ liệu gửi lên không hợp lệ.',
     NETWORK: 'Không kết nối được máy chủ. Hãy chạy backend (npm start) rồi thử lại.',
     FILE_PROTOCOL: 'Hãy mở trang qua máy chủ: http://localhost:3000/pages/sv/07_cho-ghep-nhom.html',

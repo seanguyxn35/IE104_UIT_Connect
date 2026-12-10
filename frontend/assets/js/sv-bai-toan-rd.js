@@ -99,7 +99,7 @@
   }
 
   // ---------- Vẽ ----------
-  var TAB_ON = ['border-primary-container', 'font-bold', 'text-primary-container'];
+  var TAB_ON = ['border-primary-container', 'font-semibold', 'text-primary-container'];
   var TAB_OFF = ['border-transparent', 'font-medium', 'text-text-secondary', 'hover:text-text-main'];
   var COUNT_ON = ['bg-brand-light', 'text-primary-container'];
   var COUNT_OFF = ['bg-surface-container', 'text-text-secondary'];
@@ -130,7 +130,7 @@
       return '<div class="size-12 rounded bg-brand-light flex items-center justify-center text-primary-container border border-border-color shrink-0">' +
         '<span class="material-symbols-outlined text-[24px]">' + esc(dn.icon) + '</span></div>';
     }
-    return '<div class="size-12 rounded bg-primary-container text-white flex items-center justify-center font-bold text-sm border border-border-color shrink-0">' + esc(dn.kyHieu || dn.ten.slice(0, 2)) + '</div>';
+    return '<div class="size-12 rounded bg-primary-container text-white flex items-center justify-center font-semibold text-sm border border-border-color shrink-0">' + esc(dn.kyHieu || dn.ten.slice(0, 2)) + '</div>';
   }
 
   function the(b) {
@@ -148,8 +148,8 @@
       '<div class="space-y-4">' +
         '<div class="flex items-start justify-between gap-3">' +
           '<div class="flex items-center gap-3 min-w-0">' + logo(b.doanhNghiep) +
-            '<div class="min-w-0"><h2 class="text-sm font-bold text-text-main line-clamp-1 flex items-center gap-1">' + esc(b.doanhNghiep.ten) +
-              (b.tuLuongDn ? '<span class="material-symbols-outlined text-[15px] text-primary-container" title="Doanh nghiệp đã xác minh trên UIT Connect">verified</span>' : '') + '</h2>' +
+            '<div class="min-w-0"><h2 class="text-sm font-semibold text-text-main line-clamp-1 flex items-center gap-1">' + esc(b.doanhNghiep.ten) +
+              (b.tuLuongDn ? '<span class="material-symbols-outlined text-[16px] text-primary-container" title="Doanh nghiệp đã xác minh trên UIT Connect">verified</span>' : '') + '</h2>' +
             '<span class="text-body-xs text-text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span>' + esc(b.doanhNghiep.diaChi) + '</span></div>' +
           '</div>' +
         '</div>' +
@@ -159,7 +159,7 @@
             '<span class="text-[11px] font-mono text-text-secondary">' + esc(b.ma) + ' · ' + esc(D.tenLinhVuc(b.linhVuc, true)) + '</span>' +
             (p ? '<span class="text-[11px] font-semibold text-emerald-700 flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px]">task_alt</span>Đã ứng tuyển</span>' : '') +
           '</div>' +
-          '<h3 class="text-base font-bold text-text-main line-clamp-2"><a class="hover:text-primary-container transition-colors" href="' + url + '">' + esc(b.tieuDe) + '</a></h3>' +
+          '<h3 class="text-base font-semibold text-text-main line-clamp-2"><a class="hover:text-primary-container transition-colors" href="' + url + '">' + esc(b.tieuDe) + '</a></h3>' +
           '<p class="text-body-sm text-text-secondary mt-1.5 line-clamp-3 leading-relaxed">' + esc(b.tomTat || D.chuTuHtml(b.moTa)) + '</p>' +
         '</div>' +
         '<div class="flex flex-wrap gap-1.5 pt-1">' + (b.kyNang || []).slice(0, 4).map(function (k) {
@@ -184,7 +184,7 @@
 
   function nutTrang(so, dangChon) {
     return '<button class="size-9 rounded text-sm font-semibold ' +
-      (dangChon ? 'bg-primary-container text-white font-bold' : 'border border-border-color bg-surface-container-lowest hover:bg-surface-container text-text-main') +
+      (dangChon ? 'bg-primary-container text-white font-semibold' : 'border border-border-color bg-surface-container-lowest hover:bg-surface-container text-text-main') +
       '" type="button" data-trang="' + so + '"' + (dangChon ? ' aria-current="page"' : '') + ' aria-label="Trang ' + so + '">' + so + '</button>';
   }
 

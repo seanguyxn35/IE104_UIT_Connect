@@ -24,7 +24,7 @@
   var chonSapXep = $('loc-sap-xep');
   var cacTab = Array.prototype.slice.call(document.querySelectorAll('[data-tab-ht]'));
 
-  var LOP_TAB_BAT = ['text-primary', 'font-bold', 'border-primary'];
+  var LOP_TAB_BAT = ['text-primary', 'font-semibold', 'border-primary'];
   var LOP_TAB_TAT = ['text-text-muted', 'hover:text-on-surface', 'border-transparent'];
   var LOP_CHON = 'bg-blue-50/70 border-l-4 border-l-primary-container border-y border-r border-border-subtle rounded-r-lg p-4 shadow-sm';
   var LOP_THUONG = 'bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-xs hover:border-primary-fixed-dim hover:bg-surface-container-low';
@@ -150,16 +150,16 @@
       LOP_TAB_TAT.forEach(function (c) { t.classList.toggle(c, !bat); });
       var dem = t.querySelector('[data-dem]');
       dem.textContent = ds.filter(function (p) { return p.trangThai === ma; }).length;
-      dem.className = 'px-2 py-0.5 text-[10px] rounded-xl ' + (bat ? 'font-bold bg-primary-fixed text-on-primary-fixed-variant' : 'font-semibold bg-surface-container text-on-surface-variant');
+      dem.className = 'px-2 py-0.5 text-[11px] rounded-xl ' + (bat ? 'font-semibold bg-primary-fixed text-on-primary-fixed-variant' : 'font-semibold bg-surface-container text-on-surface-variant');
     });
   }
 
   function dongPhu(p) {
     if (p.trangThai === 'da-hen' && p.lichHen) {
-      return '<span class="flex items-center gap-1 text-secondary font-medium"><span class="material-symbols-outlined text-[13px]">event</span>' +
+      return '<span class="flex items-center gap-1 text-secondary font-medium"><span class="material-symbols-outlined text-[14px]">event</span>' +
         esc(D.dinhDangNgay(p.lichHen.ngay) + ' · ' + p.lichHen.gio) + '</span>';
     }
-    return '<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">schedule</span>' + esc(p.thoiGian) + '</span>';
+    return '<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span>' + esc(p.thoiGian) + '</span>';
   }
 
   function veDanhSach() {
@@ -169,7 +169,7 @@
       var bt = baiToan(boLoc.baiToan);
       var chuaCongKhai = bt && (bt.trangThai === 'nhap' || bt.trangThai === 'cho-duyet');
       html += '<div class="' + (chuaCongKhai ? 'bg-status-warning/10 border-status-warning/30' : 'bg-secondary-fixed/40 border-secondary-fixed') + ' border rounded-lg px-4 py-3 flex items-start justify-between gap-3">' +
-        '<div class="min-w-0 text-xs text-on-surface"><span class="block font-bold ' + (chuaCongKhai ? 'text-on-surface' : 'text-secondary') + '">Bài toán ' + esc(bt.ma) + ' · ' + esc(D.TRANG_THAI[bt.trangThai].tab) + '</span>' +
+        '<div class="min-w-0 text-xs text-on-surface"><span class="block font-semibold ' + (chuaCongKhai ? 'text-on-surface' : 'text-secondary') + '">Bài toán ' + esc(bt.ma) + ' · ' + esc(D.TRANG_THAI[bt.trangThai].tab) + '</span>' +
         '<span class="block mt-0.5 text-on-surface-variant line-clamp-2">' + esc(bt.tieuDe) + '</span>' +
         (chuaCongKhai ? '<span class="block mt-1 text-on-surface">Bài toán chưa công khai nên chưa nhận proposal.</span>' : '') +
         '<a class="inline-flex items-center gap-1 mt-1 text-primary font-semibold hover:underline" href="15_chi-tiet-bai-toan.html?ma=' + encodeURIComponent(bt.ma) + '">Xem chi tiết bài toán<span class="material-symbols-outlined text-[14px]">arrow_forward</span></a>' +
@@ -178,14 +178,14 @@
     }
     html += ds.map(function (p) {
       var chon = p.id === idChon;
-      return '<button class="w-full text-left cursor-pointer transition-all hover:shadow-md ' + (chon ? LOP_CHON : LOP_THUONG) + '" type="button" data-proposal="' + esc(p.id) + '"' +
+      return '<button class="w-full text-left cursor-pointer transition hover:shadow-md ' + (chon ? LOP_CHON : LOP_THUONG) + '" type="button" data-proposal="' + esc(p.id) + '"' +
         (chon ? ' aria-current="true"' : '') + '>' +
         '<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2.5 min-w-0">' +
-        '<div class="size-8 shrink-0 rounded-xl ' + p.mau + ' font-bold flex items-center justify-center text-xs">' + esc(p.kyHieu) + '</div>' +
-        '<span class="text-xs font-bold text-on-surface truncate">' + esc(p.nguoiGui) + '</span></div>' +
+        '<div class="size-8 shrink-0 rounded-xl ' + p.mau + ' font-semibold flex items-center justify-center text-xs">' + esc(p.kyHieu) + '</div>' +
+        '<span class="text-xs font-semibold text-on-surface truncate">' + esc(p.nguoiGui) + '</span></div>' +
         '<div class="flex items-center gap-1.5 shrink-0"><span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-xl font-medium">' + esc(p.quyMo) + '</span>' +
-        (p.moi && p.trangThai === 'cho-phan-hoi' ? '<span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-xl">Mới</span>' : '') + '</div></div>' +
-        '<h3 class="font-bold text-on-surface text-xs mt-2 line-clamp-1 leading-snug">' + esc(p.tieuDe) + '</h3>' +
+        (p.moi && p.trangThai === 'cho-phan-hoi' ? '<span class="bg-emerald-100 text-emerald-700 text-[11px] font-semibold px-2 py-0.5 rounded-xl">Mới</span>' : '') + '</div></div>' +
+        '<h3 class="font-semibold text-on-surface text-xs mt-2 line-clamp-1 leading-snug">' + esc(p.tieuDe) + '</h3>' +
         '<div class="text-[11px] text-text-muted mt-2.5 flex items-center justify-between gap-2 pt-2 border-t ' + (chon ? 'border-blue-200/60' : 'border-border-subtle') + '">' +
         '<span class="truncate">' + esc(p.dongPhu || (p.baiToan + ' · ' + p.nhom)) + '</span>' + dongPhu(p) + '</div></button>';
     }).join('');
@@ -201,17 +201,17 @@
     if (p.trangThai === 'da-hen' && p.lichHen) {
       var h = p.lichHen;
       return '<div class="mt-5 rounded-lg bg-secondary-fixed/40 border border-secondary-fixed px-4 py-3 text-xs flex items-start gap-2">' +
-        '<span class="material-symbols-outlined text-[18px] text-secondary">event</span><div><p class="font-bold text-on-surface">Đã hẹn trao đổi: ' +
+        '<span class="material-symbols-outlined text-[18px] text-secondary">event</span><div><p class="font-semibold text-on-surface">Đã hẹn trao đổi: ' +
         esc(D.dinhDangNgay(h.ngay) + ' · ' + h.gio) + '</p><p class="text-on-surface-variant mt-0.5">' + esc(h.hinhThuc) + (h.ghiChu ? ' · ' + esc(h.ghiChu) : '') + '</p></div></div>';
     }
     if (p.trangThai === 'tu-choi') {
       return '<div class="mt-5 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-xs flex items-start gap-2">' +
-        '<span class="material-symbols-outlined text-[18px] text-status-error">block</span><div><p class="font-bold text-on-surface">Đã từ chối proposal này</p>' +
+        '<span class="material-symbols-outlined text-[18px] text-status-error">block</span><div><p class="font-semibold text-on-surface">Đã từ chối proposal này</p>' +
         '<p class="text-on-surface-variant mt-0.5">' + esc(p.lyDoTuChoi || 'Doanh nghiệp đã từ chối trên Hộp thư kết nối.') + '</p></div></div>';
     }
     if (p.trangThai === 'dam-phan') {
       return '<div class="mt-5 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs flex items-start gap-2">' +
-        '<span class="material-symbols-outlined text-[18px] text-emerald-700">handshake</span><div><p class="font-bold text-on-surface">Đã chấp nhận, đang ở Không gian đàm phán</p>' +
+        '<span class="material-symbols-outlined text-[18px] text-emerald-700">handshake</span><div><p class="font-semibold text-on-surface">Đã chấp nhận, đang ở Không gian đàm phán</p>' +
         '<p class="text-on-surface-variant mt-0.5">Trao đổi kỹ thuật, NDA &amp; IP tiếp tục ở phòng đàm phán của proposal này.</p></div></div>';
     }
     return '';
@@ -232,8 +232,8 @@
       return '<div class="flex items-center justify-between p-3 rounded border border-border-subtle bg-surface-container-low hover:bg-surface-container transition-colors">' +
         '<div class="flex items-center gap-3 overflow-hidden"><div class="size-8 rounded-sm bg-red-100 text-status-error flex items-center justify-center shrink-0">' +
         '<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span></div><div class="overflow-hidden">' +
-        '<p class="text-xs font-bold text-on-surface truncate" title="' + esc(t.ten) + '">' + esc(t.ten) + '</p>' +
-        '<p class="text-[10px] text-text-muted">' + esc(t.kichThuoc) + ' · ' + esc(t.loai) + '</p></div></div>' +
+        '<p class="text-xs font-semibold text-on-surface truncate" title="' + esc(t.ten) + '">' + esc(t.ten) + '</p>' +
+        '<p class="text-[11px] text-text-muted">' + esc(t.kichThuoc) + ' · ' + esc(t.loai) + '</p></div></div>' +
         '<div class="flex items-center gap-1 shrink-0">' +
         '<button class="p-1.5 text-on-surface-variant hover:text-primary rounded-sm hover:bg-white" type="button" title="Xem trước tài liệu" aria-label="Xem ' + esc(t.ten) + '" data-xem-tep="' + i + '"><span class="material-symbols-outlined text-[16px]">visibility</span></button>' +
         '<button class="p-1.5 text-on-surface-variant hover:text-primary rounded-sm hover:bg-white" type="button" title="Tải xuống" aria-label="Tải ' + esc(t.ten) + '" data-tai-tep="' + i + '"><span class="material-symbols-outlined text-[16px]">download</span></button>' +
@@ -241,20 +241,20 @@
     }).join('');
     var thanhVien = p.thanhVien.map(function (tv, i) {
       return '<div class="flex items-center justify-between p-2.5 rounded border border-border-subtle bg-surface-container-lowest">' +
-        '<div class="flex items-center gap-3"><div class="size-7 rounded-xl ' + (i === 0 ? p.mau : 'bg-surface-container text-on-surface') + ' font-bold flex items-center justify-center text-[11px]">' + (i + 1) + '</div>' +
-        '<div><p class="text-xs font-bold text-on-surface">' + esc(tv.ten) + (tv.truongNhom ? ' <span class="text-primary font-normal text-[11px]">(Trưởng nhóm)</span>' : '') + '</p>' +
+        '<div class="flex items-center gap-3"><div class="size-7 rounded-xl ' + (i === 0 ? p.mau : 'bg-surface-container text-on-surface') + ' font-semibold flex items-center justify-center text-[11px]">' + (i + 1) + '</div>' +
+        '<div><p class="text-xs font-semibold text-on-surface">' + esc(tv.ten) + (tv.truongNhom ? ' <span class="text-primary font-normal text-[11px]">(Trưởng nhóm)</span>' : '') + '</p>' +
         '<p class="text-[11px] text-text-muted">' + (tv.mssv ? 'MSSV: ' + esc(tv.mssv) + ' · ' : '') + esc(tv.vaiTro) + '</p></div></div>' +
         (tv.gpa ? '<span class="text-xs font-semibold text-secondary">GPA: ' + esc(tv.gpa) + '</span>' : '') + '</div>';
     }).join('');
 
     chiTietEl.innerHTML =
       '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-border-subtle">' +
-      '<div class="flex items-start gap-4"><div class="size-14 rounded-xl ' + p.mau + ' font-bold flex items-center justify-center text-lg shrink-0">' + esc(p.kyHieu) + '</div>' +
-      '<div class="space-y-1"><div class="flex items-center gap-2 flex-wrap"><h2 class="text-base font-bold text-on-surface">' + esc(p.nguoiGui) + '</h2>' +
+      '<div class="flex items-start gap-4"><div class="size-14 rounded-xl ' + p.mau + ' font-semibold flex items-center justify-center text-lg shrink-0">' + esc(p.kyHieu) + '</div>' +
+      '<div class="space-y-1"><div class="flex items-center gap-2 flex-wrap"><h2 class="text-base font-semibold text-on-surface">' + esc(p.nguoiGui) + '</h2>' +
       '<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: \'FILL\' 1;">verified</span>' +
-      (p.huyHieu ? '<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-xl">' + esc(p.huyHieu) + '</span>' : '') + '</div>' +
+      (p.huyHieu ? '<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.5 rounded-xl">' + esc(p.huyHieu) + '</span>' : '') + '</div>' +
       '<p class="text-xs text-text-muted leading-tight">' + esc(laGV ? p.gioiThieu : 'MSSV: ' + p.mssv + ' · ' + p.khoa + ' · ' + p.lop) + '</p>' +
-      (laGV ? '' : '<div class="flex items-center gap-3 pt-1 text-xs"><span class="font-bold text-primary">GPA: ' + esc(p.gpa) + ' / 10</span><span class="text-text-muted">•</span>' +
+      (laGV ? '' : '<div class="flex items-center gap-3 pt-1 text-xs"><span class="font-semibold text-primary">GPA: ' + esc(p.gpa) + ' / 10</span><span class="text-text-muted">•</span>' +
         '<span class="text-text-muted">Điểm rèn luyện: <strong class="text-on-surface font-semibold">' + esc(p.drl) + '</strong></span></div>') +
       '</div></div>' +
       '<div class="flex sm:flex-col items-end gap-2 shrink-0"><span class="bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-xl text-xs font-semibold">' +
@@ -264,28 +264,28 @@
       khoiTrangThai(p) +
 
       '<div class="py-5 border-b border-border-subtle space-y-3"><div class="flex items-center justify-between gap-2">' +
-      '<span class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Proposal giải pháp</span>' +
+      '<span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">Proposal giải pháp</span>' +
       '<a class="text-xs text-secondary font-semibold bg-secondary-fixed/50 px-2.5 py-0.5 rounded-xl hover:underline" href="15_chi-tiet-bai-toan.html?ma=' + encodeURIComponent(p.baiToan) + '" title="' + esc(bt ? bt.tieuDe : '') + '">Bài toán ' + esc(p.baiToan) + '</a></div>' +
-      '<h3 class="text-base font-bold text-on-surface leading-snug">' + esc(p.tieuDe.replace(/^Proposal:\s*/, '')) + '</h3>' +
+      '<h3 class="text-base font-semibold text-on-surface leading-snug">' + esc(p.tieuDe.replace(/^Proposal:\s*/, '')) + '</h3>' +
       (bt ? '<p class="text-[11px] text-text-muted">Gửi tới bài toán: <a class="text-primary hover:underline" href="15_chi-tiet-bai-toan.html?ma=' + encodeURIComponent(bt.ma) + '">' + esc(bt.tieuDe) + '</a></p>' : '') +
       '<p class="text-xs text-on-surface-variant leading-relaxed">' + esc(p.noiDung) + '</p>' +
       '<div class="flex flex-wrap gap-2 pt-1">' + p.the.map(function (t) {
         return '<span class="px-2.5 py-1 bg-surface-container text-on-surface-variant text-[11px] rounded font-medium border border-border-subtle">' + esc(t) + '</span>';
-      }).join('') + '<span class="px-2.5 py-1 bg-tertiary-container/10 text-tertiary font-bold text-[11px] rounded border border-tertiary-container/30">' + esc(p.trl) + '</span></div></div>' +
+      }).join('') + '<span class="px-2.5 py-1 bg-tertiary-container/10 text-tertiary font-semibold text-[11px] rounded border border-tertiary-container/30">' + esc(p.trl) + '</span></div></div>' +
 
-      '<div class="py-5 border-b border-border-subtle space-y-2"><span class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Thư giới thiệu gửi doanh nghiệp</span>' +
+      '<div class="py-5 border-b border-border-subtle space-y-2"><span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">Thư giới thiệu gửi doanh nghiệp</span>' +
       '<div class="bg-brand-surface border border-border-subtle rounded p-4 text-xs text-on-surface-variant leading-relaxed space-y-2.5">' +
       '<p class="font-medium text-on-surface">Kính gửi Ban Công nghệ V-Tech Global,</p>' +
       p.thu.map(function (dong) { return '<p>' + esc(dong) + '</p>'; }).join('') +
-      '<p class="font-medium text-on-surface pt-1">Trân trọng cảm ơn Quý doanh nghiệp!</p></div></div>' +
+      '<p class="font-medium text-on-surface pt-1">Trân trọng cảm ơn Quý doanh nghiệp</p></div></div>' +
 
       '<div class="py-5 border-b border-border-subtle space-y-3"><div class="flex items-center justify-between gap-2">' +
-      '<span class="text-[11px] font-bold uppercase tracking-wider text-text-muted">Tài liệu đính kèm (' + p.tep.length + ')</span>' +
-      (nguon.api ? '<span class="text-[10px] text-text-muted">Liên kết xem / tải có hiệu lực 60 giây</span>' :
-        '<span class="text-[10px] text-text-muted" title="Chưa có kho tệp: hệ thống tạo tệp PDF minh họa">Tệp minh họa (bản demo)</span>') + '</div>' +
+      '<span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">Tài liệu đính kèm (' + p.tep.length + ')</span>' +
+      (nguon.api ? '<span class="text-[11px] text-text-muted">Liên kết xem / tải có hiệu lực 60 giây</span>' :
+        '<span class="text-[11px] text-text-muted" title="Chưa có kho tệp: hệ thống tạo tệp PDF minh họa">Tệp minh họa (bản demo)</span>') + '</div>' +
       '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + tep + '</div></div>' +
 
-      '<div class="pt-5 space-y-3"><span class="text-[11px] font-bold uppercase tracking-wider text-text-muted">' +
+      '<div class="pt-5 space-y-3"><span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">' +
       (p.thanhVien.length > 1 ? 'Thành viên (' + p.thanhVien.length + ' người)' : 'Người gửi') + '</span>' +
       '<div class="space-y-2">' + thanhVien + '</div></div>';
 
@@ -293,9 +293,9 @@
   }
 
   // Nút thao tác theo trạng thái proposal; mỗi nút có màu nền riêng
-  var LOP_TU_CHOI = 'px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer';
-  var LOP_HEN = 'px-4 py-2 bg-secondary hover:bg-on-secondary-container text-white rounded text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer';
-  var LOP_CHAP_NHAN = 'px-6 py-2 bg-primary-container hover:bg-brand-navy-dark text-white rounded text-xs font-bold flex items-center gap-2 shadow-xs transition-colors cursor-pointer';
+  var LOP_TU_CHOI = 'px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer';
+  var LOP_HEN = 'px-4 py-2 bg-secondary hover:bg-on-secondary-container text-white rounded text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer';
+  var LOP_CHAP_NHAN = 'px-6 py-2 bg-primary-container hover:bg-brand-navy-dark text-white rounded text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors cursor-pointer';
   function nutHtml(lop, icon, chu, hanhDong) {
     return '<button class="' + lop + '" type="button" data-hanh-dong-ht="' + hanhDong + '"><span class="material-symbols-outlined text-[18px]">' + icon + '</span><span>' + esc(chu) + '</span></button>';
   }
@@ -409,7 +409,7 @@
     hop.className = 'fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40';
     hop.id = 'hop-hen';
     hop.innerHTML = '<form class="w-full max-w-md bg-white rounded-xl shadow-md border border-border-subtle p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="hop-hen-tieu-de" novalidate>' +
-      '<div class="flex items-start justify-between gap-3"><div><h3 class="text-base font-bold text-on-surface" id="hop-hen-tieu-de">Hẹn trao đổi</h3>' +
+      '<div class="flex items-start justify-between gap-3"><div><h3 class="text-base font-semibold text-on-surface" id="hop-hen-tieu-de">Hẹn trao đổi</h3>' +
       '<p class="text-xs text-text-muted mt-0.5" data-hen-voi></p></div>' +
       '<button class="w-8 h-8 rounded-lg flex items-center justify-center text-text-muted hover:bg-surface-container" type="button" aria-label="Đóng" data-dong-hop><span class="material-symbols-outlined text-[20px]">close</span></button></div>' +
       '<div class="grid grid-cols-2 gap-3"><label class="text-xs font-semibold text-on-surface space-y-1"><span>Ngày *</span>' +

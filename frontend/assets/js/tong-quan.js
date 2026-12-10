@@ -20,7 +20,7 @@
   // ---------- Đầu trang ----------
   var ts = new URLSearchParams(window.location.search);
   if (ts.get('ly-do') === 'da-dang-xuat') {
-    C.baoDauTrang('Bạn đã đăng xuất. Hẹn gặp lại!', 'thanh-cong');
+    C.baoDauTrang('Bạn đã đăng xuất. Hẹn gặp lại', 'thanh-cong');
     try { history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) { /* file:// */ }
   }
   C.veTaiKhoan().then(function (user) {
@@ -40,14 +40,14 @@
     return '<article class="bg-surface-container-lowest rounded-lg border border-border-color p-5 flex flex-col justify-between hover:shadow-md transition-shadow">' +
       '<div class="space-y-3">' +
         '<div class="flex items-center gap-3 min-w-0">' + C.logo(b.doanhNghiep) +
-          '<div class="min-w-0"><p class="text-sm font-bold text-text-main line-clamp-1">' + esc(b.doanhNghiep.ten) + '</p>' +
+          '<div class="min-w-0"><p class="text-sm font-semibold text-text-main line-clamp-1">' + esc(b.doanhNghiep.ten) + '</p>' +
           '<p class="text-body-xs text-text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span><span class="line-clamp-1">' + esc(b.doanhNghiep.diaChi) + '</span></p></div>' +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-x-2 gap-y-1">' +
           '<span class="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-semibold border whitespace-nowrap ' + loai.lop + '">' + esc(loai.ten) + '</span>' +
           '<span class="text-[11px] font-mono text-text-secondary">' + esc(b.ma) + (b.linhVuc ? ' · ' + esc(D.tenLinhVuc(b.linhVuc, true)) : '') + '</span>' +
         '</div>' +
-        '<h3 class="text-base font-bold text-text-main line-clamp-2"><a class="hover:text-primary-container" href="' + url + '">' + esc(b.tieuDe) + '</a></h3>' +
+        '<h3 class="text-base font-semibold text-text-main line-clamp-2"><a class="hover:text-primary-container" href="' + url + '">' + esc(b.tieuDe) + '</a></h3>' +
         '<p class="text-body-sm text-text-secondary line-clamp-3 leading-relaxed">' + esc(b.tomTat || D.chuTuHtml(b.moTa)) + '</p>' +
         '<div class="flex flex-wrap gap-1.5">' + (b.kyNang || []).slice(0, 3).map(function (k) {
           return '<span class="px-2 py-0.5 rounded-sm bg-surface-container text-text-secondary text-body-xs font-medium">' + esc(k) + '</span>';
@@ -98,13 +98,13 @@
     var nhan = S.tinhTrangNhan(b);
     $('tq-tieu-diem-noi-dung').innerHTML =
       '<p class="text-body-sm text-white/80 flex items-center gap-2">' + esc(b.doanhNghiep.ten) + ' · ' + esc(S.LOAI_SV[b.loai].ten) + '</p>' +
-      '<h3 class="text-xl md:text-2xl font-bold text-white leading-snug">' + esc(b.tieuDe) + '</h3>' +
+      '<h3 class="text-xl md:text-2xl font-semibold text-white leading-snug">' + esc(b.tieuDe) + '</h3>' +
       '<p class="text-body-md text-white/85 line-clamp-2">' + esc(b.tomTat || D.chuTuHtml(b.moTa)) + '</p>' +
       '<div class="flex flex-wrap gap-x-6 gap-y-2 text-body-sm text-white/90">' +
         '<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">payments</span>' + esc(S.chuoiKinhPhi(b)) + '</span>' +
         '<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">schedule</span>' + esc(nhan.ten) + '</span>' +
       '</div>' +
-      '<a class="inline-flex w-fit h-10 px-5 rounded-lg bg-white text-primary-container hover:bg-brand-light text-body-sm font-bold items-center gap-1.5" href="' + C.LINK.chiTiet(b.ma) + '">' +
+      '<a class="inline-flex w-fit h-10 px-5 rounded-lg bg-white text-primary-container hover:bg-brand-light text-body-sm font-semibold items-center gap-1.5" href="' + C.LINK.chiTiet(b.ma) + '">' +
         'Xem chi tiết<span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>';
   }
 

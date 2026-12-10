@@ -62,12 +62,12 @@
     var c = lon ? 'size-16' : 'size-12';
     if (dn.logo) return '<div class="' + c + ' rounded-lg bg-surface-container border border-border-color overflow-hidden shrink-0"><img class="' + c + ' object-cover" alt="Logo ' + esc(dn.ten) + '" src="../../assets/img/' + esc(dn.logo) + '"></div>';
     if (dn.icon) return '<div class="' + c + ' rounded-lg bg-brand-light flex items-center justify-center text-primary-container border border-border-color shrink-0"><span class="material-symbols-outlined text-[28px]">' + esc(dn.icon) + '</span></div>';
-    return '<div class="' + c + ' rounded-lg bg-primary-container text-white flex items-center justify-center font-bold border border-border-color shrink-0">' + esc(dn.kyHieu || dn.ten.slice(0, 2)) + '</div>';
+    return '<div class="' + c + ' rounded-lg bg-primary-container text-white flex items-center justify-center font-semibold border border-border-color shrink-0">' + esc(dn.kyHieu || dn.ten.slice(0, 2)) + '</div>';
   }
 
   function the(tieuDe, icon, noiDung, id) {
     return '<section class="bg-surface-container-lowest rounded-lg border border-border-color p-5 space-y-3"' + (id ? ' id="' + id + '"' : '') + '>' +
-      '<h2 class="text-base font-bold text-text-main flex items-center gap-2"><span class="material-symbols-outlined text-[20px] text-primary-container">' + icon + '</span>' + tieuDe + '</h2>' +
+      '<h2 class="text-base font-semibold text-text-main flex items-center gap-2"><span class="material-symbols-outlined text-[20px] text-primary-container">' + icon + '</span>' + tieuDe + '</h2>' +
       noiDung + '</section>';
   }
 
@@ -93,9 +93,9 @@
       ? '<button class="text-primary-container hover:underline font-semibold" type="button" data-tai-tep-proposal="' + esc(tep.id) + '">' + esc(tep.ten) + '</button>'
       : esc(tep.ten)) : '';
     return '<section class="bg-surface-container-lowest rounded-lg border-2 border-primary-container/30 p-5 space-y-3" id="proposal-cua-toi">' +
-      '<div class="flex items-center justify-between gap-2"><h2 class="text-base font-bold text-text-main flex items-center gap-2"><span class="material-symbols-outlined text-[20px] text-primary-container">task_alt</span>Proposal của tôi</h2>' +
-      (!p.tuMayChu && (p.luuCucBo || p.tuSinhVien) ? '<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5">Chưa lưu máy chủ</span>' : '') + '</div>' +
-      '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border text-xs font-bold ' + tt.lop + '"><span class="material-symbols-outlined text-[16px]">' + tt.icon + '</span>' + esc(tt.ten) + '</span>' +
+      '<div class="flex items-center justify-between gap-2"><h2 class="text-base font-semibold text-text-main flex items-center gap-2"><span class="material-symbols-outlined text-[20px] text-primary-container">task_alt</span>Proposal của tôi</h2>' +
+      (!p.tuMayChu && (p.luuCucBo || p.tuSinhVien) ? '<span class="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5">Chưa lưu máy chủ</span>' : '') + '</div>' +
+      '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl border text-xs font-semibold ' + tt.lop + '"><span class="material-symbols-outlined text-[16px]">' + tt.icon + '</span>' + esc(tt.ten) + '</span>' +
       '<p class="text-body-sm font-semibold text-text-main">' + esc(p.tieuDe) + '</p>' +
       '<dl>' + dong('Hình thức', esc(TEN_HINH_THUC[p.nguon] || p.quyMo || '')) + dong('Nhóm', esc(p.nhom || p.nguoiGui || '')) +
         (p.gvHuongDan ? dong('GV hướng dẫn', esc(p.gvHuongDan)) : '') +
@@ -131,14 +131,14 @@
     var kyNangToi = kyNangCuaToi().map(D.chuanHoa);
 
     var nutUngTuyen;
-    if (p) nutUngTuyen = '<a class="h-10 px-5 rounded border border-primary-container text-primary-container hover:bg-brand-light text-body-sm font-bold flex items-center gap-1.5" href="#proposal-cua-toi"><span class="material-symbols-outlined text-[18px]">task_alt</span>Đã ứng tuyển · Xem proposal</a>';
-    else if (!nhan.moNhan) nutUngTuyen = '<button class="h-10 px-5 rounded bg-surface-container text-text-secondary text-body-sm font-bold flex items-center gap-1.5 cursor-not-allowed" type="button" disabled><span class="material-symbols-outlined text-[18px]">block</span>' + esc(nhan.ten) + '</button>';
-    else nutUngTuyen = '<button class="h-10 px-5 rounded bg-primary-container hover:bg-brand-blue-hover text-white text-body-sm font-bold flex items-center gap-1.5" type="button" id="nut-ung-tuyen"><span class="material-symbols-outlined text-[18px]">send</span>Ứng tuyển / Nộp proposal</button>';
+    if (p) nutUngTuyen = '<a class="h-10 px-5 rounded border border-primary-container text-primary-container hover:bg-brand-light text-body-sm font-semibold flex items-center gap-1.5" href="#proposal-cua-toi"><span class="material-symbols-outlined text-[18px]">task_alt</span>Đã ứng tuyển · Xem proposal</a>';
+    else if (!nhan.moNhan) nutUngTuyen = '<button class="h-10 px-5 rounded bg-surface-container text-text-secondary text-body-sm font-semibold flex items-center gap-1.5 cursor-not-allowed" type="button" disabled><span class="material-symbols-outlined text-[18px]">block</span>' + esc(nhan.ten) + '</button>';
+    else nutUngTuyen = '<button class="h-10 px-5 rounded bg-primary-container hover:bg-brand-blue-hover text-white text-body-sm font-semibold flex items-center gap-1.5" type="button" id="nut-ung-tuyen"><span class="material-symbols-outlined text-[18px]">send</span>Ứng tuyển / Nộp proposal</button>';
 
     var dau = '<section class="bg-surface-container-lowest rounded-lg border border-border-color p-5 sm:p-6 space-y-4">' +
       '<div class="flex items-start gap-4">' + logo(dn, true) +
         '<div class="min-w-0 flex-1 space-y-1">' +
-          '<p class="text-sm font-bold text-text-main flex items-center gap-1">' + esc(dn.ten) +
+          '<p class="text-sm font-semibold text-text-main flex items-center gap-1">' + esc(dn.ten) +
             (b.tuLuongDn ? '<span class="material-symbols-outlined text-[16px] text-primary-container" title="Doanh nghiệp đã xác minh trên UIT Connect">verified</span>' : '') + '</p>' +
           '<p class="text-body-xs text-text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span>' + esc(dn.diaChi) + '</p>' +
           '<div class="flex flex-wrap items-center gap-1.5 pt-1">' +
@@ -149,7 +149,7 @@
           '</div>' +
         '</div>' +
       '</div>' +
-      '<h1 class="text-xl lg:text-2xl font-bold tracking-tight text-text-main">' + esc(b.tieuDe) + '</h1>' +
+      '<h1 class="text-xl lg:text-2xl font-semibold tracking-tight text-text-main">' + esc(b.tieuDe) + '</h1>' +
       '<p class="text-body-md text-text-secondary leading-relaxed">' + esc(b.tomTat || D.chuTuHtml(b.moTa)) + '</p>' +
       '<div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-body-sm text-text-secondary">' +
         '<span class="flex items-center gap-1 font-semibold text-primary-container"><span class="material-symbols-outlined text-[18px]">payments</span>' + esc(S.chuoiKinhPhi(b)) + '</span>' +
@@ -175,7 +175,7 @@
         return '<li class="flex items-center gap-2 text-body-sm text-text-main"><span class="material-symbols-outlined text-[18px] text-emerald-600">check_circle</span>' + esc(sp) + '</li>';
       }).join('') + '</ul>') : '') +
       ((b.moc || []).length ? the('Kế hoạch & mốc nghiệm thu', 'flag', '<ol class="space-y-2">' + b.moc.map(function (m, i) {
-        return '<li class="flex items-center gap-3 rounded border border-border-color px-3 py-2"><span class="size-7 rounded-full bg-brand-light text-primary-container text-xs font-bold flex items-center justify-center shrink-0">' + (i + 1) + '</span>' +
+        return '<li class="flex items-center gap-3 rounded border border-border-color px-3 py-2"><span class="size-7 rounded-full bg-brand-light text-primary-container text-xs font-semibold flex items-center justify-center shrink-0">' + (i + 1) + '</span>' +
           '<span class="flex-1 text-body-sm text-text-main">' + esc(m.ten) + '</span><span class="text-body-xs text-text-secondary whitespace-nowrap">Tuần ' + esc(m.tuan) + (m.phanTram ? ' · ' + esc(m.phanTram) + '% kinh phí' : '') + '</span></li>';
       }).join('') + '</ol>') : '') +
       (b.tieuChi ? the('Tiêu chí chọn đối tác', 'rule', '<p class="text-body-md text-text-main leading-relaxed">' + esc(b.tieuChi) + '</p>') : '') +
@@ -200,7 +200,7 @@
         dong('Mức sẵn sàng (TRL)', b.trl ? 'TRL ' + esc(b.trl) : '—') +
         dong('Thỏa thuận bảo mật', b.yeuCauNda ? 'Bắt buộc' : 'Không yêu cầu') + '</dl>') +
       the('Mức phù hợp với bạn', 'insights', '<div class="flex items-center gap-3"><div class="flex-1 h-2 rounded-full bg-surface-container overflow-hidden"><div class="h-full bg-primary-container" style="width:' + phuHop + '%"></div></div>' +
-        '<span class="text-lg font-bold text-primary-container">' + phuHop + '%</span></div><p class="text-body-xs text-text-secondary">Ước tính theo số kỹ năng yêu cầu trùng với Hồ sơ năng lực &amp; CV của bạn.</p>') +
+        '<span class="text-lg font-semibold text-primary-container">' + phuHop + '%</span></div><p class="text-body-xs text-text-secondary">Ước tính theo số kỹ năng yêu cầu trùng với Hồ sơ năng lực &amp; CV của bạn.</p>') +
       the('Về ' + esc(dn.ten), 'corporate_fare', '<div class="flex items-center gap-3">' + logo(dn) + '<div class="min-w-0"><p class="text-body-sm font-semibold text-text-main">' + esc(dn.ten) + '</p>' +
         '<p class="text-body-xs text-text-secondary">' + esc(dn.linhVucHD || '') + '</p></div></div>' +
         '<dl>' + (dn.quyMo ? dong('Quy mô', esc(dn.quyMo)) : '') + dong('Trụ sở', esc(dn.diaChi)) + '</dl>' +

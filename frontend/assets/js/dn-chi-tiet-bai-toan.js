@@ -34,7 +34,7 @@
 
   function chip(lop, icon, chu) {
     return '<span class="px-2.5 py-0.5 rounded-full ' + lop + ' font-label-sm text-label-sm font-semibold inline-flex items-center gap-1">' +
-      (icon ? '<span class="material-symbols-outlined text-[13px]">' + icon + '</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>') + esc(chu) + '</span>';
+      (icon ? '<span class="material-symbols-outlined text-[14px]">' + icon + '</span>' : '<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>') + esc(chu) + '</span>';
   }
   function the(ds) {
     return (ds || []).map(function (k) {
@@ -81,8 +81,8 @@
 
   // ---------- Đầu trang ----------
   var nhanMa = (b.trangThai === 'nhap' ? 'ID: ' : 'Mã: ') + b.ma + (b.duAn && b.duAn.soHopDong ? ' · HĐ: ' + b.duAn.soHopDong : '');
-  var dau = '<div class="relative bg-gradient-to-r from-primary-container via-brand-hero-mid to-brand-hero-dark rounded-xl p-space-xl text-on-primary shadow-md overflow-hidden">' +
-    '<div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-primary-fixed-dim/10 pointer-events-none blur-2xl"></div>' +
+  var dau = '<div class="relative bg-[#1E3A5F] rounded-xl p-space-xl text-on-primary shadow-md overflow-hidden">' +
+    '' +
     '<div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">' +
     '<div class="max-w-3xl space-y-space-sm"><div class="flex flex-wrap items-center gap-space-xs">' +
     (loai ? chip('bg-white/15 text-on-primary', loai.icon, loai.ten) : '') + chip(tt.mau, tt.icon, tt.ten) +
@@ -211,7 +211,7 @@
   } else if (b.trangThai === 'nhap') {
     var td = b.tienDoSoanThao || 0;
     cotPhu += the_khoi('Trạng thái soạn thảo', 'edit_document',
-      '<div class="flex items-center justify-between mb-1.5"><span class="font-body-sm text-body-sm text-text-muted">Hoàn thiện</span><span class="font-code-sm text-code-sm font-bold">' + td + '%</span></div>' +
+      '<div class="flex items-center justify-between mb-1.5"><span class="font-body-sm text-body-sm text-text-muted">Hoàn thiện</span><span class="font-code-sm text-code-sm font-semibold">' + td + '%</span></div>' +
       '<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden mb-space-md"><div class="bg-primary-container h-full rounded-full" style="width:' + td + '%"></div></div>' +
       '<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Bản nháp chưa gửi Ban Quản lý duyệt. Lưu gần nhất ' + esc(D.dinhDangNgay(b.ngayLuu)) + '.</p>' +
       nut('05_dang-bai-toan-moi.html?ma=' + maHoa, LOP_CHINH + ' w-full', 'edit_note', 'Tiếp tục soạn'));
