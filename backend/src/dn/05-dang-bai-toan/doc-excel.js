@@ -99,6 +99,11 @@ export function docTien(v) {
 // Ngày dạng YYYY-MM-DD; null = code không hiểu
 export function docNgay(v) {
   if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v.toISOString().slice(0, 10);
+  // Dán ô ngày thật vào ô văn bản thì Excel lưu số thứ tự ngày (ví dụ 72716 = 31/01/2099); chỉ nhận từ năm 2000 đến 2100
+  if (typeof v === 'number') {
+    if (!Number.isInteger(v) || v < 36526 || v > 73415) return null;
+    return new Date(Date.UTC(1899, 11, 30) + v * 86_400_000).toISOString().slice(0, 10);
+  }
   const s = String(v).trim();
   const vn = /^(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})$/.exec(s);
   if (vn) return `${vn[3]}-${vn[2].padStart(2, '0')}-${vn[1].padStart(2, '0')}`;
