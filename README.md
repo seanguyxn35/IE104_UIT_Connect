@@ -76,16 +76,17 @@ Trang chính: `http://localhost:3000/` (trang tổng quan công khai). Lối và
 
 ## Tài khoản thử
 
-Mật khẩu chung: `MatKhau@123`. Đây là dữ liệu giả, chỉ dùng được khi chạy máy chủ trên máy (`npm start`)
-với khóa Supabase của nhóm trong `backend/.env`.
+Mật khẩu chung: `MatKhau@123`. Đây là dữ liệu giả, dùng được ở bản chạy thử trên Vercel
+<https://ie-104-uit-connect.vercel.app> và khi chạy máy chủ trên máy (`npm start`, `http://localhost:3000`,
+cần khóa Supabase của nhóm trong `backend/.env`). Hai nơi dùng chung một CSDL: đừng nhập thông tin thật.
 
 | Vai trò | Email | Đăng nhập tại | Ghi chú |
 |---|---|---|---|
-| Sinh viên | `23529101@gm.uit.edu.vn` | `http://localhost:3000/SV.html` (UIT SSO) | |
-| Sinh viên | `23529102@gm.uit.edu.vn` | `http://localhost:3000/SV.html` (UIT SSO) | Dùng để thử "Đề tài của tôi" |
-| Giảng viên | `test.gv@uit.edu.vn` | `http://localhost:3000/GV.html` (UIT SSO) | Trang giảng viên còn dữ liệu tĩnh |
-| Doanh nghiệp | `test.dn@vtech-global.example` | `http://localhost:3000/DN.html` (email và mật khẩu) | V-Tech Global, **đã xác minh**: dùng được Trợ lý AI và đăng bài từ Excel |
-| Doanh nghiệp | `test.dn9525@rd-partner.example` | `http://localhost:3000/DN.html` (email và mật khẩu) | **Đã xác minh**: dùng để thử Trợ lý AI (cần `GEMINI_API_KEY` trong `.env`) và đăng bài từ Excel |
+| Sinh viên | `23529101@gm.uit.edu.vn` | `/SV.html` (UIT SSO) | |
+| Sinh viên | `23529102@gm.uit.edu.vn` | `/SV.html` (UIT SSO) | Dùng để thử "Đề tài của tôi" |
+| Giảng viên | `test.gv@uit.edu.vn` | `/GV.html` (UIT SSO) | Trang giảng viên còn dữ liệu tĩnh |
+| Doanh nghiệp | `test.dn@vtech-global.example` | `/DN.html` (email và mật khẩu) | V-Tech Global, **đã xác minh**: dùng được Trợ lý AI và đăng bài từ Excel |
+| Doanh nghiệp | `test.dn9525@rd-partner.example` | `/DN.html` (email và mật khẩu) | **Đã xác minh**: dùng để thử Trợ lý AI (cần `GEMINI_API_KEY` trong `.env`) và đăng bài từ Excel |
 
 - **Nhập sai mật khẩu thì phải chờ 30 giây** mới được nhập lại (trang hiện số giây còn lại); trong lúc chờ nhập đúng cũng bị chặn.
 - Hai tài khoản doanh nghiệp ở trên đều **đã xác minh**, nên dùng được Trợ lý AI và đăng bài từ Excel. Chỉ doanh nghiệp đã xác minh mới dùng được hai chức năng này; doanh nghiệp chưa xác minh bị chặn (403 `BUSINESS_NOT_VERIFIED`).
