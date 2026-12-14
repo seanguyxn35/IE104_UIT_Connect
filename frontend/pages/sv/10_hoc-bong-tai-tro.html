@@ -399,58 +399,66 @@ main > :last-child { margin-bottom: 0 !important; }
 </section>
 <!-- TABS -->
 <nav class="flex items-center gap-space-lg overflow-x-auto">
-<button class="pb-space-sm font-title-md text-title-md text-primary flex items-center gap-2 relative" type="button">
+<button data-tab="hoc-bong" aria-pressed="true" class="pb-space-sm font-title-md text-title-md text-primary flex items-center gap-2 relative" type="button">
 <span class="">Học bổng</span>
-<span class="px-2 py-0.5 rounded-xl bg-brand-light-blue text-primary font-code-sm text-code-sm">12</span>
-<span class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-container rounded-xl"></span>
+<span class="px-2 py-0.5 rounded-xl bg-brand-light-blue text-primary font-code-sm text-code-sm" data-so>6</span>
+<span data-vach class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-container rounded-xl"></span>
 </button>
-<button class="pb-space-sm font-title-md text-title-md text-text-muted hover:text-on-surface flex items-center gap-2 transition-colors" type="button">
+<button data-tab="quy" aria-pressed="false" class="pb-space-sm font-title-md text-title-md text-text-muted hover:text-on-surface flex items-center gap-2 transition-colors" type="button">
 <span class="">Quỹ tài trợ đề tài</span>
-<span class="px-2 py-0.5 rounded-xl bg-surface-container-high text-on-surface-variant font-code-sm text-code-sm">6</span>
+<span class="px-2 py-0.5 rounded-xl bg-surface-container-high text-on-surface-variant font-code-sm text-code-sm" data-so>0</span>
 </button>
-<button class="pb-space-sm font-title-md text-title-md text-text-muted hover:text-on-surface flex items-center gap-2 transition-colors" type="button">
+<button data-tab="chien-dich" aria-pressed="false" class="pb-space-sm font-title-md text-title-md text-text-muted hover:text-on-surface flex items-center gap-2 transition-colors" type="button">
 <span class="">Chiến dịch gây quỹ</span>
-<span class="px-2 py-0.5 rounded-xl bg-surface-container-high text-on-surface-variant font-code-sm text-code-sm">3</span>
+<span class="px-2 py-0.5 rounded-xl bg-surface-container-high text-on-surface-variant font-code-sm text-code-sm" data-so>0</span>
 </button>
-<button class="pb-space-sm font-title-md text-title-md text-text-muted hover:text-on-surface flex items-center gap-2 transition-colors" type="button">
+<button data-tab="da-ung-tuyen" aria-pressed="false" class="pb-space-sm font-title-md text-title-md text-text-muted hover:text-on-surface flex items-center gap-2 transition-colors" type="button">
 <span class="">Đã ứng tuyển</span>
-<span class="px-2 py-0.5 rounded-xl bg-surface-container-high text-on-surface-variant font-code-sm text-code-sm">2</span>
+<span class="px-2 py-0.5 rounded-xl bg-surface-container-high text-on-surface-variant font-code-sm text-code-sm" data-so>1</span>
 </button>
 </nav>
 <!-- TOOLBAR (Single horizontal row) -->
 <section class="w-full bg-surface-container-lowest p-space-sm rounded-xl shadow-xs flex flex-col lg:flex-row items-center justify-between gap-space-md">
 <!-- Search Input -->
-<div class="relative w-full lg:w-96 flex items-center">
+<div class="relative w-full lg:w-72 shrink-0 flex items-center">
 <span class="material-symbols-outlined absolute left-space-md text-outline text-[20px]">search</span>
-<input class="w-full h-11 pl-11 pr-space-md rounded-xl bg-surface-container-low font-body-md text-body-md text-on-surface placeholder:text-text-muted outline-none focus:bg-white focus:shadow-xs transition" placeholder="Tìm học bổng, nhà tài trợ..." type="text">
+<input class="w-full h-11 pl-11 pr-space-md rounded-xl bg-surface-container-low font-body-md text-body-md text-on-surface placeholder:text-text-muted outline-none focus:bg-white focus:shadow-xs transition" id="hb-tim" aria-label="Tìm học bổng, nhà tài trợ" autocomplete="off" placeholder="Tìm học bổng, nhà tài trợ..." type="search">
 </div>
 <!-- Filters & Toggle -->
 <div class="flex flex-wrap items-center gap-space-sm w-full lg:w-auto justify-end">
-<button class="h-10 px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-body-md text-body-md flex items-center gap-space-xs transition-colors" type="button">
-<span class="text-text-muted">Đối tượng:</span>
-<span class="font-title-md text-title-md">Năm 1-4</span>
-<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
-</button>
-<button class="h-10 px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-body-md text-body-md flex items-center gap-space-xs transition-colors" type="button">
-<span class="text-text-muted">Giá trị:</span>
-<span class="font-title-md text-title-md">Tất cả</span>
-<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
-</button>
-<button class="h-10 px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface font-body-md text-body-md flex items-center gap-space-xs transition-colors" type="button">
-<span class="text-text-muted">Hạn nộp:</span>
-<span class="font-title-md text-title-md">Gần nhất</span>
-<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
-</button>
-
+<select id="hb-loai" aria-label="Loại" class="h-10 pl-space-md pr-10 rounded-xl border-0 bg-surface-container-low hover:bg-surface-container text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option value="">Loại: Tất cả</option>
+<option value="doanh-nghiep">Loại: Doanh nghiệp</option>
+<option value="truong">Loại: Học bổng trường</option>
+<option value="quoc-te">Loại: Trao đổi quốc tế</option>
+</select>
+<select id="hb-nam" aria-label="Đối tượng" class="h-10 pl-space-md pr-10 rounded-xl border-0 bg-surface-container-low hover:bg-surface-container text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option value="">Đối tượng: Tất cả</option>
+<option value="1">Đối tượng: Năm 1</option>
+<option value="2">Đối tượng: Năm 2</option>
+<option value="3">Đối tượng: Năm 3</option>
+<option value="4">Đối tượng: Năm 4</option>
+<option value="sdh">Đối tượng: Sau đại học</option>
+</select>
+<select id="hb-gia" aria-label="Giá trị" class="h-10 pl-space-md pr-10 rounded-xl border-0 bg-surface-container-low hover:bg-surface-container text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option value="">Giá trị: Tất cả</option>
+<option value="duoi-30">Giá trị: Dưới 30 triệu</option>
+<option value="30-50">Giá trị: 30–50 triệu</option>
+<option value="tren-50">Giá trị: Trên 50 triệu</option>
+</select>
+<select id="hb-han" aria-label="Hạn nộp" class="h-10 pl-space-md pr-10 rounded-xl border-0 bg-surface-container-low hover:bg-surface-container text-on-surface font-body-md text-body-md focus:ring-2 focus:ring-primary-container cursor-pointer">
+<option value="gan">Hạn nộp: Gần nhất</option>
+<option value="xa">Hạn nộp: Xa nhất</option>
+</select>
 </div>
 </section>
 <!-- TWO COLUMN LAYOUT: MAIN LIST (70%) + SIDEBAR (30%) -->
 <div class="w-full grid gap-space-xl items-start flex flex-col">
 <!-- MAIN LIST (Approx 70% / 8 of 12 cols) -->
 <section class="flex flex-col gap-space-xl w-full">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl lg:grid-cols-3">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl lg:grid-cols-3" id="hb-ds">
 <!-- THẺ 1: V-Tech Global -->
-<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
+<article data-loai="doanh-nghiep" data-nam="3 4" data-gia="35000000" data-han="2026-11-15" class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
 <div class="flex flex-col gap-space-md">
 <div class="flex items-start justify-between gap-space-sm">
 <div class="flex items-center gap-space-sm">
@@ -504,7 +512,7 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 </article>
 <!-- THẺ 2: Nexus Semi -->
-<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
+<article data-loai="doanh-nghiep" data-nam="3 4" data-gia="50000000" data-han="2026-11-30" class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
 <div class="flex flex-col gap-space-md">
 <div class="flex items-start justify-between gap-space-sm">
 <div class="flex items-center gap-space-sm">
@@ -558,7 +566,7 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 </article>
 <!-- THẺ 3: Aura AI Lab -->
-<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
+<article data-loai="quoc-te" data-nam="4 sdh" data-gia="80000000" data-han="2026-11-20" class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
 <div class="flex flex-col gap-space-md">
 <div class="flex items-start justify-between gap-space-sm">
 <div class="flex items-center gap-space-sm">
@@ -612,7 +620,7 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 </article>
 <!-- THẺ 4: CyberShield (ĐÃ ỨNG TUYỂN) -->
-<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
+<article data-loai="doanh-nghiep" data-nam="2 3 4" data-gia="25000000" data-han="2026-12-05" data-da-ung-tuyen class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
 <div class="flex flex-col gap-space-md">
 <div class="flex items-start justify-between gap-space-sm">
 <div class="flex items-center gap-space-sm">
@@ -667,7 +675,7 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 </article>
 <!-- THẺ 5: BioHealth Dyn -->
-<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
+<article data-loai="doanh-nghiep" data-nam="3 4" data-gia="30000000" data-han="2026-12-10" class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
 <div class="flex flex-col gap-space-md">
 <div class="flex items-start justify-between gap-space-sm">
 <div class="flex items-center gap-space-sm">
@@ -721,7 +729,7 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 </article>
 <!-- THẺ 6: Quỹ Phát triển UIT -->
-<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
+<article data-loai="truong" data-gia="20000000" data-han="2026-12-25" class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs hover:-translate-y-1 hover:shadow-md transition flex flex-col justify-between h-full group">
 <div class="flex flex-col gap-space-md">
 <div class="flex items-start justify-between gap-space-sm">
 <div class="flex items-center gap-space-sm">
@@ -775,27 +783,14 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 </article>
 </div>
-<!-- PAGINATION -->
-<div class="w-full bg-surface-container-lowest px-space-xl py-space-md rounded-xl shadow-xs flex flex-col sm:flex-row items-center justify-between gap-space-md mt-space-sm">
-<span class="font-body-sm text-body-sm text-text-muted">
-            Hiển thị <span class="font-title-md text-title-md text-on-surface">1 - 6</span> trên tổng số <span class="font-title-md text-title-md text-on-surface">12</span> học bổng
-          </span>
-<div class="flex items-center gap-1">
-<button class="h-9 px-space-md rounded-xl bg-surface-container-low text-text-muted hover:text-on-surface hover:bg-surface-container font-title-md text-title-md flex items-center gap-1 disabled:opacity-50 transition-colors" type="button">
-<span class="material-symbols-outlined text-[18px]">chevron_left</span>
-<span class="">Trước</span>
-</button>
-<button class="w-9 h-9 rounded-xl bg-primary-container text-on-primary font-title-md text-title-md flex items-center justify-center shadow-xs" type="button">
-              1
-            </button>
-<button class="w-9 h-9 rounded-xl hover:bg-surface-container-low text-on-surface font-title-md text-title-md flex items-center justify-center transition-colors" type="button">
-              2
-            </button>
-<button class="h-9 px-space-md rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container font-title-md text-title-md flex items-center gap-1 transition-colors" type="button">
-<span class="">Sau</span>
-<span class="material-symbols-outlined text-[18px]">chevron_right</span>
-</button>
+<div class="hidden w-full bg-surface-container-lowest p-space-xl rounded-xl shadow-xs text-center" id="hb-trong" role="status">
+<p id="hb-trong-tieu-de" class="font-title-md text-title-md text-on-surface">Không tìm thấy học bổng phù hợp</p>
+<p id="hb-trong-goi-y" class="font-body-sm text-body-sm text-text-muted mt-1">Thử từ khóa hoặc bộ lọc khác</p>
+<button class="mt-space-md h-10 px-space-lg rounded-xl bg-surface-container-low hover:bg-surface-container text-primary font-title-md text-title-md transition-colors" id="hb-xoa-loc" type="button">Xóa bộ lọc</button>
 </div>
+<!-- SỐ KẾT QUẢ -->
+<div class="w-full bg-surface-container-lowest px-space-xl py-space-md rounded-xl shadow-xs mt-space-sm">
+<span class="font-body-sm text-body-sm text-text-muted" id="hb-dem" role="status">Hiển thị 6 trên tổng số 6 học bổng</span>
 </div>
 </section>
 <!-- RIGHT SIDEBAR (Approx 30% / 4 of 12 cols, Sticky) -->
@@ -928,6 +923,7 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 </div>
 </div>
+<script src="../../assets/js/hoc-bong.js"></script>
 <script src="../../assets/js/app-shell.js"></script>
 <script src="../../assets/js/dem-don-nhom.js"></script>
 <script src="../../assets/js/ux-effects.js"></script>
