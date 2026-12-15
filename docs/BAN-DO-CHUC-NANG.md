@@ -48,6 +48,24 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 
 ---
 
+## SV-01 Thanh tìm kiếm trang chủ
+
+- Trang: frontend/pages/sv/01_trang-chu.html
+- JS: frontend/assets/js/tim-kiem-trang-chu.js (hai ô lọc thay danh sách mẫu qua `window.UitSearchFilters` ở cuối trang)
+- Backend: backend/src/sv/01-trang-chu/tim-kiem.routes.js, tim-kiem.service.js (dùng lại de-tai-lab.service.js, danh-ba-giang-vien.service.js, bai-toan-rd.service.js)
+- Bảng: academic_resource, lab_topic, lecturer_profile, v_giang_vien_so_lieu (015), business_problem, business_profile, field, faculty
+- Test: backend/scripts/test-student-search-api.js
+- Quy tắc: CLAUDE.md mục 5 (`GET /api/student-search`), mục 9 (SV-01)
+
+## SV-02 Kho tài nguyên học thuật (tìm kiếm, lọc)
+
+- Trang: frontend/pages/sv/02_kho-tai-nguyen-hoc-thuat.html
+- JS: frontend/assets/js/kho-tai-nguyen.js
+- Backend: backend/src/sv/02-kho-tai-nguyen/kho-tai-nguyen.routes.js, kho-tai-nguyen.service.js
+- Bảng: academic_resource (chỉ `Published`), student_team, lecturer_profile, field, faculty. Lọc "Công nghệ & Kỹ năng" theo cột `keywords`
+- Test: backend/scripts/test-student-resources-api.js; backend/tests/unit/kho-tai-nguyen.test.js
+- Quy tắc: CLAUDE.md mục 5 (`GET /api/student-resources`), mục 9 (SV-02)
+
 ## SV-04 Ảnh đại diện
 
 - Trang: frontend/pages/sv/04_ho-so-nang-luc-cv.html
@@ -364,7 +382,7 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 
 ## Màn mới có giao diện (chưa gọi API)
 
-- SV: 01, 02, 03, 12
+- SV: 01 (trừ thanh tìm kiếm), 02 (trừ tìm kiếm và bộ lọc), 03, 12
 - GV: toàn bộ 01–15
 - DN: 06, 07, 11, 13, 14
 - Admin: chưa có duyệt tin tuyển dụng, tài nguyên bị báo cáo, học bổng
