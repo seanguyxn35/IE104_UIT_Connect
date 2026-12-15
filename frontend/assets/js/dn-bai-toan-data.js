@@ -274,13 +274,11 @@
   // ---------- Proposal gửi tới các bài toán (Hộp thư kết nối DN-08) ----------
   // Chỉ bài toán đã công khai mới nhận proposal: RD-2026-084, RD-2026-079 (đang mở), RD-2026-071 (đang thực hiện).
   // RD-2026-091 (chờ duyệt) và DRAFT-904 (bản nháp) chưa công khai nên không có proposal.
-  // trangThai: cho-phan-hoi | da-hen | dam-phan | tu-choi (khớp 4 tab của DN-08)
-  // dpId: id thẻ tương ứng ở Không gian đàm phán (DN-09)
-  // phutTruoc: số phút từ lúc gửi (để sắp xếp "Mới nhất"); phuHop: mức phù hợp 0–100
+  // trangThai: cho-phan-hoi | dam-phan (Đã chấp nhận) | tu-choi (khớp 3 tab của DN-08)
+  // phutTruoc: số phút từ lúc gửi (để sắp xếp "Mới nhất")
   var TRANG_THAI_PROPOSAL = {
     'cho-phan-hoi': 'Chờ phản hồi',
-    'da-hen': 'Đã hẹn trao đổi',
-    'dam-phan': 'Chuyển đàm phán',
+    'dam-phan': 'Đã chấp nhận',
     'tu-choi': 'Đã từ chối'
   };
 
@@ -290,7 +288,7 @@
       id: 'p-netguard', baiToan: 'RD-2026-084', trangThai: 'cho-phan-hoi', nguon: 'nhom-sv',
       tieuDe: 'Proposal: Autoencoder nhẹ kết hợp luật eBPF phát hiện HTTP flood trên Jetson',
       nguoiGui: 'Phạm Thùy Linh', kyHieu: 'TL', mau: 'bg-indigo-100 text-indigo-700',
-      quyMo: 'Nhóm 4 SV', moi: true, thoiGian: '2 giờ trước', phutTruoc: 120, phuHop: 88,
+      quyMo: 'Nhóm 4 SV', moi: true, thoiGian: '2 giờ trước', phutTruoc: 120,
       nhom: 'NetGuard UIT', mssv: '21521544', khoa: 'Khoa Mạng máy tính & Truyền thông', lop: 'Lớp MMTT2021 (K19)', gpa: '8.64', drl: 91,
       noiDung: 'Hai tầng phát hiện: luật eBPF lọc nhanh các mẫu tấn công đã biết, autoencoder 1,2 triệu tham số phát hiện bất thường còn lại. Đã thử trên Jetson Orin Nano: độ trễ 9 ms, F1-score 95,4% trên CIC-DDoS2019. Kế hoạch 15 tuần.',
       the: ['eBPF', 'Autoencoder', 'NVIDIA Jetson', 'Network Security'], trl: 'TRL 3 (Proof of Concept)',
@@ -307,7 +305,7 @@
       id: 'p-edgesentinel', baiToan: 'RD-2026-084', trangThai: 'cho-phan-hoi', nguon: 'nhom-sv',
       tieuDe: 'Proposal: Edge Sentinel – phân loại lưu lượng bằng mô hình cây tăng cường lượng tử hóa',
       nguoiGui: 'Hồ Quang Vinh', kyHieu: 'QV', mau: 'bg-cyan-100 text-cyan-700',
-      quyMo: 'Nhóm 2 SV', moi: true, thoiGian: '5 giờ trước', phutTruoc: 300, phuHop: 74,
+      quyMo: 'Nhóm 2 SV', moi: true, thoiGian: '5 giờ trước', phutTruoc: 300,
       nhom: 'Edge Sentinel', mssv: '21520733', khoa: 'Khoa Kỹ thuật Máy tính', lop: 'Lớp KTMT2021 (K19)', gpa: '8.35', drl: 87,
       noiDung: 'Dùng LightGBM đã chuyển sang mã C chạy trực tiếp trên CPU của Jetson, không cần GPU; độ trễ dưới 5 ms. Phù hợp làm tầng lọc đầu, có thể ghép với mô hình học sâu của nhóm khác.',
       the: ['LightGBM', 'Edge AI', 'C/C++'], trl: 'TRL 2 (Ý tưởng công nghệ)',
@@ -322,7 +320,7 @@
       id: 'p-airesearch', baiToan: 'RD-2026-084', trangThai: 'cho-phan-hoi', nguon: 'nhom-sv',
       tieuDe: 'Proposal: Transformer rút gọn phát hiện tấn công tầng ứng dụng theo chuỗi request',
       nguoiGui: 'Bùi Thanh Tâm', kyHieu: 'TT', mau: 'bg-slate-200 text-slate-700',
-      quyMo: 'Nhóm 3 SV', moi: true, thoiGian: '1 ngày trước', phutTruoc: 1440, phuHop: 81,
+      quyMo: 'Nhóm 3 SV', moi: true, thoiGian: '1 ngày trước', phutTruoc: 1440,
       nhom: 'AI Researchers Group', mssv: '21522210', khoa: 'Khoa Khoa học Máy tính', lop: 'Lớp KHTN2021 (K19)', gpa: '9.02', drl: 93, huyHieu: 'Top 5% Khoá',
       noiDung: 'Mô hình transformer 4 lớp đọc chuỗi request HTTP theo phiên, chưng cất tri thức từ mô hình lớn rồi lượng tử hóa INT8. F1-score 97,1% trên tập thử, độ trễ 14 ms trên Jetson Orin Nano.',
       the: ['Transformer', 'Knowledge Distillation', 'PyTorch', 'TensorRT'], trl: 'TRL 3 (Proof of Concept)',
@@ -335,10 +333,10 @@
       ]
     },
     {
-      id: 'p-cyberlab', baiToan: 'RD-2026-084', trangThai: 'da-hen', nguon: 'lab',
+      id: 'p-cyberlab', baiToan: 'RD-2026-084', trangThai: 'cho-phan-hoi', nguon: 'lab',
       tieuDe: 'Proposal: Hợp tác CyberLab – nền tảng phát hiện DDoS biên có giải thích',
       nguoiGui: 'TS. Trịnh Gia Khang', kyHieu: 'GK', mau: 'bg-emerald-100 text-emerald-700',
-      quyMo: 'Lab · 4 thành viên', moi: false, thoiGian: '3 ngày trước', phutTruoc: 4320, phuHop: 90,
+      quyMo: 'Lab · 4 thành viên', moi: false, thoiGian: '3 ngày trước', phutTruoc: 4320,
       nhom: 'CyberLab UIT', gioiThieu: 'Trưởng nhóm nghiên cứu CyberLab · Khoa Mạng máy tính & Truyền thông',
       noiDung: 'CyberLab đề xuất nền tảng gồm bộ thu eBPF, mô hình phát hiện và mô-đun giải thích (SHAP) để kỹ sư vận hành hiểu vì sao lưu lượng bị chặn. Có sẵn testbed 40 máy để tái hiện tấn công.',
       the: ['eBPF', 'Explainable AI', 'Testbed', 'Network Security'], trl: 'TRL 4 (Lab Prototype)',
@@ -349,14 +347,13 @@
         { ten: 'Hà Minh Tuấn', mssv: '20520412', vaiTro: 'Học viên cao học · eBPF', gpa: '8.50' },
         { ten: 'Phan Thị Diệu', mssv: '21520530', vaiTro: 'Mô hình phát hiện', gpa: '8.88' },
         { ten: 'Trần Đức Lộc', mssv: '21520561', vaiTro: 'Testbed & tái hiện tấn công', gpa: '8.10' }
-      ],
-      lichHen: { ngay: '2026-11-28', gio: '14:00', hinhThuc: 'Trực tuyến (Google Meet)', ghiChu: 'Thống nhất phạm vi dữ liệu thử nghiệm' }
+      ]
     },
     {
-      id: 'p-seclab', baiToan: 'RD-2026-084', trangThai: 'dam-phan', nguon: 'nhom-sv', dpId: 'dp-seclab',
+      id: 'p-seclab', baiToan: 'RD-2026-084', trangThai: 'dam-phan', nguon: 'nhom-sv',
       tieuDe: 'Proposal: Phát hiện bất thường DDoS bằng eBPF và học sâu đồ thị',
       nguoiGui: 'Trần Minh Quân', kyHieu: 'MQ', mau: 'bg-purple-100 text-purple-700',
-      quyMo: 'Nhóm 3 SV', moi: false, thoiGian: '2 tuần trước', phutTruoc: 20160, phuHop: 84,
+      quyMo: 'Nhóm 3 SV', moi: false, thoiGian: '2 tuần trước', phutTruoc: 20160,
       nhom: 'SecLab Fellows UIT', mssv: '21520890', khoa: 'Khoa Mạng máy tính & Truyền thông', lop: 'Lớp ATTT2021 (K19)', gpa: '8.71', drl: 90,
       noiDung: 'Biểu diễn luồng kết nối thành đồ thị theo thời gian, dùng GNN nhẹ để phát hiện HTTP flood và slowloris. Bộ thu thập eBPF chạy ở chế độ XDP, mô hình lượng tử hóa INT8 bằng TensorRT. Kế hoạch 14 tuần, có buổi demo trên dữ liệu ẩn danh của doanh nghiệp ở tuần 8.',
       the: ['Network Security', 'eBPF', 'Graph Neural Network', 'TensorRT'], trl: 'TRL 3 (Proof of Concept)',
@@ -369,10 +366,10 @@
       ]
     },
     {
-      id: 'p-visionlab', baiToan: 'RD-2026-084', trangThai: 'dam-phan', nguon: 'nhom-sv', dpId: 'dp-visionlab',
+      id: 'p-visionlab', baiToan: 'RD-2026-084', trangThai: 'dam-phan', nguon: 'nhom-sv',
       tieuDe: 'Edge-AI phát hiện bất thường & tấn công DDoS tầng ứng dụng trên thiết bị biên',
       nguoiGui: 'Nguyễn Văn An', kyHieu: 'VA', mau: 'bg-blue-100 text-blue-700',
-      quyMo: 'Nhóm 3 SV', moi: false, thoiGian: '3 tuần trước', phutTruoc: 30240, phuHop: 92,
+      quyMo: 'Nhóm 3 SV', moi: false, thoiGian: '3 tuần trước', phutTruoc: 30240,
       nhom: 'VisionLab UIT', huyHieu: 'Top 5% Khoá',
       mssv: '21520001', khoa: 'Khoa Khoa học Máy tính', lop: 'Lớp KHMT2021 (K19)', gpa: '8.92', drl: 94,
       noiDung: 'Đề xuất pipeline eBPF thu thập lưu lượng kết hợp mô hình phân loại hành vi đã nén chạy trên NVIDIA Jetson Orin Nano: độ trễ suy luận < 12ms, F1-score 96,8% trên tập CIC-DDoS2019. Bàn giao mã nguồn, mô hình và báo cáo kỹ thuật sau 16 tuần.',
@@ -389,7 +386,7 @@
       id: 'p-blueteam', baiToan: 'RD-2026-084', trangThai: 'tu-choi', nguon: 'nhom-sv',
       tieuDe: 'Proposal: Hệ thống WAF học máy triển khai trên máy chủ trung tâm',
       nguoiGui: 'Ngô Đức Huy', kyHieu: 'ĐH', mau: 'bg-orange-100 text-orange-700',
-      quyMo: 'Nhóm 2 SV', moi: false, thoiGian: '1 tuần trước', phutTruoc: 10080, phuHop: 52,
+      quyMo: 'Nhóm 2 SV', moi: false, thoiGian: '1 tuần trước', phutTruoc: 10080,
       nhom: 'Blue Team UIT', mssv: '21521960', khoa: 'Khoa Mạng máy tính & Truyền thông', lop: 'Lớp ATTT2021 (K19)', gpa: '8.05', drl: 85,
       noiDung: 'Tường lửa ứng dụng web (WAF) dùng học máy, chạy trên máy chủ trung tâm thay vì thiết bị biên.',
       the: ['WAF', 'Machine Learning'], trl: 'TRL 2 (Ý tưởng công nghệ)',
@@ -405,7 +402,7 @@
       id: 'p-nhatminh', baiToan: 'RD-2026-084', trangThai: 'tu-choi', nguon: 'ca-nhan',
       tieuDe: 'Proposal: Phát hiện DDoS bằng thống kê entropy lưu lượng',
       nguoiGui: 'Lâm Nhật Minh', kyHieu: 'NM', mau: 'bg-lime-100 text-lime-700',
-      quyMo: 'Cá nhân', moi: false, thoiGian: '9 ngày trước', phutTruoc: 12960, phuHop: 45,
+      quyMo: 'Cá nhân', moi: false, thoiGian: '9 ngày trước', phutTruoc: 12960,
       nhom: 'Cá nhân', mssv: '22520845', khoa: 'Khoa Khoa học Máy tính', lop: 'Lớp KHMT2022 (K20)', gpa: '7.90', drl: 82,
       noiDung: 'Dùng độ đo entropy của địa chỉ nguồn và URL để phát hiện bất thường, không dùng học sâu.',
       the: ['Entropy', 'Thống kê'], trl: 'TRL 2 (Ý tưởng công nghệ)',
@@ -420,7 +417,7 @@
       id: 'p-dsclub', baiToan: 'RD-2026-079', trangThai: 'cho-phan-hoi', nguon: 'nhom-sv',
       tieuDe: 'Proposal: Nén mô hình LLM 7B chạy suy luận trên hạ tầng Hybrid-Cloud',
       nguoiGui: 'Đinh Mai Phương', kyHieu: 'MP', mau: 'bg-rose-100 text-rose-700',
-      quyMo: 'Nhóm 2 SV', moi: true, thoiGian: '3 giờ trước', phutTruoc: 180, phuHop: 76,
+      quyMo: 'Nhóm 2 SV', moi: true, thoiGian: '3 giờ trước', phutTruoc: 180,
       nhom: 'Data Science Club', mssv: '21521655', khoa: 'Khoa Hệ thống Thông tin', lop: 'Lớp HTTT2021 (K19)', gpa: '8.50', drl: 88,
       noiDung: 'Tập trung vào phần hạ tầng: huấn luyện trên đám mây, suy luận tại chỗ bằng mô hình lượng tử hóa 4-bit; đo độ trễ và chi phí cho 3 cấu hình GPU. Không bao gồm phần đánh giá lâm sàng.',
       the: ['LLM', 'Hybrid-Cloud', 'Quantization'], trl: 'TRL 3 (Proof of Concept)',
@@ -432,23 +429,22 @@
       ]
     },
     {
-      id: 'p-quocbao', baiToan: 'RD-2026-079', trangThai: 'da-hen', nguon: 'ca-nhan',
+      id: 'p-quocbao', baiToan: 'RD-2026-079', trangThai: 'cho-phan-hoi', nguon: 'ca-nhan',
       tieuDe: 'Phản hồi lời mời: Đồng ý trao đổi về bài toán LLM y tế',
       nguoiGui: 'Phạm Quốc Bảo', kyHieu: 'QB', mau: 'bg-teal-100 text-teal-700',
-      quyMo: 'Cá nhân', moi: false, thoiGian: '2 ngày trước', phutTruoc: 2880, phuHop: 79, laPhanHoiLoiMoi: true, dongPhu: 'Lời mời đã gửi 12/10 · Khoa KHMT',
+      quyMo: 'Cá nhân', moi: false, thoiGian: '2 ngày trước', phutTruoc: 2880, laPhanHoiLoiMoi: true, dongPhu: 'Lời mời đã gửi 12/10 · Khoa KHMT',
       nhom: 'Cá nhân', mssv: '21520915', khoa: 'Khoa Khoa học Máy tính', lop: 'Lớp KHTN2021 (K19)', gpa: '9.10', drl: 96, huyHieu: 'Top 5% Khoá',
       noiDung: 'Đồng ý trao đổi về bài toán RD-2026-079 theo lời mời doanh nghiệp gửi ngày 12/10. Có kinh nghiệm nén mô hình bằng AWQ / GPTQ và triển khai vLLM trên cụm GPU nhỏ; mong muốn tham gia phần nén mô hình và triển khai suy luận.',
       the: ['LLM', 'vLLM', 'Model Compression'], trl: 'Phản hồi lời mời',
       thu: ['Em cảm ơn Quý doanh nghiệp đã gửi lời mời. Em có thể trao đổi trực tuyến vào chiều thứ 3 hoặc thứ 5 hằng tuần.'],
       tep: [{ ten: 'CV_PhamQuocBao.pdf', kichThuoc: '0.4 MB', loai: 'Hồ sơ năng lực' }],
-      thanhVien: [{ ten: 'Phạm Quốc Bảo', mssv: '21520915', vaiTro: 'Nén mô hình & triển khai suy luận', gpa: '9.10' }],
-      lichHen: { ngay: '2026-12-02', gio: '15:30', hinhThuc: 'Trực tuyến (MS Teams)', ghiChu: 'Trao đổi kinh nghiệm nén mô hình' }
+      thanhVien: [{ ten: 'Phạm Quốc Bảo', mssv: '21520915', vaiTro: 'Nén mô hình & triển khai suy luận', gpa: '9.10' }]
     },
     {
-      id: 'p-healthtech', baiToan: 'RD-2026-079', trangThai: 'dam-phan', nguon: 'nhom-sv', dpId: 'dp-healthtech',
+      id: 'p-healthtech', baiToan: 'RD-2026-079', trangThai: 'dam-phan', nguon: 'nhom-sv',
       tieuDe: 'Proposal: LLM tiếng Việt cho y tế dự phòng với RAG đa tầng',
       nguoiGui: 'Lê Hoàng Yến', kyHieu: 'HY', mau: 'bg-amber-100 text-amber-700',
-      quyMo: 'Nhóm 4 SV', moi: false, thoiGian: '2 tuần trước', phutTruoc: 21600, phuHop: 87,
+      quyMo: 'Nhóm 4 SV', moi: false, thoiGian: '2 tuần trước', phutTruoc: 21600,
       nhom: 'Nhóm AI HealthTech', mssv: '21522040', khoa: 'Khoa Khoa học Máy tính', lop: 'Lớp KHMT2021 (K19)', gpa: '8.80', drl: 92,
       noiDung: 'Fine-tune mô hình 7B bằng LoRA trên 40.000 cặp hỏi đáp y tế dự phòng đã chuẩn hóa; RAG hai tầng (chủ đề → đoạn văn) có trích dẫn nguồn Bộ Y tế. Đánh giá với 2 bác sĩ cộng tác theo bộ câu hỏi mẫu của doanh nghiệp.',
       the: ['LLM', 'RAG', 'NLP Tiếng Việt', 'LoRA'], trl: 'TRL 3 (Proof of Concept)',
@@ -462,14 +458,14 @@
       ]
     },
     {
-      id: 'p-nlplab', baiToan: 'RD-2026-079', trangThai: 'dam-phan', nguon: 'lab', dpId: 'dp-nlplab',
+      id: 'p-nlplab', baiToan: 'RD-2026-079', trangThai: 'dam-phan', nguon: 'lab',
       tieuDe: 'Proposal: NLP Lab UIT – trợ lý y tế dự phòng tiếng Việt có kiểm chứng nguồn',
       nguoiGui: 'PGS.TS. Trần Quốc Dũng', kyHieu: 'TD', mau: 'bg-sky-100 text-sky-700',
-      quyMo: 'Lab · 3 thành viên', moi: false, thoiGian: '1 tháng trước', phutTruoc: 43200, phuHop: 93,
+      quyMo: 'Lab · 3 thành viên', moi: false, thoiGian: '1 tháng trước', phutTruoc: 43200,
       nhom: 'NLP Lab UIT', gioiThieu: 'Trưởng NLP Lab UIT · Khoa Khoa học Máy tính',
       noiDung: 'NLP Lab đảm nhận trọn gói: xây kho tri thức y tế dự phòng, fine-tune mô hình 7B, RAG có kiểm chứng nguồn và đánh giá cùng bác sĩ. Lab có sẵn cụm 8 GPU A100 cho giai đoạn huấn luyện.',
       the: ['LLM', 'RAG', 'NLP Tiếng Việt', 'Healthcare AI'], trl: 'TRL 4 (Lab Prototype)',
-      thu: ['NLP Lab UIT đã công bố bộ dữ liệu hỏi đáp y khoa tiếng Việt và có kinh nghiệm hợp tác với 2 bệnh viện.', 'Lab đề xuất mở phòng đàm phán để thống nhất phạm vi dữ liệu và điều khoản sở hữu trí tuệ.'],
+      thu: ['NLP Lab UIT đã công bố bộ dữ liệu hỏi đáp y khoa tiếng Việt và có kinh nghiệm hợp tác với 2 bệnh viện.', 'Lab đề xuất trao đổi để thống nhất phạm vi dữ liệu và điều khoản sở hữu trí tuệ.'],
       tep: [{ ten: 'Proposal_NLPLab_YTeDuPhong.pdf', kichThuoc: '4.2 MB', loai: 'Proposal kỹ thuật' }, { ten: 'Ho_so_nang_luc_NLPLab.pdf', kichThuoc: '2.5 MB', loai: 'Hồ sơ năng lực' }],
       thanhVien: [
         { ten: 'PGS.TS. Trần Quốc Dũng', truongNhom: true, vaiTro: 'Chủ nhiệm Lab' },
@@ -481,7 +477,7 @@
       id: 'p-medai', baiToan: 'RD-2026-079', trangThai: 'tu-choi', nguon: 'nhom-sv',
       tieuDe: 'Proposal: Chatbot y tế dùng API mô hình thương mại',
       nguoiGui: 'Vương Thảo My', kyHieu: 'TM', mau: 'bg-fuchsia-100 text-fuchsia-700',
-      quyMo: 'Nhóm 3 SV', moi: false, thoiGian: '10 ngày trước', phutTruoc: 14400, phuHop: 40,
+      quyMo: 'Nhóm 3 SV', moi: false, thoiGian: '10 ngày trước', phutTruoc: 14400,
       nhom: 'MedAI Club', mssv: '22521077', khoa: 'Khoa Hệ thống Thông tin', lop: 'Lớp HTTT2022 (K20)', gpa: '8.02', drl: 86,
       noiDung: 'Xây chatbot gọi API mô hình ngôn ngữ thương mại, bổ sung kho câu hỏi thường gặp.',
       the: ['Chatbot', 'API'], trl: 'TRL 2 (Ý tưởng công nghệ)',
@@ -497,10 +493,10 @@
 
     // ===== RD-2026-071: SLAM 3D cho AGV (đang thực hiện) =====
     {
-      id: 'p-robotics', baiToan: 'RD-2026-071', trangThai: 'dam-phan', nguon: 'lab', dpId: 'dp-robotics',
+      id: 'p-robotics', baiToan: 'RD-2026-071', trangThai: 'dam-phan', nguon: 'lab',
       tieuDe: 'Proposal: SLAM 3D LiDAR–IMU và định vị cm cho AGV nhà xưởng',
       nguoiGui: 'Đỗ Mai Anh', kyHieu: 'MA', mau: 'bg-blue-100 text-blue-700',
-      quyMo: 'Nhóm 3 SV · Lab', moi: false, thoiGian: '4 tháng trước', phutTruoc: 172800, phuHop: 95,
+      quyMo: 'Nhóm 3 SV · Lab', moi: false, thoiGian: '4 tháng trước', phutTruoc: 172800,
       nhom: 'Lab Robotics & IoT UIT', mssv: '21521789', khoa: 'Khoa Kỹ thuật Máy tính', lop: 'Lớp KTMT2021 (K19)', gpa: '8.83', drl: 92,
       noiDung: 'SLAM 3D kết hợp LiDAR và IMU trên ROS2, kiểm thử trong Gazebo trước khi chạy trên AGV VT200. Sai số định vị mục tiêu dưới 2 cm. Proposal đã được chấp nhận và đang thực hiện theo thỏa thuận HĐ-2026-042.',
       the: ['ROS2', 'LiDAR SLAM', 'Sensor Fusion', 'Gazebo'], trl: 'TRL 4 (Lab Prototype)',
@@ -516,7 +512,7 @@
       id: 'p-agvk18', baiToan: 'RD-2026-071', trangThai: 'tu-choi', nguon: 'nhom-sv',
       tieuDe: 'Proposal: Định vị AGV bằng camera và mã QR dán sàn',
       nguoiGui: 'Cao Tuấn Kiệt', kyHieu: 'TK', mau: 'bg-stone-200 text-stone-700',
-      quyMo: 'Nhóm 3 SV', moi: false, thoiGian: '4 tháng trước', phutTruoc: 175000, phuHop: 58,
+      quyMo: 'Nhóm 3 SV', moi: false, thoiGian: '4 tháng trước', phutTruoc: 175000,
       nhom: 'Nhóm AGV K18', mssv: '20521560', khoa: 'Khoa Kỹ thuật Máy tính', lop: 'Lớp KTMT2020 (K18)', gpa: '8.10', drl: 84,
       noiDung: 'Dán mã QR trên sàn và dùng camera hướng xuống để định vị AGV.',
       the: ['Computer Vision', 'QR Code'], trl: 'TRL 3 (Proof of Concept)',
@@ -528,113 +524,6 @@
         { ten: 'Lý Thanh Trúc', mssv: '20521603', vaiTro: 'Kiểm thử', gpa: '8.00' }
       ],
       lyDoTuChoi: 'Doanh nghiệp đã chọn phương án SLAM không cần dán mốc của Lab Robotics & IoT UIT.'
-    }
-  ];
-
-  // ---------- Phòng đàm phán (DN-09 danh sách, DN-16 trong phòng) ----------
-  // Mỗi phòng gắn với một proposal đã chấp nhận (trangThai 'dam-phan'); id phòng = dpId của proposal.
-  // 3 bước sau proposal: traoDoi (trao đổi kỹ thuật) → nda (NDA & IP) → hopDong.
-  // Mỗi bước có xác nhận của doanh nghiệp (dn) và đối tác (doiTac); bước xong khi CẢ HAI cùng xác nhận.
-  // Bước sau chỉ mở khi bước trước xong. "Hợp đồng" chỉ ghi nhận trạng thái đã ký ngoài hệ thống
-  // (UIT Connect không làm hợp đồng điện tử / ký số).
-  var BUOC_PHONG = [
-    { id: 'traoDoi', ten: 'Trao đổi kỹ thuật', moTa: 'Hai bên thống nhất phạm vi kỹ thuật, dữ liệu và kế hoạch.' },
-    { id: 'nda', ten: 'NDA & IP', moTa: 'Thỏa thuận bảo mật và điều khoản sở hữu trí tuệ theo mẫu chuẩn UIT.' },
-    { id: 'hopDong', ten: 'Hợp đồng', moTa: 'Hợp đồng R&D ký ngoài hệ thống; UIT Connect chỉ ghi nhận khi cả hai bên xác nhận đã ký.' }
-  ];
-
-  var TRANG_THAI_PHONG = {
-    'dang-trao-doi': { ten: 'Đang trao đổi', mau: 'bg-surface-container-low text-tertiary', cham: 'bg-tertiary-fixed-dim' },
-    'cho-xac-nhan': { ten: 'Chờ bạn xác nhận', mau: 'bg-error-container text-on-error-container', cham: 'bg-status-warning' },
-    'cho-doi-tac': { ten: 'Chờ đối tác phản hồi', mau: 'bg-brand-light-blue text-primary', cham: 'bg-primary' },
-    'da-ky': { ten: 'Đã ký kết', mau: 'bg-surface-container-low text-tertiary', cham: 'bg-tertiary' }
-  };
-
-  var PHONG_MAU = [
-    {
-      id: 'dp-nlplab', proposal: 'p-nlplab', moPhong: '2026-10-05', nhan: 'LLM',
-      nen: 'from-primary via-primary-container to-brand-hero-dark',
-      buoc: {
-        traoDoi: { dn: true, doiTac: true, ghiChu: 'Hoàn tất 22/10' },
-        nda: { dn: false, doiTac: false, ghiChu: 'Đang soạn thảo' },
-        hopDong: { dn: false, doiTac: false, ghiChu: 'Chưa mở' }
-      },
-      lich: { ngay: '2026-12-04', gio: '14:00', hinhThuc: 'Trực tuyến (MS Teams)', noiDung: 'Rà soát dự thảo NDA & điều khoản dữ liệu y tế' },
-      vanBan: [{ ten: 'Du_thao_NDA_NLPLab_v1.pdf', kichThuoc: '0.6 MB', loai: 'Dự thảo NDA' }, { ten: 'Bien_ban_trao_doi_22-10.pdf', kichThuoc: '0.3 MB', loai: 'Biên bản họp' }],
-      tinNhan: [
-        { tu: 'he-thong', luc: '2026-10-05T09:00', noiDung: 'Doanh nghiệp đã chấp nhận proposal, phòng đàm phán được mở.' },
-        { tu: 'doi-tac', luc: '2026-10-22T16:10', noiDung: 'Cảm ơn doanh nghiệp về buổi trao đổi. Lab gửi biên bản họp, mong hai bên xác nhận phạm vi dữ liệu.' },
-        { tu: 'dn', luc: '2026-10-23T08:30', noiDung: 'V-Tech đã xác nhận biên bản. Bộ phận pháp chế đang soạn dự thảo NDA.' },
-        { tu: 'doi-tac', luc: '2026-11-24T10:05', noiDung: 'Lab đã nhận dự thảo NDA v1, sẽ góp ý trong tuần này.' }
-      ],
-      chuaDoc: 1
-    },
-    {
-      id: 'dp-seclab', proposal: 'p-seclab', moPhong: '2026-10-08', nhan: 'eBPF',
-      nen: 'from-tertiary-container via-brand-hero-mid to-brand-hero-dark',
-      buoc: {
-        traoDoi: { dn: false, doiTac: true, ghiChu: 'Đối tác đã xác nhận biên bản' },
-        nda: { dn: false, doiTac: true, ghiChu: 'Đối tác đã ký 14/11' },
-        hopDong: { dn: false, doiTac: false, ghiChu: 'Chưa mở' }
-      },
-      canhBao: 'Nhóm đã xác nhận biên bản trao đổi kỹ thuật và ký NDA & điều khoản IP (14/11/2026). Vui lòng rà soát và xác nhận trước 30/11/2026.',
-      lich: { ngay: '2026-11-30', gio: '17:00', hinhThuc: 'Trực tuyến (Google Meet)', noiDung: 'Hạn rà soát NDA v2' },
-      vanBan: [{ ten: 'Bien_ban_trao_doi_ky_thuat_SecLab.pdf', kichThuoc: '0.4 MB', loai: 'Biên bản họp' }, { ten: 'NDA_v2_SecLab_da_ky.pdf', kichThuoc: '0.7 MB', loai: 'NDA (đối tác đã ký)' }],
-      tinNhan: [
-        { tu: 'he-thong', luc: '2026-10-08T10:00', noiDung: 'Doanh nghiệp đã chấp nhận proposal, phòng đàm phán được mở.' },
-        { tu: 'doi-tac', luc: '2026-11-14T14:20', noiDung: 'Nhóm đã ký NDA v2 và tải lên mục Văn bản. Mong doanh nghiệp xác nhận để chuyển sang bước hợp đồng.' },
-        { tu: 'doi-tac', luc: '2026-11-25T09:00', noiDung: 'Nhóm xin nhắc hạn xác nhận NDA là 30/11.' }
-      ],
-      chuaDoc: 2
-    },
-    {
-      id: 'dp-healthtech', proposal: 'p-healthtech', moPhong: '2026-10-12', nhan: 'LLM-YTẾ',
-      nen: 'from-secondary via-primary-container to-brand-hero-dark',
-      buoc: {
-        traoDoi: { dn: true, doiTac: true, ghiChu: 'Hoàn tất 19/11' },
-        nda: { dn: false, doiTac: false, ghiChu: 'Đang soạn thảo' },
-        hopDong: { dn: false, doiTac: false, ghiChu: 'Dự kiến 12/2026' }
-      },
-      lich: { ngay: '2026-12-08', gio: '15:30', hinhThuc: 'Văn phòng V-Tech, Khu Công nghệ cao', noiDung: 'Demo mô hình RAG' },
-      vanBan: [{ ten: 'Bien_ban_trao_doi_HealthTech.pdf', kichThuoc: '0.3 MB', loai: 'Biên bản họp' }],
-      tinNhan: [
-        { tu: 'he-thong', luc: '2026-10-12T08:00', noiDung: 'Doanh nghiệp đã chấp nhận proposal, phòng đàm phán được mở.' },
-        { tu: 'dn', luc: '2026-11-19T17:00', noiDung: 'Cảm ơn nhóm về buổi trao đổi. V-Tech sẽ gửi dự thảo NDA trước 01/12.' }
-      ],
-      chuaDoc: 0
-    },
-    {
-      id: 'dp-robotics', proposal: 'p-robotics', moPhong: '2026-08-20', nhan: 'SLAM-3D',
-      nen: 'from-primary-container via-brand-hero-mid to-brand-hero-dark',
-      buoc: {
-        traoDoi: { dn: true, doiTac: true, ghiChu: 'Hoàn tất' },
-        nda: { dn: true, doiTac: true, ghiChu: 'Đã ký' },
-        hopDong: { dn: true, doiTac: true, ghiChu: 'Đã ký MoA 01/09/2026' }
-      },
-      lich: { ngay: '2026-12-03', gio: '10:00', hinhThuc: 'Xưởng Chế tạo Robotics Nhà E', noiDung: 'Nghiệm thu Milestone 2' },
-      vanBan: [{ ten: 'MoA_HD-2026-042_ban_scan.pdf', kichThuoc: '1.9 MB', loai: 'Thỏa thuận đã ký (bản scan)' }, { ten: 'NDA_RoboticsLab.pdf', kichThuoc: '0.6 MB', loai: 'NDA' }],
-      tinNhan: [
-        { tu: 'he-thong', luc: '2026-08-20T09:00', noiDung: 'Doanh nghiệp đã chấp nhận proposal, phòng đàm phán được mở.' },
-        { tu: 'he-thong', luc: '2026-09-01T10:00', noiDung: 'Hai bên đã xác nhận ký hợp đồng. Bài toán chuyển sang Đang thực hiện.' },
-        { tu: 'doi-tac', luc: '2026-11-20T15:45', noiDung: 'Nhóm đã nộp báo cáo tuần 10, đề xuất nghiệm thu Milestone 2 ngày 03/12.' }
-      ],
-      chuaDoc: 1
-    },
-    {
-      id: 'dp-visionlab', proposal: 'p-visionlab', moPhong: '2026-10-19', nhan: 'EDGE-AI', nganSachDeXuat: 220,
-      nen: 'from-brand-hero-mid via-primary to-brand-hero-dark',
-      buoc: {
-        traoDoi: { dn: true, doiTac: false, ghiChu: 'Chờ đối tác xác nhận biên bản' },
-        nda: { dn: false, doiTac: false, ghiChu: 'Chưa bắt đầu' },
-        hopDong: { dn: false, doiTac: false, ghiChu: 'Chưa mở' }
-      },
-      lich: { ngay: '2026-11-28', gio: '16:30', hinhThuc: 'Trực tuyến (MS Teams)', noiDung: 'Chốt biên bản trao đổi kỹ thuật' },
-      vanBan: [{ ten: 'Bien_ban_trao_doi_VisionLab.pdf', kichThuoc: '0.3 MB', loai: 'Biên bản họp' }],
-      tinNhan: [
-        { tu: 'he-thong', luc: '2026-10-19T11:00', noiDung: 'Doanh nghiệp đã chấp nhận proposal, phòng đàm phán được mở.' },
-        { tu: 'dn', luc: '2026-11-21T09:30', noiDung: 'V-Tech đã xác nhận biên bản trao đổi kỹ thuật, mời nhóm rà soát và xác nhận.' }
-      ],
-      chuaDoc: 0
     }
   ];
 
@@ -810,7 +699,7 @@
   //   - Chưa từng được duyệt (bản nháp, chờ duyệt lần đầu): xóa sau khi xác nhận.
   //   - Đã được duyệt: phải nêu lý do xóa.
   //   - Đang thực hiện (đã ký thỏa thuận): không xóa được.
-  // Proposal và phòng đàm phán của bài đã xóa bị ẩn khỏi Hộp thư / Không gian đàm phán.
+  // Proposal của bài đã xóa bị ẩn khỏi Hộp thư.
   function kiemTraXoa(ma) {
     var b = layTheoMa(ma);
     if (!b) return { duoc: false, lyDo: 'Không tìm thấy bài toán.' };
@@ -841,7 +730,7 @@
     hop.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40';
     var canhBao = [];
     if (kt.soProposal) canhBao.push(kt.soProposal + ' proposal đã nộp sẽ bị ẩn khỏi Hộp thư kết nối.');
-    if (kt.soPhong) canhBao.push(kt.soPhong + ' phòng đàm phán đang mở sẽ bị đóng.');
+    if (kt.soPhong) canhBao.push(kt.soPhong + ' proposal đã chấp nhận sẽ bị từ chối.');
     if (b.trangThai === 'dang-mo') canhBao.push('Bài toán sẽ không còn hiển thị với sinh viên và phòng Lab.');
     hop.innerHTML = '<form class="w-full max-w-lg bg-white rounded-xl shadow-md p-6 space-y-4" role="dialog" aria-modal="true" aria-labelledby="hop-ly-do-xoa-tieu-de" novalidate>' +
       '<div class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0"><span class="material-symbols-outlined">delete</span></span>' +
@@ -952,7 +841,6 @@
       var ban = nhanBan(p);
       var sua = kho[p.id];
       if (sua) { Object.assign(ban, sua); ban.luuCucBo = true; }
-      if (!ban.dpId) ban.dpId = 'dp-' + ban.id;
       return ban;
     });
   }
@@ -961,7 +849,7 @@
     return layDanhSachProposal().filter(function (p) { return p.id === id; })[0] || null;
   }
 
-  // patch: { trangThai, lichHen, trangThaiTruoc, ... }; trả về false nếu trình duyệt chặn lưu
+  // patch: { trangThai, trangThaiTruoc, lyDoTuChoi, ... }; trả về false nếu trình duyệt chặn lưu
   function capNhatProposal(id, patch) {
     var kho = docHopThu();
     kho[id] = Object.assign({}, kho[id] || {}, patch, { ngayCapNhat: homNay() });
@@ -1038,104 +926,6 @@
     return new Blob([pdf], { type: 'application/pdf' });
   }
 
-  // ---------- Phòng đàm phán: đọc / ghi ----------
-  var KHOA_PHONG = 'uitc.dn.phong.v1';
-
-  function docKhoPhong() {
-    try {
-      var obj = JSON.parse(window.localStorage.getItem(KHOA_PHONG) || '{}');
-      return obj && typeof obj === 'object' ? obj : {};
-    } catch (e) { return {}; }
-  }
-
-  function phongMacDinh(p) {
-    // Proposal vừa được chấp nhận ở Hộp thư mà chưa có phòng mẫu
-    return {
-      id: p.dpId, proposal: p.id, moPhong: p.ngayCapNhat || homNay(), nhan: 'MỚI', moi: true,
-      nen: 'from-primary via-primary-container to-brand-hero-dark',
-      buoc: {
-        traoDoi: { dn: false, doiTac: false, ghiChu: 'Chưa bắt đầu' },
-        nda: { dn: false, doiTac: false, ghiChu: 'Chưa bắt đầu' },
-        hopDong: { dn: false, doiTac: false, ghiChu: 'Chưa mở' }
-      },
-      lich: p.lichHen ? { ngay: p.lichHen.ngay, gio: p.lichHen.gio, hinhThuc: p.lichHen.hinhThuc, noiDung: p.lichHen.ghiChu || 'Buổi trao đổi đầu tiên' } : null,
-      vanBan: [],
-      tinNhan: [{ tu: 'he-thong', luc: (p.ngayCapNhat || homNay()) + 'T08:00', noiDung: 'Doanh nghiệp đã chấp nhận proposal, phòng đàm phán được mở.' }],
-      chuaDoc: 0
-    };
-  }
-
-  // Danh sách phòng = phòng mẫu + phòng của proposal vừa chấp nhận; áp thay đổi lưu trên trình duyệt.
-  // Mỗi phòng kèm proposal (p) và bài toán (baiToan) để trang khỏi tra lại.
-  function layDanhSachPhong() {
-    var kho = docKhoPhong();
-    var dsP = layDanhSachProposal();
-    var theoId = {};
-    dsP.forEach(function (p) { theoId[p.id] = p; });
-    var ds = PHONG_MAU.map(nhanBan);
-    var coSan = {};
-    ds.forEach(function (ph) { coSan[ph.id] = true; });
-    dsP.forEach(function (p) {
-      if (p.trangThai === 'dam-phan' && !coSan[p.dpId]) ds.unshift(phongMacDinh(p));
-    });
-    return ds.filter(function (ph) {
-      var p = theoId[ph.proposal];
-      return p && p.trangThai === 'dam-phan';
-    }).map(function (ph) {
-      var sua = kho[ph.id];
-      if (sua) {
-        if (sua.buoc) Object.keys(sua.buoc).forEach(function (k) { Object.assign(ph.buoc[k], sua.buoc[k]); });
-        if (sua.lich) ph.lich = sua.lich;
-        if (sua.tinNhanThem) ph.tinNhan = ph.tinNhan.concat(sua.tinNhanThem);
-        if (sua.daDoc) ph.chuaDoc = 0;
-        ph.luuCucBo = true;
-      }
-      ph.p = theoId[ph.proposal];
-      ph.baiToan = layTheoMa(ph.p.baiToan);
-      ph.trangThai = trangThaiPhong(ph);
-      return ph;
-    });
-  }
-
-  function layPhong(id) {
-    return layDanhSachPhong().filter(function (ph) { return ph.id === id; })[0] || null;
-  }
-
-  function buocXong(b) { return !!(b && b.dn && b.doiTac); }
-
-  // Bước i mở khi mọi bước trước đã xong (cả hai bên xác nhận)
-  function buocDaMo(phong, idBuoc) {
-    for (var i = 0; i < BUOC_PHONG.length; i++) {
-      if (BUOC_PHONG[i].id === idBuoc) return true;
-      if (!buocXong(phong.buoc[BUOC_PHONG[i].id])) return false;
-    }
-    return false;
-  }
-
-  function trangThaiPhong(phong) {
-    if (buocXong(phong.buoc.hopDong)) return 'da-ky';
-    var cacBuoc = BUOC_PHONG.map(function (b) { return phong.buoc[b.id]; });
-    if (cacBuoc.some(function (b) { return b.doiTac && !b.dn; })) return 'cho-xac-nhan';
-    if (cacBuoc.some(function (b) { return b.dn && !b.doiTac; })) return 'cho-doi-tac';
-    return 'dang-trao-doi';
-  }
-
-  // patch: { buoc: { nda: { dn: true, ghiChu } }, lich, tinNhanMoi, daDoc }
-  function capNhatPhong(id, patch) {
-    var kho = docKhoPhong();
-    var cu = kho[id] || {};
-    if (patch.buoc) {
-      cu.buoc = cu.buoc || {};
-      Object.keys(patch.buoc).forEach(function (k) { cu.buoc[k] = Object.assign({}, cu.buoc[k] || {}, patch.buoc[k]); });
-    }
-    if (patch.lich) cu.lich = patch.lich;
-    if (patch.tinNhanMoi) cu.tinNhanThem = (cu.tinNhanThem || []).concat([patch.tinNhanMoi]);
-    if (patch.daDoc) cu.daDoc = true;
-    kho[id] = cu;
-    try { window.localStorage.setItem(KHOA_PHONG, JSON.stringify(kho)); return true; }
-    catch (e) { return false; }
-  }
-
   // Thông báo nhỏ ở cuối màn hình (kiểu .dn-toast trong dn-bai-toan.css)
   var hetGioToast = null;
   // hanhDong (tùy chọn): { chu: 'Hoàn tác', lam: function () {...} } hiện thành nút trong thông báo
@@ -1175,13 +965,6 @@
     SAN_PHAM: SAN_PHAM,
     HINH_THUC: HINH_THUC,
     GOI_Y_KY_NANG: GOI_Y_KY_NANG,
-    BUOC_PHONG: BUOC_PHONG,
-    TRANG_THAI_PHONG: TRANG_THAI_PHONG,
-    layDanhSachPhong: layDanhSachPhong,
-    layPhong: layPhong,
-    buocXong: buocXong,
-    buocDaMo: buocDaMo,
-    capNhatPhong: capNhatPhong,
     TRANG_THAI_PROPOSAL: TRANG_THAI_PROPOSAL,
     layDanhSachProposal: layDanhSachProposal,
     layProposal: layProposal,

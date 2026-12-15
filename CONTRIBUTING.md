@@ -138,7 +138,7 @@ Thư mục chia theo **vai trò → màn hình → chức năng** (sơ đồ đ�
 | `public/` | API cho khách, không cần đăng nhập |
 | `shared/` | Code dùng chung nhiều vai trò |
 
-- Nhiều màn dùng chung một API thì gộp một thư mục, ví dụ `sv/09-13-bai-toan-rd/`, `dn/09-16-dam-phan/`.
+- Nhiều màn dùng chung một API thì gộp một thư mục, ví dụ `sv/09-13-bai-toan-rd/`.
 - Chỉ tạo thư mục khi đã có code (Git không lưu thư mục rỗng). Hiện chưa có `gv/` và `admin/`.
 - Mỗi chức năng thường gồm `<chức-năng>.routes.js` (chỉ kiểm tra đầu vào) và `<chức-năng>.service.js` (nghiệp vụ, truy vấn CSDL).
 - Được import service của màn khác; không import file `*.routes.js` của màn khác.

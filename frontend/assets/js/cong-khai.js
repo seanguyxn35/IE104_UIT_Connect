@@ -6,11 +6,11 @@
 //   GET /api/public/overview
 //       200 { stats: { openProblems, inProgressProblems, partners, totalFunding },
 //             problems: [tóm tắt bài toán Open / In_Progress, cùng dạng /api/student-rd-problems nhưng
-//                        KHÔNG có saved, myProposal, fitScore],
+//                        KHÔNG có saved, myProposal],
 //             partners: [{ id, name, industry, address, logoUrl, problemCount }] (chỉ DN đã xác minh / có bài công khai) }
 //   GET /api/public/problems/:code
 //       200 chi tiết như /api/student-rd-problems/:code nhưng KHÔNG có attachments (có thể thuộc NDA),
-//           myProposal, mySkills, options, fitScore | 404 PROBLEM_NOT_FOUND
+//           myProposal, mySkills, options | 404 PROBLEM_NOT_FOUND
 //   Không bao giờ trả: tên / MSSV / điểm sinh viên, proposal, email liên hệ, tệp đính kèm.
 // Không có máy chủ / máy chủ chưa có API này: dùng dữ liệu mẫu (cùng nguồn với SV-09) và báo "dữ liệu minh họa".
 (function () {

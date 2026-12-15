@@ -1,9 +1,8 @@
 // DN-01 Bàn làm việc: số liệu và liên kết lấy từ dữ liệu dùng chung (dn-bai-toan-data.js),
-// nên khớp với Bài toán R&D (DN-04), Hộp thư kết nối (DN-08), Không gian đàm phán (DN-09 / DN-16).
-//   - 4 thẻ "Việc cần xử lý": đếm và mở đúng trang / tab / bộ lọc
+// nên khớp với Bài toán R&D (DN-04) và Hộp thư kết nối (DN-08).
+//   - 3 thẻ "Việc cần xử lý": đếm và mở đúng trang / tab / bộ lọc
 //   - "Bài toán R&D của tôi": nút theo trạng thái, trỏ đúng bài toán
 //   - "Proposal mới nhất": proposal chờ phản hồi, "Xem proposal" mở đúng proposal ở Hộp thư
-//   - "Không gian đàm phán": "Mở" vào đúng phòng
 (function () {
   'use strict';
   var D = window.DnBaiToan;
@@ -15,10 +14,9 @@
 
   // ---------- Mô hình số liệu: từ API (có máy chủ) hoặc từ dữ liệu mẫu ----------
   //   baiToan[] (kèm soProposal), moiNhat[] (≤ 3 proposal chờ phản hồi), soChoPhanHoi, soMoi,
-  //   loiMoiIds[], choXacNhanIds[], phong[]
+  //   loiMoiIds[]
   function moHinhCucBo() {
     var proposal = D.layDanhSachProposal();
-    var phong = D.layDanhSachPhong();
     var choPhanHoi = proposal.filter(function (p) { return p.trangThai === 'cho-phan-hoi'; });
     return {
       baiToan: D.layTatCa().map(function (b) {
@@ -28,9 +26,7 @@
       moiNhat: choPhanHoi.slice().sort(function (a, b) { return a.phutTruoc - b.phutTruoc; }).slice(0, 3),
       soChoPhanHoi: choPhanHoi.length,
       soMoi: choPhanHoi.filter(function (p) { return p.moi; }).length,
-      loiMoiIds: proposal.filter(function (p) { return p.laPhanHoiLoiMoi && p.trangThai !== 'tu-choi'; }).map(function (p) { return p.id; }),
-      choXacNhanIds: phong.filter(function (ph) { return ph.trangThai === 'cho-xac-nhan'; }).map(function (ph) { return ph.id; }),
-      phong: phong
+      loiMoiIds: proposal.filter(function (p) { return p.laPhanHoiLoiMoi && p.trangThai !== 'tu-choi'; }).map(function (p) { return p.id; })
     };
   }
 
@@ -49,16 +45,14 @@
       moiNhat: d.latestProposals.map(A.proposalTuApi),
       soChoPhanHoi: d.counts.newProposals,
       soMoi: d.counts.newUnread,
-      loiMoiIds: d.invitationReplyIds.map(String),
-      choXacNhanIds: d.awaitingRoomIds.map(String),
-      phong: d.rooms.map(A.phongTuApi)
+      loiMoiIds: d.invitationReplyIds.map(String)
     };
   }
 
   function ve(m) {
-  var baiToan = m.baiToan, phong = m.phong;
+  var baiToan = m.baiToan;
 
-  // ---------- 4 thẻ việc cần xử lý ----------
+  // ---------- 3 thẻ việc cần xử lý ----------
   function datThe(so, giaTri, href, tieuDeLink) {
     $('bl-so-' + so).textContent = giaTri;
     var a = $('bl-link-' + so);
@@ -68,11 +62,9 @@
   var soChoDuyet = baiToan.filter(function (b) { return b.trangThai === 'cho-duyet'; }).length;
 
   datThe(1, m.soChoPhanHoi, '08_hop-thu-ket-noi.html?tab=cho-phan-hoi', 'Mở tab Chờ phản hồi ở Hộp thư kết nối');
-  datThe(2, m.loiMoiIds.length, m.loiMoiIds.length === 1 ? '08_hop-thu-ket-noi.html?proposal=' + encodeURIComponent(m.loiMoiIds[0]) : '08_hop-thu-ket-noi.html?tab=da-hen',
+  datThe(2, m.loiMoiIds.length, m.loiMoiIds.length === 1 ? '08_hop-thu-ket-noi.html?proposal=' + encodeURIComponent(m.loiMoiIds[0]) : '08_hop-thu-ket-noi.html?tab=cho-phan-hoi',
     'Mở phản hồi lời mời ở Hộp thư kết nối');
-  datThe(3, m.choXacNhanIds.length, m.choXacNhanIds.length === 1 ? '16_phong-dam-phan.html?phong=' + encodeURIComponent(m.choXacNhanIds[0]) + '#tien-trinh' : '09_khong-gian-dam-phan.html?trang-thai=cho-xac-nhan',
-    'Mở phòng đàm phán đang chờ bạn xác nhận');
-  datThe(4, soChoDuyet, '04_bai-toan-rd.html?tab=cho-duyet', 'Mở tab Chờ Admin duyệt ở Bài toán R&D');
+  datThe(3, soChoDuyet, '04_bai-toan-rd.html?tab=cho-duyet', 'Mở tab Chờ Admin duyệt ở Bài toán R&D');
 
   // ---------- Bài toán R&D của tôi ----------
   var CHIP = {
@@ -141,29 +133,6 @@
       nut('08_hop-thu-ket-noi.html?proposal=' + encodeURIComponent(p.id), LOP_NUT, 'Xem proposal') + '</div></article>';
   }).join('') : '<p class="p-space-md rounded-xl bg-surface-container-low font-body-sm text-body-sm text-text-muted">Không có proposal nào đang chờ phản hồi.</p>';
 
-  // ---------- Không gian đàm phán ----------
-  var CHIP_PHONG = {
-    'cho-xac-nhan': 'bg-status-warning/15 text-amber-900',
-    'cho-doi-tac': 'bg-brand-light-blue text-primary',
-    'dang-trao-doi': 'bg-secondary-fixed text-on-secondary-container',
-    'da-ky': 'bg-tertiary-fixed text-tertiary'
-  };
-  var THU_TU_PHONG = { 'cho-xac-nhan': 0, 'dang-trao-doi': 1, 'cho-doi-tac': 2, 'da-ky': 3 };
-  var dsPhong = phong.slice().sort(function (a, b) { return THU_TU_PHONG[a.trangThai] - THU_TU_PHONG[b.trangThai]; });
-  $('bl-tat-ca-phong').textContent = 'Tất cả (' + phong.length + ')';
-  $('bl-dam-phan').innerHTML = dsPhong.slice(0, 3).map(function (ph) {
-    var dangCho = D.BUOC_PHONG.filter(function (b) { return !D.buocXong(ph.buoc[b.id]); })[0];
-    var moTa = ph.trangThai === 'da-ky' ? 'Đã ký kết · ' + (ph.baiToan && ph.baiToan.duAn ? ph.baiToan.duAn.soHopDong : ph.p.baiToan) : (dangCho ? 'Bước hiện tại: ' + dangCho.ten : '');
-    return '<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-2">' +
-      '<div class="flex items-start justify-between gap-space-sm"><div class="flex flex-col min-w-0">' +
-      '<span class="font-title-md text-title-md text-brand-hero-dark font-semibold truncate">' + esc(ph.p.nhom) + '</span>' +
-      '<span class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2" title="' + esc(ph.baiToan ? ph.baiToan.tieuDe : '') + '">' + esc(ph.p.baiToan + ' · ' + moTa) + '</span></div>' +
-      '<span class="px-2 py-0.5 rounded-full ' + CHIP_PHONG[ph.trangThai] + ' font-label-sm text-label-sm shrink-0">' + esc(D.TRANG_THAI_PHONG[ph.trangThai].ten) + '</span></div>' +
-      '<div class="flex items-center justify-between gap-2">' +
-      (ph.chuaDoc ? '<a class="font-label-sm text-label-sm text-status-error hover:underline" href="16_phong-dam-phan.html?phong=' + encodeURIComponent(ph.id) + '#trao-doi">' + ph.chuaDoc + ' tin nhắn chưa đọc</a>' : '<span></span>') +
-      '<a class="font-label-md text-label-md text-primary hover:text-secondary flex items-center gap-0.5 font-semibold" href="16_phong-dam-phan.html?phong=' + encodeURIComponent(ph.id) + '">' +
-      '<span>Mở</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a></div></div>';
-  }).join('') || '<p class="font-body-sm text-body-sm text-text-muted">Chưa có phòng đàm phán.</p>';
   }
 
   // ---------- Bắt đầu: nạp dữ liệu rồi vẽ ----------

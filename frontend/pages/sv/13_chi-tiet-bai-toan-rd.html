@@ -244,10 +244,6 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[20px] text-[#001d35] shrink-0">corporate_fare</span>
 <span class="sidebar-text truncate">Bài toán DN &amp; R&amp;D</span>
 </a>
-<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="14_phong-dam-phan.html" title="Phòng đàm phán">
-<span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">forum</span>
-<span class="sidebar-text truncate">Phòng đàm phán</span>
-</a>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="10_hoc-bong-tai-tro.html" title="Học bổng &amp; Tài trợ">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">payments</span>
 <span class="sidebar-text truncate">Học bổng &amp; Tài trợ</span>
@@ -371,12 +367,19 @@ tailwind.config = {
 </div>
 <textarea class="w-full rounded border border-border-color bg-surface-bright p-3 text-body-sm text-text-main focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none" id="ut-thu" name="thu" rows="3" maxlength="1000" placeholder="Giới thiệu ngắn về bạn / nhóm và lý do muốn tham gia bài toán."></textarea>
 </div>
-<!-- 4. Tệp proposal -->
+<!-- 4. Hồ sơ đính kèm -->
+<div class="space-y-3">
 <div class="space-y-1">
-<label class="text-sm font-semibold text-text-main" for="ut-tep">Tệp proposal kỹ thuật (PDF, tối đa 10 MB) <span class="text-error">*</span></label>
+<label class="text-sm font-semibold text-text-main" for="ut-tep">Tệp proposal kỹ thuật (PDF, tối đa 5 MB) <span class="text-error">*</span></label>
 <input class="block w-full text-body-sm text-text-secondary file:mr-3 file:h-9 file:px-4 file:rounded file:border-0 file:bg-brand-light file:text-primary-container file:font-semibold hover:file:bg-primary-fixed cursor-pointer" id="ut-tep" name="tep" type="file" accept="application/pdf,.pdf">
-<p class="text-body-xs text-text-secondary">Chưa có kho tệp: chỉ ghi lại tên và dung lượng tệp, nội dung tệp không được tải lên.</p>
+</div>
+<div class="space-y-1">
+<label class="text-sm font-semibold text-text-main" for="ut-cv">CV đính kèm (PDF, chọn được nhiều tệp) <span class="text-error">*</span></label>
+<input class="block w-full text-body-sm text-text-secondary file:mr-3 file:h-9 file:px-4 file:rounded file:border-0 file:bg-brand-light file:text-primary-container file:font-semibold hover:file:bg-primary-fixed cursor-pointer" id="ut-cv" name="cv" type="file" multiple accept="application/pdf,.pdf">
+<p class="text-body-xs text-text-secondary">Nhóm: gửi <b>1 tệp PDF tổng hợp CV của cả nhóm</b> hoặc <b>CV của từng thành viên</b>. Cá nhân: 1 tệp CV. Tối đa 6 tệp (kể cả proposal), mỗi tệp ≤ 5 MB, tổng ≤ 20 MB.</p>
+<ul class="space-y-1 text-body-xs text-text-secondary" id="ut-ds-tep" aria-live="polite"></ul>
 <p class="hidden text-body-xs text-error" data-loi-cho="tep"></p>
+</div>
 </div>
 <!-- 5. Cam kết -->
 <div class="space-y-2 rounded-lg bg-surface-container-low border border-border-color p-3">
