@@ -40,7 +40,7 @@ backend/
 │   │   ├── 05-de-tai-cua-toi/         # de-tai.* – /api/student-projects
 │   │   ├── 06-quan-tri-nhom/          # don-gia-nhap.* (duyệt đơn xin vào nhóm), ho-so-nhom.* (tab Thông tin nhóm), anh-nhom.* (ảnh nhóm), loi-moi.* (lời mời), thanh-vien.*, tin-tuyen.*, thanh-tich-nhom.* (3 tab còn lại) – /api/student-teams, /api/student-invitations
 │   │   ├── 01-trang-chu/             # tim-kiem.* – /api/student-search (tìm gộp ở trang chủ SV)
-│   │   ├── 07-cho-ghep-nhom/          # ung-tuyen-lab.* – /api/lab-applications (R1, R2, R3); de-tai-lab.* – /api/lab-topics (tìm kiếm, lọc)
+│   │   ├── 07-cho-ghep-nhom/          # ung-tuyen-lab.* – /api/lab-applications (R1, R2, R3); de-tai-lab.* – /api/lab-topics (tìm kiếm, lọc); tin-tuyen-nhom.* – /api/team-recruitments (tin tuyển quân của nhóm, nộp đơn)
 │   │   ├── 08-co-van/                 # danh-ba-giang-vien.* – /api/advisors; yeu-cau-co-van.* – /api/advisor-requests
 │   │   ├── 09-13-bai-toan-rd/         # bai-toan-rd.* – /api/student-rd-problems
 │   │   └── 14-dam-phan/               # dam-phan-sv.* – /api/student-negotiations (phòng đàm phán phía SV / nhóm)
@@ -51,7 +51,7 @@ backend/
 │       ├── 05-dang-bai-toan/          # bai-toan.*, kiem-tra.js – /api/business-problems
 │       ├── 08-hop-thu-ket-noi/        # hop-thu.* – /api/business-inbox
 │       └── 09-16-dam-phan/            # dam-phan.* – /api/business-negotiations
-├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:student-search, test:advisors, test:hoc-bong, test:hoc-bong-dn, test:sv-dam-phan, test:admin, seed:dn-files
+├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:team-recruitments, test:student-search, test:advisors, test:hoc-bong, test:hoc-bong-dn, test:sv-dam-phan, test:admin, seed:dn-files
 ├── .env.example                   # mẫu biến môi trường (file .env thật không commit)
 └── package.json
 ```
@@ -118,6 +118,8 @@ npm start                # http://localhost:3000   (npm run dev: tự khởi đ�
 | `POST` | `/api/lab-applications` | SV (người đăng nhập; `AUTH_MODE=test` không kèm phiên thì dùng `TEST_STUDENT_ID`) ứng tuyển đề tài `{ "topicId": 9001 }`. 404 `TOPIC_NOT_FOUND`; 409 `TOPIC_CLOSED` (không `Open` hoặc quá hạn) / `ALREADY_APPLIED` / `TOPIC_FULL` |
 | `GET` | `/api/student-search?q=&faculty=&field=&limit=` | SV-01: tìm gộp tài nguyên `Published`, đề tài Lab, giảng viên, bài toán R&D công khai. `q` bắt buộc 2–100 ký tự (không phân biệt dấu, mọi từ phải khớp); `limit` 1–10 mỗi nhóm (mặc định 4); `faculty` không áp cho bài toán R&D. → `{ q, total, groups: { resources, topics, lecturers, businesses } }` (mỗi nhóm `{ total, items }`). 400 `INVALID_INPUT` |
 | `GET` | `/api/student-search/options` | SV-01: khoa và lĩnh vực cho hai ô lọc → `{ faculties, fields }` |
+| `GET` | `/api/team-recruitments?q=&limit=` | SV-07: tin tuyển quân đang nhận đơn của nhóm `Active` (`q` ≤ 100 ký tự, `limit` 1–24, mặc định 12). Kèm `isMyTeam`, `myApplication` của người xem. 400 `INVALID_INPUT` |
+| `POST` | `/api/team-recruitments/:recruitId/applications` | SV-07: nộp đơn vào tin. Body `{ message?, shareGpa? }` (thư ngỏ ≤ 1000 ký tự). 201; 404 `POST_NOT_FOUND`; 409 `POST_CLOSED` / `ALREADY_MEMBER` / `ALREADY_APPLIED` |
 | `GET` | `/api/lab-topics?q=&faculty=&field=&page=&pageSize=` | SV-07: đề tài Lab `Open` / `Filled` còn hạn. `q` ≤ 100 ký tự, tìm theo tên, mô tả, Lab, kỹ năng, GV, đối tác (không phân biệt dấu, mọi từ phải khớp); `faculty` = khoa của Lab (không có Lab thì khoa của GV); `pageSize` 1–24 (mặc định 6); trang vượt quá → trang cuối. → `{ total, page, pageSize, totalPages, items, filters, summary, faculties, fields }`; `fields` có số đề tài tính trước khi áp lĩnh vực; mỗi đề tài có `isFull`, `remaining`, `applied` (người xem đã ứng tuyển). 400 `INVALID_INPUT` |
 | `GET` | `/api/advisors?q=&faculty=&field=&accepting=1&sort=relevance\|hindex\|slots\|topics&page=&pageSize=` | SV-08 danh bạ GV (tài khoản đang hoạt động). Tìm không dấu theo tên, hướng nghiên cứu, Lab, lĩnh vực, kỹ năng; `accepting=1` chỉ GV `Open`; `pageSize` 1–24 (mặc định 9). Mỗi GV: `status` `Open` / `Full` / `Closed`, `usedSlots` (nhóm Active có cố vấn là GV + yêu cầu cá nhân `Accepted`), `remaining`, `openTopics`, `myPendingRequests`. 400 |
 | `GET` | `/api/advisors/:lecturerId` | Hồ sơ GV: thêm email trường, hướng nghiên cứu, 5 công bố mới nhất, lịch tiếp SV, đề tài đang mở. 404 `LECTURER_NOT_FOUND` |
@@ -220,7 +222,7 @@ Cài đặt tài khoản: `npm run test:tai-khoan` (máy chủ chạy `AUTH_MODE
 
 Admin duyệt: cần migration `021` và tài khoản Admin từ `seed_auth.sql`. Kiểm thử: `npm run test:admin` (`AUTH_MODE=session`, khởi động lại máy chủ trước; tạm đổi trạng thái hồ sơ DN 9511 rồi khôi phục, tự dọn bài toán `[TEST ADM]`).
 
-Phân quyền: `/api/student-*`, `/api/lab-applications`, `/api/lab-topics`, `/api/student-search`, `/api/advisors`, `/api/advisor-requests`, `/api/profile-visibility` chỉ cho vai trò `Student`, `/api/business-*` chỉ cho `Business`, `/api/admin/*` chỉ cho `Admin` (sai vai trò → 403 `FORBIDDEN_ROLE`; không có phiên và `AUTH_MODE=session` → 401 `UNAUTHENTICATED`). Kiểm thử API công khai: `npm run test:public` (chỉ đọc). Kiểm thử đăng nhập: `npm run test:auth` (cần migration 007 + `database/seed_auth.sql`; khởi động lại máy chủ trước mỗi lần).
+Phân quyền: `/api/student-*`, `/api/lab-applications`, `/api/lab-topics`, `/api/team-recruitments`, `/api/student-search`, `/api/advisors`, `/api/advisor-requests`, `/api/profile-visibility` chỉ cho vai trò `Student`, `/api/business-*` chỉ cho `Business`, `/api/admin/*` chỉ cho `Admin` (sai vai trò → 403 `FORBIDDEN_ROLE`; không có phiên và `AUTH_MODE=session` → 401 `UNAUTHENTICATED`). Kiểm thử API công khai: `npm run test:public` (chỉ đọc). Kiểm thử đăng nhập: `npm run test:auth` (cần migration 007 + `database/seed_auth.sql`; khởi động lại máy chủ trước mỗi lần).
 
 Kiểm thử API bài toán R&D phía SV (cần máy chủ đang chạy, đã chạy migration 006 + `database/seed_sv_rd.sql`): `npm run test:sv-rd` (tự dọn dữ liệu đã tạo).
 

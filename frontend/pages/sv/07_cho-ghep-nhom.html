@@ -248,7 +248,7 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[18px]">bookmark_add</span>
 <span class="">Đề tài đã lưu</span>
 </button>
-<button class="h-10 px-5 rounded-lg bg-[#1F4E78] text-white font-semibold text-xs hover:bg-[#163A59] transition-colors shadow-xs flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
+<button data-href="06_quan-tri-nhom-portfolio.html" title="Mở Quản trị nhóm, tab Tin tuyển quân (chỉ trưởng nhóm đăng được)" class="h-10 px-5 rounded-lg bg-[#1F4E78] text-white font-semibold text-xs hover:bg-[#163A59] transition-colors shadow-xs flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
 <span class="material-symbols-outlined text-[18px]">add_circle</span>
 <span class="">Đăng tin tuyển quân</span>
 </button>
@@ -263,8 +263,8 @@ tailwind.config = {
 <span class="min-w-0 text-xs font-semibold uppercase tracking-wider leading-5 text-slate-500">Nhóm đang tuyển</span>
 </div>
 <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-<span class="text-3xl font-semibold text-[#1A1A1A] tracking-tight">128</span>
-<span class="whitespace-nowrap text-xs text-slate-500 tabular-nums">
+<span id="team-open-count" class="text-3xl font-semibold text-[#1A1A1A] tracking-tight">128</span>
+<span id="team-open-note" class="whitespace-nowrap text-xs text-slate-500 tabular-nums">
                     +12% tuần này
                   </span>
 </div>
@@ -337,6 +337,15 @@ tailwind.config = {
 <button type="button" data-field="6" aria-pressed="false" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-[#1F4E78] hover:bg-[#E6F0F7] font-medium shrink-0 transition-colors cursor-pointer">An toàn thông tin</button>
 <button type="button" data-field="8" aria-pressed="false" class="px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-[#1F4E78] hover:bg-[#E6F0F7] font-medium shrink-0 transition-colors cursor-pointer">Xe tự hành &amp; Robotics</button>
 </div>
+</section>
+<!-- TIN TUYỂN QUÂN CỦA CÁC NHÓM: GET /api/team-recruitments, nộp đơn POST /api/team-recruitments/:id/applications -->
+<section id="team-recruit-section" class="space-y-4 hidden">
+<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+<h2 class="text-lg @2xl:text-xl font-semibold text-[#1A1A1A] tracking-tight">Nhóm đang tuyển thành viên</h2>
+<span id="team-recruit-count" class="text-xs text-slate-500" aria-live="polite"></span>
+</div>
+<p id="team-recruit-note" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs font-medium text-amber-800" role="status"></p>
+<div id="team-recruit-grid" class="grid grid-cols-1 @2xl:grid-cols-2 @5xl:grid-cols-3 gap-5"></div>
 </section>
 <!-- RECRUITMENT TEAM CARDS GRID -->
 <section class="space-y-6">
@@ -803,6 +812,7 @@ tailwind.config = {
 <!-- Bài thực hành: nút "Ứng tuyển ngay" (data-topic-id) gọi POST /api/lab-applications -->
 <!-- Tìm kiếm, lọc, phân trang đề tài: GET /api/lab-topics -->
 <script src="../../assets/js/cho-ghep-nhom.js"></script>
+<script src="../../assets/js/tin-tuyen-cho-ghep.js"></script>
 <script src="../../assets/js/lab-application.js"></script>
 </body>
 </html>

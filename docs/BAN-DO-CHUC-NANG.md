@@ -210,6 +210,15 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: backend/scripts/test-lab-topics-api.js; backend/tests/unit/de-tai-lab.test.js
 - Quy tắc: CLAUDE.md mục 5 (`GET /api/lab-topics`), mục 9 (SV-07)
 
+## SV-07 Tin tuyển quân của nhóm (chợ ghép nhóm)
+
+- Trang: frontend/pages/sv/07_cho-ghep-nhom.html (mục "Nhóm đang tuyển thành viên", nút "Đăng tin tuyển quân" chuyển sang SV-06)
+- JS: frontend/assets/js/tin-tuyen-cho-ghep.js
+- Backend: backend/src/sv/07-cho-ghep-nhom/tin-tuyen-nhom.routes.js, tin-tuyen-nhom.service.js (dùng lại postState của sv/06-quan-tri-nhom/don-gia-nhap.service.js)
+- Bảng: team_recruitment, recruitment_skill, recruitment_application, student_team, team_member, field, skill
+- Test: backend/scripts/test-team-recruitments-api.js (26 ca)
+- Quy tắc: CLAUDE.md mục 3 "Nộp đơn vào tin tuyển quân của nhóm"; đơn do Leader duyệt ở "SV-06 Đơn xin gia nhập nhóm"
+
 ## SV-07 Ứng tuyển đề tài Lab
 
 - Trang: frontend/pages/sv/07_cho-ghep-nhom.html
