@@ -20,7 +20,7 @@ function check({ data, error }) {
 export const taoMaChuongTrinh = (nam = homNayVN().slice(0, 4)) =>
   `HB-${nam}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
 
-const dto = (r, soDon = {}) => ({
+const dto = (r, soDon = {}, lyDoTuChoi = null) => ({
   id: r.program_id,
   code: r.program_code,
   type: r.program_type,
@@ -48,6 +48,7 @@ const dto = (r, soDon = {}) => ({
   status: r.status,
   visible: r.status === 'Open' && soNgayCon(r.deadline) >= 0,
   createdAt: r.created_at,
+  rejectReason: r.status === 'Rejected' ? lyDoTuChoi : null,
   applications: { total: soDon.total ?? 0, pending: soDon.pending ?? 0, awarded: soDon.awarded ?? 0 },
 });
 
@@ -77,7 +78,13 @@ export async function listPrograms(businessId) {
   const rows = check(await supabase.from('scholarship_program').select(CHON)
     .eq('provider_business_id', businessId).order('created_at', { ascending: false }));
   const dem = await demDon(rows.map((r) => r.program_id));
-  return rows.map((r) => dto(r, dem[r.program_id]));
+  const bi = rows.filter((r) => r.status === 'Rejected').map((r) => r.program_id);
+  const lyDo = {};
+  if (bi.length) {
+    const log = check(await supabase.from('moderation_log').select('target_id, reason').eq('target_table', 'scholarship_program').eq('action_taken', 'Rejected').in('target_id', bi).order('log_id', { ascending: true }));
+    for (const l of log) lyDo[l.target_id] = l.reason; // dòng sau ghi đè dòng trước: lấy lần từ chối gần nhất
+  }
+  return rows.map((r) => dto(r, dem[r.program_id], lyDo[r.program_id]));
 }
 
 async function layCuaDn(businessId, programId) {
@@ -85,6 +92,15 @@ async function layCuaDn(businessId, programId) {
     .eq('program_id', programId).eq('provider_business_id', businessId).maybeSingle());
   if (!r) throw new AppError(404, 'PROGRAM_NOT_FOUND', 'Không tìm thấy chương trình của doanh nghiệp.');
   return r;
+}
+
+// Chỉ doanh nghiệp đã được Admin xác minh mới đăng (gửi duyệt) được chương trình; bản nháp thì ai cũng lưu được.
+async function canXacMinh(businessId) {
+  const dn = check(await supabase.from('business_profile').select('verified_status').eq('business_id', businessId).maybeSingle());
+  if (!dn) throw new AppError(404, 'BUSINESS_NOT_FOUND', 'Không tìm thấy hồ sơ doanh nghiệp.');
+  if (dn.verified_status !== 'Verified') {
+    throw new AppError(403, 'BUSINESS_NOT_VERIFIED', 'Chỉ doanh nghiệp đã được quản trị viên xác minh mới đăng được chương trình. Bạn vẫn lưu được bản nháp.');
+  }
 }
 
 async function kiemTraDanhMuc({ fieldId, facultyIds }) {
@@ -115,6 +131,7 @@ async function ghiKhoa(programId, facultyIds) {
 export async function createProgram(businessId, v) {
   if (v.status === 'Closed') throw new AppError(400, 'INVALID_INPUT', 'Chương trình mới chỉ là nháp hoặc đăng ngay.');
   if (v.status === 'Open' && v.deadline < homNayVN()) throw new AppError(400, 'INVALID_INPUT', 'Hạn nộp phải từ hôm nay trở đi.');
+  if (v.status === 'Open') await canXacMinh(businessId);
   await kiemTraDanhMuc(v);
   const dn = check(await supabase.from('business_profile').select('company_name').eq('business_id', businessId).maybeSingle());
   if (!dn) throw new AppError(404, 'BUSINESS_NOT_FOUND', 'Không tìm thấy hồ sơ doanh nghiệp.');
@@ -122,7 +139,7 @@ export async function createProgram(businessId, v) {
   for (let lan = 0; lan < 5 && !moi; lan++) { // mã ngẫu nhiên, trùng thì thử lại
     const { data, error } = await supabase.from('scholarship_program').insert({
       ...cot(v), program_code: taoMaChuongTrinh(), provider_type: 'Business', provider_business_id: businessId,
-      provider_name: dn.company_name, status: v.status,
+      provider_name: dn.company_name, status: v.status === 'Open' ? 'Pending_Approval' : v.status,
     }).select('program_id').single();
     if (error?.code === '23505') continue;
     if (error) throw error;
@@ -155,8 +172,11 @@ export async function updateProgram(businessId, programId, v) {
     if (v.status === 'Draft') throw new AppError(409, 'HAS_APPLICATIONS', 'Chương trình đã có đơn ứng tuyển, không chuyển về nháp được.');
   }
   if (v.slots != null && v.slots < dem.awarded) throw new AppError(409, 'SLOTS_BELOW_AWARDED', `Đã trao ${dem.awarded} suất, số suất không thể thấp hơn.`);
+  if (v.status === 'Open') await canXacMinh(businessId);
   await kiemTraDanhMuc(v);
-  check(await supabase.from('scholarship_program').update({ ...cot(v), status: v.status }).eq('program_id', programId));
+  // Gửi / sửa chương trình đã đăng thì quay về chờ Admin duyệt (giống bài toán R&D); đã đóng thì giữ đóng
+  const trangThaiMoi = v.status === 'Open' ? 'Pending_Approval' : v.status;
+  check(await supabase.from('scholarship_program').update({ ...cot(v), status: trangThaiMoi, ...(trangThaiMoi === 'Pending_Approval' ? { reviewed_at: null } : {}) }).eq('program_id', programId));
   await ghiKhoa(programId, v.facultyIds);
   return dto(await layCuaDn(businessId, programId), (await demDon([programId]))[programId]);
 }
@@ -165,6 +185,7 @@ export async function setStatus(businessId, programId, moi) { // Open | Closed
   const cu = await layCuaDn(businessId, programId);
   if (cu.status === moi) throw new AppError(409, 'INVALID_STATE', moi === 'Closed' ? 'Chương trình đã đóng.' : 'Chương trình đang mở.');
   if (cu.status === 'Draft') throw new AppError(409, 'INVALID_STATE', 'Chương trình nháp: hãy sửa rồi đăng, không đóng / mở lại.');
+  if (cu.status === 'Pending_Approval' || cu.status === 'Rejected') throw new AppError(409, 'INVALID_STATE', cu.status === 'Rejected' ? 'Chương trình bị từ chối: hãy sửa rồi gửi duyệt lại.' : 'Chương trình đang chờ quản trị viên duyệt.');
   if (moi === 'Open' && cu.deadline < homNayVN()) throw new AppError(409, 'DEADLINE_PASSED', 'Hạn nộp đã qua, hãy sửa hạn nộp rồi mở lại.');
   check(await supabase.from('scholarship_program').update({ status: moi }).eq('program_id', programId));
   return dto(await layCuaDn(businessId, programId), (await demDon([programId]))[programId]);
@@ -174,7 +195,7 @@ export async function deleteProgram(businessId, programId) {
   const cu = await layCuaDn(businessId, programId);
   const co = check(await supabase.from('scholarship_application').select('application_id').eq('program_id', programId).limit(1));
   if (co.length) throw new AppError(409, 'HAS_APPLICATIONS', 'Chương trình đã có đơn ứng tuyển, chỉ đóng được, không xóa.');
-  if (cu.status !== 'Draft') throw new AppError(409, 'INVALID_STATE', 'Chỉ xóa được chương trình nháp. Chương trình đã đăng thì đóng lại.');
+  if (cu.status !== 'Draft' && cu.status !== 'Rejected') throw new AppError(409, 'INVALID_STATE', 'Chỉ xóa được chương trình nháp hoặc bị từ chối. Chương trình đã đăng thì đóng lại.');
   check(await supabase.from('scholarship_program').delete().eq('program_id', programId)); // khoa được nhận xóa theo (ON DELETE CASCADE)
 }
 

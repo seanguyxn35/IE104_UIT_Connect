@@ -147,7 +147,7 @@ export async function listPrograms(studentId) {
 
 async function layTheoMa(code) {
   const r = check(await supabase.from('scholarship_program').select(CHON_CHUONG_TRINH).eq('program_code', code).maybeSingle());
-  if (!r || r.status === 'Draft') throw new AppError(404, 'PROGRAM_NOT_FOUND', 'Không tìm thấy chương trình.');
+  if (!r || ['Draft', 'Pending_Approval', 'Rejected'].includes(r.status)) throw new AppError(404, 'PROGRAM_NOT_FOUND', 'Không tìm thấy chương trình.');
   return r;
 }
 

@@ -16,6 +16,8 @@ async function goi(method, duong, { body, cookie } = {}) {
   return { status: res.status, data: await res.json().catch(() => ({})), cookie: (res.headers.get('set-cookie') || '').split(';')[0] };
 }
 const dangNhap = async (email, portal) => (await goi('POST', '/api/auth/login', { body: { email, password: 'MatKhau@123', portal } })).cookie;
+// Chương trình DN đăng phải qua Admin duyệt (migration 022): thử nghiệm gọi thẳng hàm duyệt của CSDL, như Admin 9001 bấm "Duyệt"
+const duyet = async (id) => { const { data, error } = await supabase.rpc('admin_duyet_hoc_bong', { p_admin_id: 9001, p_program_id: id, p_decision: 'Approved', p_reason: null }); if (error) throw error; return data; };
 const ok = ({ data, error }) => { if (error) throw error; return data; };
 const ngay = (n) => new Date(Date.now() + n * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
 
@@ -73,7 +75,10 @@ async function chay() {
     kiem('Nháp: SV mở bằng mã → 404', (await goi('GET', `/api/student-scholarships/${A.code}`, { cookie: sv1 })).status === 404);
     kiem('Nháp: SV nộp đơn → 404', (await goi('POST', `/api/student-scholarships/${A.code}/applications`, { cookie: sv1, body: { shareScores: true } })).status === 404);
     r = await goi('PUT', `${B}/${A.id}`, { cookie: dn, body: mau({ title: `${TT} Học bổng A`, minGpa: 5, minStudyYear: 1, maxStudyYear: 4, facultyIds: [khoa1], fieldId: 1 }) });
-    kiem('Đăng (PUT status Open) → 200, SV thấy được', r.status === 200 && r.data.visible && r.data.requirements.facultyIds.length === 1, r.data);
+    kiem('Đăng (PUT status Open) → 200, chờ Admin duyệt nên SV chưa thấy', r.status === 200 && r.data.status === 'Pending_Approval' && !r.data.visible && r.data.requirements.facultyIds.length === 1, r.data);
+    kiem('Chờ duyệt: SV chưa thấy trong danh sách và mở bằng mã → 404', !(await goi('GET', '/api/student-scholarships', { cookie: sv1 })).data.programs.some((p) => p.code === A.code) && (await goi('GET', `/api/student-scholarships/${A.code}`, { cookie: sv1 })).status === 404);
+    kiem('Chờ duyệt: Đóng / Mở lại → 409 INVALID_STATE', (await goi('POST', `${B}/${A.id}/close`, { cookie: dn })).status === 409 && (await goi('POST', `${B}/${A.id}/reopen`, { cookie: dn })).status === 409);
+    kiem('Admin duyệt → Open', (await duyet(A.id)).status === 'Open');
     r = await goi('GET', `/api/student-scholarships/${A.code}`, { cookie: sv1 });
     kiem('SV thấy đúng nhà tài trợ V-Tech và yêu cầu GPA ≥ 5', r.status === 200 && r.data.provider.name === 'V-Tech Global' && r.data.requirements.minGpa === 5, r.data.provider);
     kiem('Công khai /api/public/scholarships có chương trình mới', (await goi('GET', '/api/public/scholarships')).data.programs.some((p) => p.code === A.code));
@@ -95,6 +100,8 @@ async function chay() {
     kiem('Đổi điều kiện GPA → 409', (await goi('PUT', `${B}/${A.id}`, { cookie: dn, body: mau({ title: `${TT} Học bổng A`, minGpa: 9, minStudyYear: 1, maxStudyYear: 4, facultyIds: [khoa1], fieldId: 1 }) })).status === 409);
     kiem('Chuyển về nháp → 409', (await goi('PUT', `${B}/${A.id}`, { cookie: dn, body: mau({ title: `${TT} Học bổng A`, status: 'Draft', minGpa: 5, minStudyYear: 1, maxStudyYear: 4, facultyIds: [khoa1], fieldId: 1 }) })).status === 409);
     kiem('Gia hạn hạn nộp và sửa mô tả vẫn được → 200', (await goi('PUT', `${B}/${A.id}`, { cookie: dn, body: mau({ title: `${TT} Học bổng A`, description: 'Mô tả đã cập nhật sau khi có đơn ứng tuyển.', deadline: ngay(40), minGpa: 5, minStudyYear: 1, maxStudyYear: 4, facultyIds: [khoa1], fieldId: 1 }) })).status === 200);
+    kiem('Sửa chương trình đã đăng → quay về chờ duyệt (Pending_Approval)', ok(await supabase.from('scholarship_program').select('status').eq('program_id', A.id).single()).status === 'Pending_Approval');
+    await duyet(A.id);
     kiem('Xóa chương trình đã có đơn → 409 HAS_APPLICATIONS', (await goi('DELETE', `${B}/${A.id}`, { cookie: dn })).data.code === 'HAS_APPLICATIONS');
 
     console.log('\n6. Xử lý đơn (slots = 1)');
@@ -138,6 +145,7 @@ async function chay() {
     console.log('\n8. Quỹ đề tài');
     r = await tao({ type: 'Research_Fund', title: `${TT} Quỹ đề tài`, amountUnit: 'Max_Per_Project', amount: 80000000 });
     kiem('Tạo quỹ đề tài → 201', r.status === 201 && r.data.type === 'Research_Fund');
+    await duyet(r.data.id);
     kiem('SV nộp quỹ thiếu tên đề tài → 400; có tên → 201', (await nop(sv1, r.data.code, { shareScores: false })).status === 400
       && (await nop(sv1, r.data.code, { shareScores: false, proposalTitle: 'Nhận dạng chữ viết tay tiếng Việt' })).status === 201);
     const xem = (await goi('GET', `${B}/${r.data.id}/applications`, { cookie: dn })).data.applications[0];

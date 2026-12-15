@@ -14,6 +14,7 @@
     "test:hoc-bong": "node --env-file=.env scripts/test-hoc-bong-api.js",
     "test:hoc-bong-dn": "node --env-file=.env scripts/test-hoc-bong-dn-api.js",
     "test:admin": "node --env-file=.env scripts/test-admin-api.js",
+    "test:tai-khoan": "node --env-file=.env scripts/test-tai-khoan-api.js",
     "test:public": "node --env-file=.env scripts/test-public-api.js",
     "test:team-join": "node --env-file=.env scripts/test-team-join-api.js",
     "test:team-profile": "node --env-file=.env scripts/test-team-profile-api.js",

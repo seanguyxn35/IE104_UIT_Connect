@@ -29,6 +29,13 @@ async function donBaiToan() {
   ok(await supabase.from('moderation_log').delete().eq('target_table', 'business_problem').in('target_id', ids));
   ok(await supabase.from('business_problem').delete().in('problem_id', ids));
 }
+async function donHocBong() {
+  const ids = ok(await supabase.from('scholarship_program').select('program_id').like('title', `${TT}%`)).map((p) => p.program_id);
+  if (!ids.length) return;
+  ok(await supabase.from('moderation_log').delete().eq('target_table', 'scholarship_program').in('target_id', ids));
+  ok(await supabase.from('scholarship_application').delete().in('program_id', ids));
+  ok(await supabase.from('scholarship_program').delete().in('program_id', ids));
+}
 async function taoBai(ten, status = 'Pending_Approval') {
   return ok(await supabase.from('business_problem').insert({ business_id: 9501, title: `${TT} ${ten}`, requirement: '<p>Yêu cầu <b>thử</b></p>', problem_type: 'Open_Call', status }).select('problem_id').single()).problem_id;
 }
@@ -36,6 +43,7 @@ async function taoBai(ten, status = 'Pending_Approval') {
 async function chay() {
   console.log(`Máy chủ: ${BASE}\n`);
   await donBaiToan();
+  await donHocBong();
   const goc = ok(await supabase.from('business_profile').select('company_name,license_file_url,verified_status,verification_submitted_at,reviewed_at,website,industry,address,description').eq('business_id', 9511).single());
   const ad = await dangNhap('admin.uitconnect@uit.edu.vn', 'uit');
   const dn = await dangNhap('test.dn@vtech-global.example', 'business');
@@ -153,7 +161,67 @@ async function chay() {
     kiem('Nhật ký có Rejected rồi Approved cho 9511', nk.some((x) => x.action_taken === 'Rejected') && nk.some((x) => x.action_taken === 'Approved'), nk);
     r = await goi('GET', BP, { cookie: dn2 });
     kiem('DN thấy Verified và bị khóa tên', r.data.verifiedStatus === 'Verified' && r.data.locked.companyName === true, r.data);
+
+    console.log('\n6. Học bổng & tài trợ: chỉ DN đã xác minh đăng, Admin duyệt');
+    const HB = '/api/business-scholarships', AH = '/api/admin/scholarships';
+    const han = new Date(Date.now() + 20 * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
+    const mau = (o = {}) => ({ type: 'Scholarship', title: `${TT} Học bổng`, description: 'Học bổng dùng để kiểm thử luồng Admin duyệt, sẽ bị xóa sau khi chạy xong.', amount: 5000000, amountUnit: 'Per_Slot', slots: 1, deadline: han, status: 'Open', benefits: [], facultyIds: [], ...o });
+    for (const u of [AH, AH + '/1']) {
+      kiem(`${u}: chưa đăng nhập → 401, DN → 403, SV → 403`, (await goi('GET', u)).status === 401 && (await goi('GET', u, { cookie: dn })).status === 403 && (await goi('GET', u, { cookie: sv })).status === 403);
+    }
+    kiem('POST decision: DN → 403', (await goi('POST', AH + '/1/decision', { cookie: dn, body: { decision: 'Approved' } })).status === 403);
+    // DN chưa xác minh (9511 tạm đặt Pending): đăng → 403, nháp vẫn được
+    ok(await supabase.from('business_profile').update({ verified_status: 'Pending' }).eq('business_id', 9511));
+    r = await goi('POST', HB, { cookie: dn2, body: mau() });
+    kiem('DN chưa xác minh đăng chương trình → 403 BUSINESS_NOT_VERIFIED', r.status === 403 && r.data.code === 'BUSINESS_NOT_VERIFIED', r.data);
+    r = await goi('POST', HB, { cookie: dn2, body: mau({ status: 'Draft', title: `${TT} Nháp chưa xác minh` }) });
+    kiem('DN chưa xác minh vẫn lưu được bản nháp → 201 Draft', r.status === 201 && r.data.status === 'Draft', r.data);
+    const nhapId = r.data.id;
+    kiem('DN chưa xác minh gửi nháp đi (PUT Open) → 403', (await goi('PUT', `${HB}/${nhapId}`, { cookie: dn2, body: mau({ title: `${TT} Nháp chưa xác minh` }) })).status === 403);
+    kiem('Bản nháp không hiện ở hàng chờ của Admin', !(await goi('GET', AH + '?q=' + encodeURIComponent(TT), { cookie: ad })).data.programs.some((p) => p.id === nhapId));
+    kiem('Admin mở bản nháp → 404', (await goi('GET', AH + '/' + nhapId, { cookie: ad })).status === 404);
+    ok(await supabase.from('business_profile').update({ verified_status: 'Verified' }).eq('business_id', 9511));
+    // DN đã xác minh đăng → chờ duyệt
+    r = await goi('POST', HB, { cookie: dn, body: mau({ title: `${TT} Học bổng chờ duyệt` }) });
+    kiem('DN đã xác minh đăng → 201, status Pending_Approval, SV chưa thấy', r.status === 201 && r.data.status === 'Pending_Approval' && r.data.visible === false, r.data);
+    const hb = r.data;
+    kiem('SV chưa thấy trong danh sách, mở bằng mã → 404', !(await goi('GET', '/api/student-scholarships', { cookie: sv })).data.programs.some((p) => p.code === hb.code) && (await goi('GET', '/api/student-scholarships/' + hb.code, { cookie: sv })).status === 404);
+    kiem('Công khai /api/public/scholarships chưa có', !(await goi('GET', '/api/public/scholarships')).data.programs.some((p) => p.code === hb.code));
+    r = await goi('GET', AH + '?status=Pending_Approval&q=' + encodeURIComponent(TT), { cookie: ad });
+    kiem('Admin thấy trong hàng chờ', r.status === 200 && r.data.programs.some((p) => p.id === hb.id), r.data.programs?.length);
+    kiem('Lọc trạng thái sai → 400', (await goi('GET', AH + '?status=Draft', { cookie: ad })).status === 400);
+    r = await goi('GET', AH + '/' + hb.id, { cookie: ad });
+    kiem('Chi tiết trả đủ nội dung và nhà tài trợ', r.status === 200 && r.data.description && r.data.business?.name, r.data);
+    kiem('Chi tiết không tồn tại → 404, mã sai → 400', (await goi('GET', AH + '/99999999', { cookie: ad })).status === 404 && (await goi('GET', AH + '/abc', { cookie: ad })).status === 400);
+    const qh = (id, body) => goi('POST', `${AH}/${id}/decision`, { cookie: ad, body });
+    kiem('Từ chối thiếu lý do / lý do ngắn → 400', (await qh(hb.id, { decision: 'Rejected' })).status === 400 && (await qh(hb.id, { decision: 'Rejected', reason: 'ngắn' })).status === 400);
+    kiem('Quyết định sai → 400; không tồn tại → 404', (await qh(hb.id, { decision: 'X' })).status === 400 && (await qh(99999999, { decision: 'Approved' })).status === 404);
+    r = await qh(hb.id, { decision: 'Rejected', reason: 'Mức hỗ trợ và điều kiện xét chưa rõ ràng.' });
+    kiem('Từ chối → 200 Rejected', r.status === 200 && r.data.status === 'Rejected', r.data);
+    kiem('Từ chối rồi duyệt tiếp → 409', (await qh(hb.id, { decision: 'Approved' })).status === 409);
+    r = await goi('GET', HB, { cookie: dn });
+    kiem('DN thấy Rejected kèm lý do', r.data.programs.find((p) => p.id === hb.id)?.status === 'Rejected' && /chưa rõ ràng/.test(r.data.programs.find((p) => p.id === hb.id)?.rejectReason || ''), r.data.programs?.find((p) => p.id === hb.id));
+    kiem('Bị từ chối: Đóng / Mở lại → 409', (await goi('POST', `${HB}/${hb.id}/close`, { cookie: dn })).status === 409 && (await goi('POST', `${HB}/${hb.id}/reopen`, { cookie: dn })).status === 409);
+    r = await goi('PUT', `${HB}/${hb.id}`, { cookie: dn, body: mau({ title: `${TT} Học bổng chờ duyệt`, description: 'Đã sửa theo góp ý: mô tả rõ hơn mức hỗ trợ và điều kiện xét.' }) });
+    kiem('DN sửa rồi gửi lại → 200, về Pending_Approval', r.status === 200 && r.data.status === 'Pending_Approval', r.data);
+    const song2 = await Promise.all([qh(hb.id, { decision: 'Approved' }), qh(hb.id, { decision: 'Rejected', reason: 'Từ chối đồng thời để thử.' })]);
+    kiem('Hai quyết định đồng thời: đúng một cái thành công', song2.filter((x) => x.status === 200).length === 1 && song2.filter((x) => x.status === 409).length === 1, song2.map((x) => x.status));
+    const cuoi = ok(await supabase.from('scholarship_program').select('status,reviewed_at').eq('program_id', hb.id).single());
+    kiem('CSDL: đã có reviewed_at', !!cuoi.reviewed_at && ['Open', 'Rejected'].includes(cuoi.status), cuoi);
+    if (cuoi.status === 'Rejected') { await goi('PUT', `${HB}/${hb.id}`, { cookie: dn, body: mau({ title: `${TT} Học bổng chờ duyệt` }) }); await qh(hb.id, { decision: 'Approved' }); }
+    kiem('Sau duyệt: SV thấy trong danh sách; công khai có', (await goi('GET', '/api/student-scholarships', { cookie: sv })).data.programs.some((p) => p.code === hb.code) && (await goi('GET', '/api/public/scholarships')).data.programs.some((p) => p.code === hb.code));
+    r = await goi('GET', '/api/admin/overview', { cookie: ad });
+    kiem('overview có số liệu học bổng', typeof r.data.scholarships?.pending === 'number', r.data);
+    r = await goi('GET', '/api/admin/moderation-log', { cookie: ad });
+    kiem('Nhật ký có quyết định về học bổng, kèm tên', r.data.entries.some((x) => x.target === 'scholarship_program' && String(x.targetName ?? '').includes(TT)), r.data.entries.slice(0, 3));
+    kiem('DN nhận thông báo duyệt học bổng', ok(await supabase.from('notification').select('notification_id').eq('account_id', 9501).like('content', `${TT}%`)).length >= 2);
+    ok(await supabase.from('notification').delete().eq('account_id', 9501).like('content', `${TT}%`));
+    // xóa chương trình bị từ chối
+    r = await goi('POST', HB, { cookie: dn, body: mau({ title: `${TT} Sẽ bị từ chối rồi xóa` }) });
+    await qh(r.data.id, { decision: 'Rejected', reason: 'Không phù hợp để thử xóa chương trình.' });
+    kiem('Xóa chương trình bị từ chối → 204', (await goi('DELETE', `${HB}/${r.data.id}`, { cookie: dn })).status === 204);
   } finally {
+    await donHocBong();
     await donBaiToan();
     ok(await supabase.from('moderation_log').delete().eq('target_table', 'business_profile').eq('target_id', 9511));
     ok(await supabase.from('notification').delete().eq('account_id', 9511).in('title', ['Hồ sơ doanh nghiệp đã được xác minh', 'Hồ sơ doanh nghiệp bị từ chối']));

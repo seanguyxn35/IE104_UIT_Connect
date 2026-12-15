@@ -251,6 +251,39 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: chưa có
 - Quy tắc: CLAUDE.md mục 5 (DN-01)
 
+## SV-11 / DN-12 Cài đặt tài khoản
+
+- Trang: frontend/pages/sv/11_cai-dat-tai-khoan.html, dn/12_cai-dat-tai-khoan.html (nội dung do JS nối API)
+- JS: frontend/assets/js/tai-khoan.js
+- Backend: backend/src/auth/tai-khoan.routes.js, tai-khoan.service.js (/api/account; dùng lại băm scrypt của auth.service.js)
+- Bảng: account (password_hash), login_session, notification_setting; hàm gui_thong_bao (migration 023: thông báo của Admin tôn trọng công tắc)
+- Test: backend/scripts/test-tai-khoan-api.js (npm run test:tai-khoan)
+- Quy tắc: đổi mật khẩu phải nhập đúng mật khẩu hiện tại, mới ≥ 8 ký tự có chữ hoa, thường, số, ký tự đặc biệt; đổi xong đăng xuất thiết bị khác. Công tắc thông báo theo 4 loại (DN không có Nhóm). Chưa có: màn đọc thông báo (chuông), đổi email, đổi ảnh đại diện ở màn này
+
+---
+
+## DN-02 / DN-03 Hồ sơ doanh nghiệp và giấy tờ xác minh
+
+- Trang: frontend/pages/dn/02_ho-so-doanh-nghiep.html, 03_ho-so-giay-to-xac-minh.html (nội dung do JS dựng); dn/01, 06, 07 đọc trạng thái xác minh thật
+- JS: frontend/assets/js/dn-ho-so.js, dn-xac-minh-trang-thai.js
+- Backend: backend/src/dn/02-03-ho-so-doanh-nghiep/ho-so.routes.js, ho-so.service.js (dùng lại bucket evidence của SV-04)
+- Bảng: business_profile (verification_submitted_at, reviewed_at: migration 021), bucket evidence thư mục business-<id>/
+- Test: backend/scripts/test-admin-api.js (npm run test:admin, phần 4 và 5)
+- Quy tắc: DN tự sửa thông tin; trạng thái xác minh chỉ Admin đổi; đã Verified thì khóa tên và giấy phép; tải giấy phép thì về Pending. Chưa có: logo, "Lĩnh vực quan tâm hợp tác" (chưa có bảng)
+
+---
+
+## ADM-01..04 Admin duyệt
+
+- Trang: frontend/pages/admin/01_tong-quan.html, 02_duyet-bai-toan.html, 03_duyet-doanh-nghiep.html, 04_nhat-ky-duyet.html
+- JS: frontend/assets/js/admin-chung.js, admin-tong-quan.js, admin-duyet-bai-toan.js, admin-duyet-doanh-nghiep.js, admin-nhat-ky.js
+- Backend: backend/src/admin/01-tong-quan, 02-duyet-bai-toan, 03-duyet-doanh-nghiep, 04-nhat-ky-duyet (chỉ vai trò Admin)
+- Bảng: business_problem (reviewed_at), business_profile, moderation_log, notification; hàm admin_duyet_bai_toan, admin_duyet_doanh_nghiep (migration 021)
+- Test: backend/scripts/test-admin-api.js (npm run test:admin)
+- Quy tắc: bài Pending_Approval → Open / Rejected; hồ sơ Pending → Verified / Rejected, duyệt cần có giấy phép; từ chối cần lý do 10–500 ký tự; mọi quyết định ghi moderation_log và báo cho DN. Chưa làm: duyệt tin tuyển dụng, tài nguyên bị báo cáo, học bổng, quản lý tài khoản Admin
+
+---
+
 ## DN-04 / 15 Danh sách và chi tiết bài toán
 
 - Trang: frontend/pages/dn/04_bai-toan-rd.html, 15_chi-tiet-bai-toan.html
@@ -321,7 +354,7 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 ## Màn mới có giao diện (chưa gọi API)
 
 - Đăng ký: auth 03–06 (SV/GV), auth 09–13 (DN)
-- SV: 01, 02, 03, 11, 12
+- SV: 01, 02, 03, 12
 - GV: toàn bộ 01–15
-- DN: 02, 03, 06, 07, 10, 11, 12, 13, 14
-- Admin: chưa có màn hình
+- DN: 06, 07, 11, 13, 14
+- Admin: chưa có duyệt tin tuyển dụng, tài nguyên bị báo cáo, học bổng

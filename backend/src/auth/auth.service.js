@@ -65,7 +65,7 @@ export async function bamMatKhau(matKhau) {
   return ['scrypt', THAM_SO.N, THAM_SO.r, THAM_SO.p, salt.toString('base64'), h.toString('base64')].join('$');
 }
 
-async function dungMatKhau(matKhau, daLuu) {
+export async function dungMatKhau(matKhau, daLuu) {
   const p = String(daLuu ?? '').split('$');
   if (p.length !== 6 || p[0] !== 'scrypt') return false;
   const goc = Buffer.from(p[5], 'base64');
@@ -86,7 +86,7 @@ export function matKhauDuManh(mk) {
     /[a-z]/.test(mk) && /[A-Z]/.test(mk) && /\d/.test(mk) && /[^A-Za-z0-9]/.test(mk);
 }
 
-const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
+export const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const taoToken = () => crypto.randomBytes(32).toString('base64url');
 
 // ---------- Chờ sau khi nhập sai (trong bộ nhớ máy chủ; khởi động lại thì xóa) ----------

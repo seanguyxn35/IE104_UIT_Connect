@@ -3,8 +3,8 @@
   'use strict';
   var A = window.Admin, $ = function (id) { return document.getElementById(id); };
   var HANH_DONG = { Approved: ['Duyệt', 'text-emerald-700'], Rejected: ['Từ chối', 'text-red-700'], Hidden: ['Ẩn', 'text-slate-700'], Banned: ['Khóa', 'text-red-700'] };
-  var DOI_TUONG = { business_problem: 'Bài toán R&D', business_profile: 'Doanh nghiệp' };
-  var LIEN_KET = { business_problem: '02_duyet-bai-toan.html?id=', business_profile: '03_duyet-doanh-nghiep.html?id=' };
+  var DOI_TUONG = { business_problem: 'Bài toán R&D', business_profile: 'Doanh nghiệp', scholarship_program: 'Học bổng & tài trợ' };
+  var LIEN_KET = { business_problem: '02_duyet-bai-toan.html?id=', business_profile: '03_duyet-doanh-nghiep.html?id=', scholarship_program: '05_duyet-hoc-bong.html?id=' };
   A.goi('/api/admin/moderation-log').then(function (d) {
     $('ad-dem').textContent = d.entries.length >= d.limit ? d.limit + ' quyết định mới nhất' : d.entries.length + ' quyết định';
     $('ad-ds').innerHTML = d.entries.length ? d.entries.map(function (l) {

@@ -38,7 +38,8 @@
     c.push(r.faculties.length ? r.faculties.map(function (k) { return k.replace(/^Khoa /, ''); }).join(', ') : 'Mọi khoa');
     return c;
   }
-  function nhom(ct) { return ct.status === 'Draft' ? 'nhap' : ct.visible ? 'dang-mo' : 'dong'; }
+  function nhom(ct) { return ['Draft', 'Pending_Approval', 'Rejected'].indexOf(ct.status) >= 0 ? 'nhap' : ct.visible ? 'dang-mo' : 'dong'; }
+  var chuaDang = function (ct) { return ['Draft', 'Pending_Approval', 'Rejected'].indexOf(ct.status) >= 0; };
 
   // ---------- Gọi API ----------
   function goi(duongDan, tuyChon) {
@@ -77,15 +78,15 @@
     var hien = chuongTrinh.filter(function (c) { return nhom(c) === tab; });
     ds.innerHTML = hien.map(the).join('');
     if (!hien.length) {
-      hienTrong(tab === 'dang-mo' ? 'Chưa có chương trình nào đang nhận đơn' : tab === 'nhap' ? 'Không có bản nháp' : 'Chưa có chương trình nào đóng',
+      hienTrong(tab === 'dang-mo' ? 'Chưa có chương trình nào đang nhận đơn' : tab === 'nhap' ? 'Không có bản nháp hay chương trình chờ duyệt' : 'Chưa có chương trình nào đóng',
         tab === 'dang-mo' ? 'Bấm "Đăng chương trình mới" để sinh viên UIT có thể ứng tuyển bằng CV.' : '');
     }
   }
   function hienTrong(t, g) { trong.classList.remove('hidden'); $('hb-trong-tieu-de').textContent = t; $('hb-trong-goi-y').textContent = g || ''; $('hb-trong-goi-y').classList.toggle('hidden', !g); }
 
   function the(ct) {
-    var n = ct.applications, nhan = ct.status === 'Draft' ? 'Bản nháp' : ct.status === 'Closed' ? 'Đã đóng' : ct.visible ? 'Đang nhận đơn' : 'Hết hạn nộp';
-    var lopNhan = ct.visible ? 'bg-emerald-50 text-emerald-800' : ct.status === 'Draft' ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-700';
+    var n = ct.applications, nhan = ct.status === 'Draft' ? 'Bản nháp' : ct.status === 'Pending_Approval' ? 'Chờ quản trị viên duyệt' : ct.status === 'Rejected' ? 'Bị từ chối' : ct.status === 'Closed' ? 'Đã đóng' : ct.visible ? 'Đang nhận đơn' : 'Hết hạn nộp';
+    var lopNhan = ct.visible ? 'bg-emerald-50 text-emerald-800' : ct.status === 'Draft' || ct.status === 'Pending_Approval' ? 'bg-amber-100 text-amber-900' : ct.status === 'Rejected' ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-700';
     var nutPhu = 'h-9 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-title-md text-title-md transition-colors';
     return '<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-xs flex flex-col justify-between gap-space-md" data-id="' + ct.id + '">' +
       '<div class="flex flex-col gap-space-sm"><div class="flex items-start justify-between gap-3"><div class="min-w-0">' +
@@ -95,13 +96,15 @@
       '<p class="text-primary font-headline-md text-headline-md font-semibold">' + esc(tien(ct)) + (ct.slots ? ' <span class="font-body-md text-body-md text-text-muted font-normal">· ' + ct.slots + ' suất</span>' : '') + '</p>' +
       '<div class="flex flex-wrap gap-1.5">' + chipYeuCau(ct).map(function (c) { return '<span class="px-2.5 py-1 rounded-xl bg-surface-container-low text-on-surface-variant font-code-sm text-code-sm">' + esc(c) + '</span>'; }).join('') + '</div>' +
       '<p class="font-body-sm text-body-sm text-text-muted flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">calendar_today</span>Hạn nộp ' + ngay(ct.deadline) + (ct.visible ? ' (còn ' + ct.daysLeft + ' ngày)' : '') + '</p>' +
-      (ct.status === 'Draft' ? '' : '<p class="font-body-sm text-body-sm text-on-surface"><b>' + n.total + '</b> đơn · <b>' + n.pending + '</b> chờ xử lý · <b>' + n.awarded + '</b> đã chấp nhận' + (ct.slots ? '/' + ct.slots : '') + '</p>') +
+      (ct.status === 'Rejected' ? '<p class="font-body-sm text-body-sm text-red-700 bg-red-50 rounded-lg p-2">Lý do từ chối: ' + esc(ct.rejectReason || 'Quản trị viên không nêu lý do.') + ' Hãy sửa rồi gửi duyệt lại.</p>' : '') +
+      (ct.status === 'Pending_Approval' ? '<p class="font-body-sm text-body-sm text-amber-900">Sinh viên sẽ thấy chương trình sau khi được quản trị viên duyệt.</p>' : '') +
+      (chuaDang(ct) && !n.total ? '' : '<p class="font-body-sm text-body-sm text-on-surface"><b>' + n.total + '</b> đơn · <b>' + n.pending + '</b> chờ xử lý · <b>' + n.awarded + '</b> đã chấp nhận' + (ct.slots ? '/' + ct.slots : '') + '</p>') +
       '</div><div class="flex flex-wrap gap-2 pt-space-sm border-t border-slate-100">' +
-      (ct.status === 'Draft' ? '' : '<button type="button" data-act="don" class="h-9 px-3 rounded-lg bg-primary-container text-on-primary font-title-md text-title-md hover:bg-brand-navy-dark transition-colors">Xem ứng viên (' + n.total + ')</button>') +
+      (chuaDang(ct) && !n.total ? '' : '<button type="button" data-act="don" class="h-9 px-3 rounded-lg bg-primary-container text-on-primary font-title-md text-title-md hover:bg-brand-navy-dark transition-colors">Xem ứng viên (' + n.total + ')</button>') +
       '<button type="button" data-act="sua" class="' + nutPhu + '">Sửa</button>' +
       (ct.status === 'Open' && ct.visible ? '<button type="button" data-act="dong" class="' + nutPhu + '">Đóng nhận đơn</button>' : '') +
       (ct.status === 'Closed' || (ct.status === 'Open' && !ct.visible) ? '<button type="button" data-act="mo" class="' + nutPhu + '">Mở lại</button>' : '') +
-      (ct.status === 'Draft' ? '<button type="button" data-act="xoa" class="h-9 px-3 rounded-lg border border-red-200 text-[#DC2626] hover:bg-red-50 font-title-md text-title-md transition-colors">Xóa nháp</button>' : '') +
+      (ct.status === 'Draft' || ct.status === 'Rejected' ? '<button type="button" data-act="xoa" class="h-9 px-3 rounded-lg border border-red-200 text-[#DC2626] hover:bg-red-50 font-title-md text-title-md transition-colors">' + (ct.status === 'Draft' ? 'Xóa nháp' : 'Xóa') + '</button>' : '') +
       '</div></article>';
   }
 
@@ -161,7 +164,7 @@
       '<p id="hb-form-loi" role="alert" class="hidden sm:col-span-2 text-sm text-red-700 bg-red-50 rounded-lg p-3"></p>' +
       '<div class="sm:col-span-2 flex flex-wrap justify-end gap-3"><button type="button" data-dong class="h-10 px-space-lg rounded-xl bg-surface-container-low hover:bg-surface-container font-title-md text-title-md">Hủy</button>' +
       (!sua || ct.status === 'Draft' ? '<button type="submit" data-trang-thai="Draft" class="h-10 px-space-lg rounded-xl border border-primary-container text-primary-container font-title-md text-title-md hover:bg-brand-light-blue">Lưu nháp</button>' : '') +
-      '<button type="submit" data-trang-thai="Open" class="h-10 px-space-xl rounded-xl bg-primary-container text-on-primary font-title-md text-title-md hover:bg-brand-navy-dark">' + (sua && ct.status !== 'Draft' ? 'Lưu thay đổi' : 'Đăng chương trình') + '</button></div></form>');
+      '<button type="submit" data-trang-thai="Open" class="h-10 px-space-xl rounded-xl bg-primary-container text-on-primary font-title-md text-title-md hover:bg-brand-navy-dark">' + (sua && ct.status !== 'Draft' ? (ct.status === 'Pending_Approval' || ct.status === 'Rejected' ? 'Gửi duyệt lại' : 'Lưu thay đổi') : 'Gửi duyệt đăng') + '</button></div></form>');
 
     var khoa = function () { return Array.prototype.slice.call(noiDung.querySelectorAll('input[name=khoa]:checked')).map(function (c) { return Number(c.value); }); };
     var so = function (id) { var v = $(id).value.trim(); return v === '' ? undefined : Number(v); };
@@ -186,7 +189,7 @@
       if (sai) { bao.textContent = sai; bao.classList.remove('hidden'); return; }
       var nut = noiDung.querySelectorAll('button[type=submit]'); nut.forEach(function (n) { n.disabled = true; });
       goi(sua ? API + '/' + ct.id : API, { method: sua ? 'PUT' : 'POST', json: thanDuLieu }).then(function () {
-        dongHop(); return tai().then(function () { thongBao(thanDuLieu.status === 'Draft' ? 'Đã lưu bản nháp.' : 'Đã đăng chương trình, sinh viên đã thấy và ứng tuyển được.'); });
+        dongHop(); return tai().then(function () { thongBao(thanDuLieu.status === 'Draft' ? 'Đã lưu bản nháp.' : thanDuLieu.status === 'Closed' ? 'Đã lưu thay đổi.' : 'Đã gửi chương trình, đang chờ quản trị viên duyệt. Sinh viên sẽ thấy sau khi được duyệt.'); });
       }).catch(function (err) { nut.forEach(function (n) { n.disabled = false; }); bao.textContent = err.message; bao.classList.remove('hidden'); });
     });
   }

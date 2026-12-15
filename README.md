@@ -4,9 +4,9 @@ Nền tảng kết nối Sinh viên – Giảng viên – Doanh nghiệp của U
 
 Hiện trạng:
 
-- Frontend: prototype giao diện đủ 3 vai trò (SV, GV, DN). Chưa có màn hình Admin.
-- Backend: Node.js + Express + Supabase (PostgreSQL). Trang đã gọi API: SV-04, SV-05, SV-07, SV-09, SV-13
-  và DN-01, DN-08, DN-09, DN-16; trang tổng quan công khai `index.html`. Các trang GV còn dữ liệu tĩnh.
+- Frontend: prototype giao diện đủ 3 vai trò (SV, GV, DN); Admin có 4 màn (tổng quan, duyệt bài toán R&D, duyệt doanh nghiệp, nhật ký duyệt).
+- Backend: Node.js + Express + Supabase (PostgreSQL). Trang đã gọi API: SV-04, SV-05, SV-07, SV-09, SV-10, SV-13
+  và DN-01, DN-02, DN-03, DN-08, DN-09, DN-10, DN-16 cùng các màn Admin; trang tổng quan công khai `index.html`. Các trang GV còn dữ liệu tĩnh.
 - Đã có đăng nhập theo vai trò (phiên phía máy chủ). Với `AUTH_MODE=test` (mặc định), gọi API không kèm phiên
   thì máy chủ dùng tài khoản thử `TEST_STUDENT_ID` / `TEST_BUSINESS_ID` trong `backend/.env`.
 
@@ -99,7 +99,7 @@ Mật khẩu `MatKhau@123` chỉ có sau khi chạy `seed_auth.sql`; chạy lạ
 
 | ID | Vai trò | Email | Ghi chú |
 |---|---|---|---|
-| 9001 | Admin | `admin.uitconnect@uit.edu.vn` | chưa có màn hình Admin |
+| 9001 | Admin | `admin.uitconnect@uit.edu.vn` | vào `pages/admin/01_tong-quan.html` sau khi đăng nhập |
 | 9101, 9102 | SV | `23529101@gm.uit.edu.vn`, `23529102@gm.uit.edu.vn` | 9101 là `TEST_STUDENT_ID` |
 | 9103 | SV | `23529103@gm.uit.edu.vn` | chưa xác thực email → 403 `EMAIL_NOT_VERIFIED` |
 | 9104 | SV | `23529104@gm.uit.edu.vn` | bị khóa → 403 `ACCOUNT_DISABLED` |

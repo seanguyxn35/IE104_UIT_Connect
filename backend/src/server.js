@@ -29,6 +29,7 @@ import { studentScholarshipsRouter } from './sv/10-hoc-bong-tai-tro/hoc-bong.rou
 import { businessScholarshipsRouter } from './dn/10-hoc-bong-tai-tro/hoc-bong.routes.js';
 import { businessProfileRouter } from './dn/02-03-ho-so-doanh-nghiep/ho-so.routes.js';
 import { adminOverviewRouter } from './admin/01-tong-quan/tong-quan.routes.js';
+import { adminScholarshipsRouter } from './admin/05-duyet-hoc-bong/duyet-hoc-bong.routes.js';
 import { adminProblemsRouter } from './admin/02-duyet-bai-toan/duyet-bai-toan.routes.js';
 import { adminBusinessesRouter } from './admin/03-duyet-doanh-nghiep/duyet-doanh-nghiep.routes.js';
 import { adminLogRouter } from './admin/04-nhat-ky-duyet/nhat-ky.routes.js';
@@ -37,6 +38,7 @@ import { businessNegotiationsRouter } from './dn/09-16-dam-phan/dam-phan.routes.
 import { businessDashboardRouter } from './dn/01-ban-lam-viec/ban-lam-viec.routes.js';
 import { studentRdProblemsRouter } from './sv/09-13-bai-toan-rd/bai-toan-rd.routes.js';
 import { businessProblemsRouter } from './dn/05-dang-bai-toan/bai-toan.routes.js';
+import { accountRouter } from './auth/tai-khoan.routes.js';
 import { authRouter } from './auth/auth.routes.js';
 import { publicRouter } from './public/public.routes.js';
 import { uploadsRouter } from './shared/taiTepLon.js';
@@ -49,7 +51,7 @@ app.use('/api/business-problems/import/confirm', express.json({ limit: '1mb' }))
 app.use(express.json());
 
 // Ghi log mỗi yêu cầu API (đối chiếu với tab Network khi kiểm thử). Không ghi mật khẩu, mã xác thực, token.
-const TRUONG_AN = new Set(['password', 'newPassword', 'code', 'resetToken']);
+const TRUONG_AN = new Set(['password', 'newPassword', 'currentPassword', 'code', 'resetToken']);
 function noiDungLog(body) {
   if (Buffer.isBuffer(body)) return `<tệp ${body.length} byte>`;
   return JSON.stringify(body ?? {}, (k, v) => (TRUONG_AN.has(k) ? '***' : v));
@@ -68,6 +70,7 @@ app.use('/api', (req, res, next) => {
 app.use('/api/public', publicRouter);
 app.use('/api/auth', authRouter);
 app.use('/api', napPhien);
+app.use('/api/account', chiChoVaiTro('Student', 'Lecturer', 'Business'), accountRouter);
 const chiSv = chiChoVaiTro('Student');
 const chiDn = chiChoVaiTro('Business');
 const chiAdmin = chiChoVaiTro('Admin');
@@ -91,6 +94,7 @@ app.use('/api/student-invitations', chiSv, myInvitationRouter);
 app.use('/api/business-profile', chiDn, businessProfileRouter);
 app.use('/api/admin/overview', chiAdmin, adminOverviewRouter);
 app.use('/api/admin/problems', chiAdmin, adminProblemsRouter);
+app.use('/api/admin/scholarships', chiAdmin, adminScholarshipsRouter);
 app.use('/api/admin/businesses', chiAdmin, adminBusinessesRouter);
 app.use('/api/admin/moderation-log', chiAdmin, adminLogRouter);
 app.use('/api/business-scholarships', chiDn, businessScholarshipsRouter);
