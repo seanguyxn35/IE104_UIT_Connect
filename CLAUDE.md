@@ -167,6 +167,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
     - `POST .../:id/messages`, `POST .../:id/meetings`, `GET .../:id/documents/:attachmentId[?download=1]`
   - DN-01 Bàn làm việc: `GET /api/business-dashboard`.
   - Tệp lớn (bản deploy Vercel chặn thân yêu cầu > 4,5 MB): `POST /api/uploads` cấp liên kết ký để trình duyệt đẩy tệp thẳng lên bucket riêng tư `uploads`, rồi API tải tệp cũ nhận header `X-Upload-Key` thay cho thân (`shared/taiTepLon.js`, `tepDaTai(giới hạn)` đặt sau `express.raw`). Giao diện gửi tệp qua `TaiTepLon.fetch` (`assets/js/tai-tep-lon.js`, tệp ≤ 4 MB vẫn gửi thẳng). API nhận tệp mới cũng phải làm vậy.
+  - DN-04 / DN-15 Bài toán của tôi: `GET /api/business-problems` (mọi bài của DN đang đăng nhập, kèm số proposal), `GET .../:code` (404 nếu là bài của DN khác); `dn/05-dang-bai-toan/danh-sach.service.js`, frontend `DnApi.napBaiToan()`. Có máy chủ thì DN-04/15 chỉ hiện bài trong CSDL của chính DN (tài khoản mới thì trống); `PUT .../:code` (sửa bài đang mở hoặc bị từ chối → `Pending_Approval`, giữ `approved_at` nên là bài "Đã sửa"; 409 `INVALID_STATE` với bài khác), `DELETE .../:code { reason }` (xóa mềm `deleted_at`, bài đã duyệt cần lý do ≥ 10 ký tự, 400 `REASON_REQUIRED`; bài đang thực hiện / đã ký 409 `IN_PROGRESS`; proposal đang xử lý chuyển `Declined`); hàm CSDL `sua_bai_toan_rd`, `xoa_bai_toan_rd` (migration 024). `npm run test:dn-ds-bai-toan`, `test:dn-sua-xoa`. Chưa có lưu nháp và sửa tệp đính kèm trên máy chủ.
   - DN-05 Đăng bài toán: `POST /api/business-problems` (`dn/05-dang-bai-toan/`, hàm CSDL `tao_bai_toan_rd`), `GET /api/business-problems/options`; DN-05 gọi qua `dn-dang-bai-toan-api.js`.
   - DN-10 Học bổng & tài trợ: `GET|POST /api/business-scholarships`, `GET .../options`, `PUT|DELETE .../:id`, `POST .../:id/close|reopen`, `GET .../:id/applications`, `POST .../applications/:applicationId/decision` (`dn/10-hoc-bong-tai-tro/`).
   - SV-10 Học bổng & tài trợ: `GET /api/student-scholarships`, `GET .../:code`, `GET .../applications`, `POST .../:code/applications`, `POST .../applications/:id/withdraw` (`sv/10-hoc-bong-tai-tro/`).
@@ -183,7 +184,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
 - Thêm API mới: tạo file trong thư mục màn hình, gắn route ở `server.js` kèm `chiSv` / `chiDn` / `chiChoVaiTro(...)`, cập nhật `backend/README.md` (các bước ở `CONTRIBUTING.md` mục 6).
 - Xuất PDF CV trên Vercel (biến `VERCEL` có sẵn) dùng `@sparticuz/chromium-min`, tải Chromium về `/tmp` ở lần đầu; đổi phiên bản gói thì đổi cả `SERVERLESS_CHROMIUM`.
 - `sv/04-ho-so-nang-luc-cv/cv-pdf.service.js` đọc `frontend/assets/` bằng đường dẫn tương đối: đổi độ sâu thư mục thì phải sửa và thử xuất PDF (chưa bộ test nào phủ phần này).
-- Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `024`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
+- Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `025`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
 - Bài học kỹ thuật (đã gặp lỗi thật):
   - Supabase trả **tối đa 1000 dòng mỗi truy vấn**, cắt bớt không báo lỗi. Không tải cả bảng về để tự đếm; để CSDL đếm (view, hàm SQL), ví dụ `v_giang_vien_so_lieu` (migration 015).
   - "Kiểm tra rồi mới ghi" dễ chạy đua khi hai yêu cầu đến cùng lúc: viết thành hàm CSDL khóa dòng (`FOR UPDATE`) như migration 009–014, hoặc kiểm tra lại sau khi ghi rồi hoàn tác (ví dụ tệp đính kèm SV-08).
@@ -292,8 +293,13 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 - `main` = tag `v1.0` (đã có backend); việc mới ghép trên `develop`.
 - `schema.sql` (SQL Server) đã lệch `schema.postgres.sql` (ví dụ thiếu các cột của migration 001).
 - CSDL chung đã có các cột / bảng chính của migration 001, 003 – 016 (theo ghi chép của nhóm). **Chưa chạy `019`** (bỏ SSO): báo nhóm rồi chạy một lần.
-- Đã có đăng nhập + phân quyền theo vai trò ở backend (mục 5); chưa có policy RLS, chưa có API đăng ký tài khoản, chưa có dịch vụ gửi email.
-- Màn đăng ký (03–06, 09–13) vẫn là giả lập, chưa gọi API. "UIT SSO" thực chất là đăng nhập email + mật khẩu giới hạn email UIT (SSO thật nằm ngoài phạm vi).
+- Đã có đăng nhập + phân quyền theo vai trò ở backend (mục 5); chưa có policy RLS, chưa có dịch vụ gửi email.
+- Đăng ký tài khoản (SV, GV, DN) đã nối API `/api/auth/register*` (`auth/dang-ky.*`, `assets/js/dang-ky.js`, `npm run test:dang-ky`):
+  - SV / GV: auth/04 (GV dùng lại với `?role=gv`: mã giảng viên, chọn khoa, không chọn ngành) → 05 (mã email) → 06. DN: 09 → 10 → 11 → 12 → 13; tài khoản DN chỉ được tạo ở bước 11, `verified_status` mặc định `Pending`.
+  - Giấy phép kinh doanh **không** tải lúc đăng ký: DN tải ở dn/03 sau khi đăng nhập.
+  - Email chưa xác thực mà đăng ký lại thì xóa tài khoản cũ tạo lại; email đã xác thực thì 409 `EMAIL_TAKEN`; trùng MSSV / mã GV / mã số thuế thì 409 `CODE_TAKEN` (không để lại tài khoản dở dang). Nhập sai mã 5 lần thì khóa (429), gửi lại sau 60 giây.
+  - Bản nháp DN (kể cả mật khẩu) nằm trong `sessionStorage` của tab giữa bước 09–11, xóa khi tài khoản đã tạo. Chưa giới hạn số lần đăng ký theo IP.
+  - Không có máy chủ thì màn đăng ký báo lỗi, không giả lập. "UIT SSO" thực chất là đăng nhập email + mật khẩu giới hạn email UIT (SSO thật nằm ngoài phạm vi).
 - Cài đặt tài khoản (SV-11, DN-12): `/api/account/*` (`auth/tai-khoan.*`, `assets/js/tai-khoan.js`): đổi mật khẩu (phải đúng mật khẩu hiện tại, đăng xuất thiết bị khác), công tắc 4 loại thông báo (DN không có Nhóm); thông báo của Admin tôn trọng công tắc (`gui_thong_bao`, migration 023). Chuông thông báo trên header chưa đọc thông báo thật.
 - Admin: có 5 màn (thêm duyệt học bổng) (tổng quan, duyệt bài toán, duyệt DN, nhật ký) và API `/api/admin/*` (chỉ vai trò Admin); **cần chạy migration 021 trên CSDL chung**. DN-02/03 đã nối `/api/business-profile`: DN tự sửa thông tin, đã Verified thì khóa tên; tải giấy phép thì về `Pending`; chỉ Admin đổi `verified_status`.
 - SV-06: cả 5 tab đã nối API (`nhom-thong-tin.js`, `nhom-thanh-vien.js`, `nhom-don-gia-nhap.js`, `nhom-tin-tuyen.js`, `nhom-portfolio.js`), lời mời ở `nhom-loi-moi.js`. Đã bỏ nút "Xem Portfolio công khai" (nhóm chốt không làm trang công khai) và nút "Nhắn tin" / "Xem Portfolio cá nhân" trên thẻ đơn (chat ngoài phạm vi). Chợ ghép nhóm (SV-07) chưa hiện tin tuyển của nhóm. Chưa có API cho SV nộp / rút đơn (SV-07) và đọc thông báo.
@@ -301,7 +307,7 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 - SV-08: danh bạ (tìm, lọc khoa / lĩnh vực / đang nhận, sắp xếp, phân trang), popup hồ sơ GV, gửi / rút yêu cầu cố vấn kèm tệp PDF đã nối API (`co-van.js`). Không có máy chủ thì lọc thẻ mẫu và báo "chưa gửi". **Chưa có GV-05** (GV trả lời) nên yêu cầu dừng ở "Chờ phản hồi".
 - Trang gọi API: SV-04, SV-05, SV-06, SV-07, SV-08, SV-09, SV-13 và DN-01, DN-05, DN-08, DN-09, DN-16; trang GV còn dữ liệu tĩnh.
 - SV-05: đã có tạo, xem, sửa bản nháp và tải PDF. **Chưa có** chọn GV, gửi thẩm định, lịch sử nộp và API thẩm định cho GV (GV-06, GV-07).
-- Nhóm trang Bài toán R&D của DN (dn/04, 05, 08, 09, 14, 15, 16): dn/08, 09, 16 đã có API (mục 5), dn/05 gửi duyệt bài mới qua API (nháp, sửa, tệp đính kèm chưa có); còn dn/04, 14, 15 **chưa có API**:
+- Nhóm trang Bài toán R&D của DN (dn/04, 05, 08, 09, 14, 15, 16): dn/08, 09, 16 đã có API (mục 5), dn/05 gửi duyệt bài mới qua API (nháp, sửa, tệp đính kèm chưa có); dn/04, 15, 05 (sửa) đã nối API bài toán của DN (`GET|PUT|DELETE /api/business-problems`; chưa có nháp và tệp đính kèm); dn/14 **chưa có API**; huy hiệu "Hộp thư", "Đàm phán" ở menu trái và chuông ở header của 16 trang DN lấy số thật (`assets/js/dn-menu-so-lieu.js`: `/api/business-dashboard`, `/api/account/notifications/unread-count`; ẩn khi bằng 0, giữ số mẫu khi không có máy chủ). Trang SV / GV vẫn là số cứng:
   - Phòng đàm phán (dn/16): 3 bước Trao đổi kỹ thuật → NDA & IP → Hợp đồng, mỗi bước xong khi cả hai bên xác nhận. "Hợp đồng" chỉ ghi nhận đã ký ngoài hệ thống. "Nhắn tin" là trao đổi theo lượt, không phải chat realtime.
   - Chưa có phía đối tác (SV/GV) để xác nhận, nên phòng mới mở sẽ dừng ở "Chờ đối tác".
   - Dữ liệu mẫu dùng chung ở `assets/js/dn-bai-toan-data.js` (5 bài toán, 15 proposal).
@@ -315,7 +321,7 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
   - Bài DN gửi duyệt ở DN-05 đã lên CSDL nhưng cần Admin duyệt (chưa có màn Admin) mới hiện cho SV.
   - Chỉ trưởng nhóm nộp proposal thay nhóm (403 `NOT_TEAM_LEADER`).
 
-- `schema.postgres.sql` đã gộp đến 003, cột `external_url` của 008, bảng `login_session` (007) và 009–019; **chưa gộp** bảng / chỉ mục của `004_dn`, `005`, `006`, chỉ mục `ix_login_session_account` (007) và view `v_giang_vien_so_lieu` (015).
+- `schema.postgres.sql` đã gộp đến 003, cột `external_url` của 008, bảng `login_session` (007) và 009–024 (021–023: cột `reviewed_at` / `verification_submitted_at`, trạng thái học bổng; 024: `deleted_at` / `delete_reason`; các hàm duyệt, sửa, xóa chỉ ghi chú, nằm trong migration); **chưa gộp** bảng / chỉ mục của `004_dn`, `005`, `006`, chỉ mục `ix_login_session_account` (007) và view `v_giang_vien_so_lieu` (015).
 - Code gọi `/api/student-skills` đang viết thẳng trong HTML của SV-04, trái quy ước ở mục 6. Cần tách ra `assets/js/`.
 - Popup "Xem trước CV" ở SV-04 đã lấy dữ liệu thật (`/api/student-cv`); chưa có API thêm học vấn, kinh nghiệm nên các mục đó còn trống.
 - Công trình trưng bày: chưa có chức năng SV nộp tài nguyên và GV thẩm định, nên dữ liệu thử lấy từ `database/seed_showcase.sql`.

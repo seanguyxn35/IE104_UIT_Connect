@@ -72,7 +72,7 @@ Trang chính: `http://localhost:3000/` (trang tổng quan công khai). Lối và
 
 - Đăng nhập xong, trang đích theo **vai trò của tài khoản do máy chủ trả về**, không theo tham số `?role=`.
   Tham số `?role=gv` / `?role=dn` trên các màn `pages/auth/` chỉ dùng cho giao diện (không có tham số = sinh viên).
-- Đăng nhập (auth/01, auth/02) và quên mật khẩu đã gọi API; màn đăng ký vẫn là giả lập.
+- Đăng nhập (auth/01, auth/02) và quên mật khẩu đã gọi API; đăng ký SV / GV / DN cũng đã gọi API (`/api/auth/register*`, mã xác thực email in ra log máy chủ khi chưa có dịch vụ email).
 
 ## Tài khoản thử
 

@@ -24,7 +24,7 @@ backend/
 │   │   ├── 02-duyet-bai-toan/         # duyet-bai-toan.* – /api/admin/problems (duyệt / từ chối bài toán R&D)
 │   │   ├── 03-duyet-doanh-nghiep/     # duyet-doanh-nghiep.* – /api/admin/businesses (xem giấy phép, xác minh / từ chối)
 │   │   └── 04-nhat-ky-duyet/          # nhat-ky.* – /api/admin/moderation-log
-│   ├── auth/                      # /api/auth – đăng nhập, đăng xuất, quên mật khẩu (auth/01, 02, 07, 08, 14, 15); tai-khoan.* – /api/account (Cài đặt tài khoản SV-11, DN-12)
+│   ├── auth/                      # /api/auth – đăng nhập, đăng xuất, quên mật khẩu (auth/01, 02, 07, 08, 14, 15); dang-ky.* – `/api/auth/register*` (auth/03–06, 09–13); tai-khoan.* – /api/account (Cài đặt tài khoản SV-11, DN-12)
 │   ├── public/                    # /api/public – trang tổng quan, trang khách (không cần đăng nhập)
 │   ├── sv/
 │   │   ├── 04-ho-so-nang-luc-cv/
@@ -108,6 +108,10 @@ npm start                # http://localhost:3000   (npm run dev: tự khởi đ�
 | `POST` | `/api/uploads` | SV / DN. Tệp lớn (Vercel chặn thân yêu cầu > 4,5 MB): `{ size }` (≤ 25 MB) → 201 `{ key, url }`; trình duyệt PUT tệp lên `url` (Supabase Storage, bucket riêng tư `uploads`), rồi gọi API tải tệp như cũ **không kèm thân**, chỉ kèm header `X-Upload-Key: <key>`. Áp dụng cho minh chứng, PDF SV-05, tệp SV-08, proposal SV-13, Excel DN. Key sai / của người khác / đã dùng → 400 `UPLOAD_NOT_FOUND`; vượt giới hạn của API → 413 `FILE_TOO_LARGE`. Giao diện gọi qua `frontend/assets/js/tai-tep-lon.js` |
 | `POST` | `/api/auth/login` | Đăng nhập `{ email, password, remember?, portal: "uit"|"business" }` → 200 `{ user }` + cookie HttpOnly `uitc_session`. 400 `INVALID_INPUT` / `INVALID_EMAIL` (SV phải là MSSV 8 số @gm.uit.edu.vn), 401 `INVALID_CREDENTIALS`, 403 `WRONG_PORTAL` / `ACCOUNT_DISABLED` / `EMAIL_NOT_VERIFIED`, 429 `TOO_MANY_ATTEMPTS` (vừa nhập sai mật khẩu: chờ 30 giây mới nhập lại) |
 | `GET` / `POST` | `/api/auth/me`, `/api/auth/logout` | Người dùng của phiên → 200 `{ user }` / 401 `UNAUTHENTICATED`; đăng xuất → 204 (thu hồi phiên) |
+| `GET` / `POST` | `/api/auth/register/options`, `/api/auth/register`, `/register/resend`, `/register/verify` | Đăng ký `role: student|lecturer|business`: `options` trả khoa, ngành; `register` tạo tài khoản + hồ sơ (201, 400 `INVALID_INPUT` / `INVALID_EMAIL` / `WEAK_PASSWORD` / `TERMS_REQUIRED`, 409 `EMAIL_TAKEN` / `CODE_TAKEN`) và in mã 6 số ra log; `resend` (202, 429 `RESEND_TOO_SOON`); `verify` (200 `{ role }`, 400 `INVALID_CODE`, 410 `CODE_EXPIRED`, 429 sau 5 lần sai). Chưa xác thực email thì chưa đăng nhập được (403 `EMAIL_NOT_VERIFIED`). |
+| `GET` | `/api/business-problems`, `/api/business-problems/:code` | (chỉ DN) Bài toán R&D của chính doanh nghiệp, mọi trạng thái, kèm số proposal / lời mời / mốc / tệp; `:code` của DN khác → 404 `PROBLEM_NOT_FOUND` |
+| `GET` | `/api/account/notifications/unread-count` | Số thông báo chưa đọc của tài khoản đăng nhập → 200 `{ unread }` (chuông ở header) |
+| `PUT` / `DELETE` | `/api/business-problems/:code` | Sửa (cùng thân với POST; chỉ bài `Open` / `Rejected`, sau đó về `Pending_Approval`; 409 `INVALID_STATE`) / xóa mềm `{ reason }` (bài đã duyệt cần lý do ≥ 10 ký tự, 400 `REASON_REQUIRED`; 409 `IN_PROGRESS`). Cần migration 024 |
 | `POST` | `/api/auth/password-reset/request|verify|confirm` | Quên mật khẩu: gửi mã 6 số (202, gửi lại sau 60 giây, mã in ra log máy chủ vì chưa có dịch vụ email) → xác thực mã (200 `{ resetToken }`, 400 `INVALID_CODE`, 410 `CODE_EXPIRED`) → đặt mật khẩu mới (204, 400 `WEAK_PASSWORD`, 410 `TOKEN_EXPIRED`; thu hồi mọi phiên cũ) |
 | `POST` | `/api/lab-applications` | SV (người đăng nhập; `AUTH_MODE=test` không kèm phiên thì dùng `TEST_STUDENT_ID`) ứng tuyển đề tài `{ "topicId": 9001 }`. 404 `TOPIC_NOT_FOUND`; 409 `TOPIC_CLOSED` (không `Open` hoặc quá hạn) / `ALREADY_APPLIED` / `TOPIC_FULL` |
 | `GET` | `/api/lab-topics?q=&faculty=&field=&page=&pageSize=` | SV-07: đề tài Lab `Open` / `Filled` còn hạn. `q` ≤ 100 ký tự, tìm theo tên, mô tả, Lab, kỹ năng, GV, đối tác (không phân biệt dấu, mọi từ phải khớp); `faculty` = khoa của Lab (không có Lab thì khoa của GV); `pageSize` 1–24 (mặc định 6); trang vượt quá → trang cuối. → `{ total, page, pageSize, totalPages, items, filters, summary, faculties, fields }`; `fields` có số đề tài tính trước khi áp lĩnh vực; mỗi đề tài có `isFull`, `remaining`, `applied` (người xem đã ứng tuyển). 400 `INVALID_INPUT` |
@@ -205,6 +209,9 @@ Hồ sơ nhóm: dữ liệu thử `database/seed_team_profile.sql`; kiểm thử
 
 **Thành viên, tin tuyển, thành tích nhóm:** cần migration `013`. Rời nhóm, mời ra, chuyển quyền, lưu / đóng / xóa tin chạy bằng hàm CSDL (khóa dòng nhóm); chỉ mục `ux_team_member_leader` chặn hai Leader. Thành tích nhóm là tự khai, ghi thẳng bằng service. Thành viên được chỉ định bằng MSSV, không nhận `studentId`. `GET /api/student-teams/:teamId` trả thêm `portfolio { achievements, works }`; `.../applications` trả thêm `responseRate`. Kiểm thử: `npm run test:team-manage`.
 
+Sửa / xóa bài toán DN: `npm run test:dn-sua-xoa` (cần migration 024; dùng DN 9511, 9501, Admin 9001).
+Danh sách bài toán DN: `npm run test:dn-ds-bai-toan` (máy chủ `AUTH_MODE=session`; tạo và dọn DN `testls.dn@rd-ls.example`).
+Đăng ký: `npm run test:dang-ky` (máy chủ chạy `AUTH_MODE=session DANG_NHAP_CHO_MS=800`; tự dọn các email `testdk`, 43 ca).
 Cài đặt tài khoản: `npm run test:tai-khoan` (máy chủ chạy `AUTH_MODE=session DANG_NHAP_CHO_MS=800`; cần migration 023 cho ca cuối; đổi mật khẩu DN 9511 rồi đặt lại).
 
 Admin duyệt: cần migration `021` và tài khoản Admin từ `seed_auth.sql`. Kiểm thử: `npm run test:admin` (`AUTH_MODE=session`, khởi động lại máy chủ trước; tạm đổi trạng thái hồ sơ DN 9511 rồi khôi phục, tự dọn bài toán `[TEST ADM]`).

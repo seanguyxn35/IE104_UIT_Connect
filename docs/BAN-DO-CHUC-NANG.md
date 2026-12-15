@@ -353,7 +353,6 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 
 ## Màn mới có giao diện (chưa gọi API)
 
-- Đăng ký: auth 03–06 (SV/GV), auth 09–13 (DN)
 - SV: 01, 02, 03, 12
 - GV: toàn bộ 01–15
 - DN: 06, 07, 11, 13, 14
