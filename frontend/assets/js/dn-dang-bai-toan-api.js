@@ -61,6 +61,13 @@
     });
   }
 
+  // Sửa bài đã nằm trong CSDL (bài đang mở / bị từ chối) rồi gửi duyệt lại. Promise → { code, status }
+  function sua(bt) {
+    return layFieldId(bt).then(function (fieldId) {
+      return A.goi('/api/business-problems/' + encodeURIComponent(bt.ma), { method: 'PUT', body: JSON.stringify(duLieuGui(bt, fieldId)) });
+    });
+  }
+
   // Trợ lý AI. Promise → { description, skills: [{ skillId, name }] }
   function goiYMoTa(bt, tuKhoa) {
     return layFieldId(bt).then(function (fieldId) {
@@ -76,5 +83,5 @@
     return err.status > 0 && (!err.code || (err.status === 404 && err.code === 'NOT_FOUND'));
   }
 
-  window.DnDangBai = { coMayChu: A.coMayChu, gui: gui, goiYMoTa: goiYMoTa, chuaCoApi: chuaCoApi, duLieuGui: duLieuGui };
+  window.DnDangBai = { coMayChu: A.coMayChu, gui: gui, sua: sua, goiYMoTa: goiYMoTa, chuaCoApi: chuaCoApi, duLieuGui: duLieuGui };
 })();

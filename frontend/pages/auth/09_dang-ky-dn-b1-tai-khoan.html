@@ -136,7 +136,7 @@
               Đăng ký bằng email chính thức của công ty hoặc đại diện pháp lý để xác thực quyền quản lý.
             </p>
 </div>
-<form class="space-y-space-lg" onsubmit="event.preventDefault();">
+<form class="space-y-space-lg" id="dn-form-tai-khoan" novalidate>
 <!-- Field: Enterprise Email -->
 <div class="space-y-space-xs">
 <label class="block font-label-md text-label-md text-on-surface" for="company-email">
@@ -146,7 +146,7 @@
 <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">
                   mail
                 </span>
-<input class="w-full h-11 pl-11 pr-4 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-container shadow-xs transition" id="company-email" name="email" placeholder="contact@vtech-global.vn" required="" type="email" value="contact@vtech-global.vn"/>
+<input class="w-full h-11 pl-11 pr-4 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary-container shadow-xs transition" id="company-email" name="email" placeholder="contact@vtech-global.vn" required="" type="email"/>
 </div>
 <!-- SSO Note Banner -->
 <div class="mt-2 p-space-sm rounded-lg bg-brand-light-blue text-on-secondary-fixed flex items-start gap-2">
@@ -228,7 +228,7 @@
 <span class="material-symbols-outlined text-[18px]">arrow_back</span>
 <span>Quay lại chọn vai trò</span>
 </a>
-<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-primary-container text-white font-label-md text-label-md hover:bg-brand-navy-dark shadow-xs transition" type="submit" data-path="dang-ky-dn-2">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-primary-container text-white font-label-md text-label-md hover:bg-brand-navy-dark shadow-xs transition" type="submit">
 <span>Tiếp tục: Nhập thông tin doanh nghiệp</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
@@ -270,4 +270,6 @@
   })();
 </script></main><script src="../../assets/js/ux-effects.js"></script>
 <script src="../../assets/js/router.js"></script>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/dang-ky.js"></script>
 </body></html>

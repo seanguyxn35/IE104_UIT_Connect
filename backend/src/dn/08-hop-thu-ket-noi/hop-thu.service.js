@@ -102,6 +102,7 @@ export async function getInbox(businessId) {
     .from('business_problem')
     .select('problem_id, problem_code, title, status, problem_type, field:field!fk_business_problem_field(name)')
     .eq('business_id', businessId)
+    .is('deleted_at', null)
     .order('created_at', { ascending: false });
   if (pError) throw pError;
 

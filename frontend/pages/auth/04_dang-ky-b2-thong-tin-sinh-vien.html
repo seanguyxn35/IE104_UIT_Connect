@@ -91,7 +91,7 @@
           </p>
 </div>
 <!-- Form Fields Container -->
-<form class="flex flex-col gap-space-md" id="studentRegistrationForm" onsubmit="event.preventDefault();">
+<form class="flex flex-col gap-space-md" id="studentRegistrationForm">
 <!-- Field 1: Full name -->
 <div class="flex flex-col gap-1.5">
 <label class="font-label-md text-label-md text-on-surface flex items-center gap-1" for="fullName">
@@ -223,7 +223,7 @@
 <span class="material-symbols-outlined text-[18px]">arrow_back</span>
 <span class="">Quay lại bước 1</span>
 </button>
-<button class="w-full sm:w-auto h-11 px-6 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-medium shadow-sm hover:shadow flex items-center justify-center gap-2 transition" data-path="dang-ky-buoc-3" type="submit">
+<button class="w-full sm:w-auto h-11 px-6 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-medium shadow-sm hover:shadow flex items-center justify-center gap-2 transition" type="submit">
 <span class="">Tiếp tục: Gửi mã xác thực email</span>
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
@@ -233,19 +233,10 @@
 </div>
 </div>
 </div>
-<script>
-  // Micro-interaction for demo correction
-  document.getElementById('studentEmail')?.addEventListener('input', function(e) {
-    const val = e.target.value.trim();
-    const errorBox = document.getElementById('email-error');
-    if (val.endsWith('@gm.uit.edu.vn')) {
-      e.target.classList.remove('border-error', 'bg-error-container/20');
-      e.target.classList.add('border-outline-variant');
-      if (errorBox) errorBox.classList.add('hidden');
-    }
-  });
-</script></main><footer class="w-full py-space-lg bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="max-w-7xl mx-auto px-margin flex flex-col sm:flex-row items-center justify-between gap-space-sm font-caption text-caption text-on-surface-variant"><span class="">© 2026 Đại học Công nghệ Thông tin - ĐHQG-HCM (UIT). Bản quyền được bảo lưu.</span><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" href="mailto:support@uit.edu.vn">Hỗ trợ kỹ thuật: support@uit.edu.vn</a><span class="text-outline-variant">|</span><a class="hover:text-on-surface transition-colors" data-path="dieu-khoan-su-dung" href="#">Điều khoản &amp; Chính sách</a></div></div></footer>
+</main><footer class="w-full py-space-lg bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="max-w-7xl mx-auto px-margin flex flex-col sm:flex-row items-center justify-between gap-space-sm font-caption text-caption text-on-surface-variant"><span class="">© 2026 Đại học Công nghệ Thông tin - ĐHQG-HCM (UIT). Bản quyền được bảo lưu.</span><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" href="mailto:support@uit.edu.vn">Hỗ trợ kỹ thuật: support@uit.edu.vn</a><span class="text-outline-variant">|</span><a class="hover:text-on-surface transition-colors" data-path="dieu-khoan-su-dung" href="#">Điều khoản &amp; Chính sách</a></div></div></footer>
 
 <script src="../../assets/js/ux-effects.js"></script>
 <script src="../../assets/js/router.js"></script>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/dang-ky.js"></script>
 </body></html>

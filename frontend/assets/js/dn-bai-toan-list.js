@@ -120,6 +120,11 @@
         '<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Đang rà soát nội dung kỹ thuật & tiêu chuẩn bảo mật dữ liệu doanh nghiệp. Trong lúc chờ duyệt không sửa được nội dung.</p>' +
         '</div></div></div>';
     }
+    if (b.trangThai === 'tu-choi') {
+      return '<div class="lg:col-span-3 flex flex-col justify-center h-full bg-error-container/40 rounded-xl p-space-md">' +
+        '<div class="font-label-md text-label-md text-on-error-container mb-1 flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">block</span>Ban Quản lý đã từ chối</div>' +
+        '<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">' + esc(b.lyDoTuChoi || 'Không có lý do được ghi lại.') + '</p></div>';
+    }
     if (b.trangThai === 'nhap') {
       var td = b.tienDoSoanThao || 0;
       return '<div class="lg:col-span-3 flex flex-col justify-between h-full bg-surface-container-low rounded-xl p-space-md">' +
@@ -159,6 +164,9 @@
       h += nut(chiTiet, LOP_NUT_PHU.replace('h-9', 'h-10'), 'visibility', 'Xem chi tiết');
       h += '<button class="' + LOP_NUT_PHU.replace('bg-surface-container ', 'bg-surface-container-low ').replace('text-on-surface ', 'text-text-muted ').replace('hover:bg-surface-container-high', '') +
         ' cursor-not-allowed" disabled title="Bài toán đang trong quá trình Admin xét duyệt" type="button"><span class="material-symbols-outlined text-[16px]">lock</span>Sửa nội dung</button>';
+    } else if (b.trangThai === 'tu-choi') {
+      h += nut('05_dang-bai-toan-moi.html?ma=' + ma, LOP_NUT_CHINH, 'edit', 'Sửa & gửi lại');
+      h += nut(chiTiet, LOP_NUT_PHU, 'visibility', 'Xem chi tiết');
     } else if (b.trangThai === 'nhap') {
       h += nut('05_dang-bai-toan-moi.html?ma=' + ma, LOP_NUT_CHINH.replace('bg-primary-container', 'bg-brand-navy-dark').replace('hover:bg-brand-navy-dark', 'hover:bg-primary'), 'arrow_forward', 'Tiếp tục soạn', true);
       h += '<button class="' + LOP_NUT_PHU.replace('text-on-surface ', 'text-status-error ').replace('hover:bg-surface-container-high', 'hover:bg-error-container hover:text-on-error-container') +
@@ -245,7 +253,12 @@
     });
     ketQua.sort(function (a, b) { return khoaSapXep(a, trangThaiLoc.sapXep) - khoaSapXep(b, trangThaiLoc.sapXep); });
 
-    dsThe.innerHTML = ketQua.length ? ketQua.map(dungThe).join('') :
+    dsThe.innerHTML = ketQua.length ? ketQua.map(dungThe).join('') : !tatCa.length ?
+      '<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm text-center flex flex-col items-center gap-2">' +
+      '<span class="material-symbols-outlined text-[36px] text-text-muted">science</span>' +
+      '<p class="font-title-md text-title-md text-on-surface">Bạn chưa đăng bài toán R&amp;D nào</p>' +
+      '<p class="font-body-sm text-body-sm text-text-muted">Bài toán đăng ở đây sẽ chờ Ban quản lý duyệt rồi mới hiện cho sinh viên.</p>' +
+      '<a class="mt-2 h-10 px-5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md inline-flex items-center gap-1.5 hover:bg-brand-navy-dark" href="05_dang-bai-toan-moi.html">Đăng bài toán đầu tiên</a></div>' :
       '<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm text-center flex flex-col items-center gap-2">' +
       '<span class="material-symbols-outlined text-[36px] text-text-muted">search_off</span>' +
       '<p class="font-title-md text-title-md text-on-surface">Không có bài toán nào khớp bộ lọc</p>' +
@@ -260,6 +273,24 @@
     var oDangTrienKhai = document.getElementById('so-dang-trien-khai');
     if (oTongBaiToan) oTongBaiToan.textContent = tatCa.length;
     if (oDangTrienKhai) oDangTrienKhai.textContent = dem['dang-thuc-hien'] || 0;
+
+    // Proposal tiếp nhận và quỹ cam kết: cộng từ các bài đang mở / đang thực hiện
+    var cong = { tong: 0, moi: 0, quy: 0 };
+    tatCa.forEach(function (b) {
+      if (b.trangThai !== 'dang-mo' && b.trangThai !== 'dang-thuc-hien') return;
+      cong.tong += (b.proposal && b.proposal.tong) || 0;
+      cong.moi += (b.proposal && b.proposal.moi) || 0;
+      cong.quy += (b.nganSach && b.nganSach.max) || 0;
+    });
+    var oPr = document.getElementById('so-proposal'), oPrMoi = document.getElementById('so-proposal-moi');
+    var oQuy = document.getElementById('so-quy-cam-ket'), oDv = document.getElementById('don-vi-quy');
+    if (oPr) oPr.textContent = cong.tong;
+    if (oPrMoi) oPrMoi.textContent = cong.moi;
+    if (oQuy && oDv) {
+      var lonHon = cong.quy >= 1000;
+      oQuy.textContent = (lonHon ? cong.quy / 1000 : cong.quy).toLocaleString('vi-VN', { maximumFractionDigits: 2 });
+      oDv.textContent = lonHon ? 'tỷ VNĐ' : 'triệu VNĐ';
+    }
 
     var soCucBo = tatCa.filter(function (b) { return b.luuCucBo; }).length;
     var oCanhBao = document.getElementById('canh-bao-cuc-bo');
@@ -301,5 +332,19 @@
     D.xoaBaiToanCoXacNhan(nutXoa.getAttribute('data-xoa'), veLai);
   });
 
-  veLai();
+  // Có máy chủ: danh sách là bài toán của chính doanh nghiệp đang đăng nhập (tài khoản mới thì trống).
+  // Không có máy chủ / máy chủ lỗi: dữ liệu mẫu, kèm dải báo rõ lý do.
+  var A = window.DnApi;
+  if (A && A.napBaiToan) {
+    dsThe.innerHTML = '<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm text-center text-text-muted font-body-md">Đang tải bài toán của bạn...</div>';
+    A.napBaiToan().then(function () {
+      A.veNguon(dsThe, true, '', 'bài toán của doanh nghiệp bạn');
+      veLai();
+    }, function (err) {
+      A.veNguon(dsThe, false, A.lyDoDuLieuMau(err), '');
+      veLai();
+    });
+  } else {
+    veLai();
+  }
 })();

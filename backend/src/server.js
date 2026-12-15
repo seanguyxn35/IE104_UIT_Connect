@@ -27,11 +27,22 @@ import { studentTeamsRouter } from './sv/06-quan-tri-nhom/don-gia-nhap.routes.js
 import { teamMemberRouter } from './sv/06-quan-tri-nhom/thanh-vien.routes.js';
 import { teamRecruitmentRouter } from './sv/06-quan-tri-nhom/tin-tuyen.routes.js';
 import { teamPortfolioRouter } from './sv/06-quan-tri-nhom/thanh-tich-nhom.routes.js';
+import { studentScholarshipsRouter } from './sv/10-hoc-bong-tai-tro/hoc-bong.routes.js';
+import { businessScholarshipsRouter } from './dn/10-hoc-bong-tai-tro/hoc-bong.routes.js';
+import { businessProfileRouter } from './dn/02-03-ho-so-doanh-nghiep/ho-so.routes.js';
+import { adminOverviewRouter } from './admin/01-tong-quan/tong-quan.routes.js';
+import { adminScholarshipsRouter } from './admin/05-duyet-hoc-bong/duyet-hoc-bong.routes.js';
+import { adminProblemsRouter } from './admin/02-duyet-bai-toan/duyet-bai-toan.routes.js';
+import { adminBusinessesRouter } from './admin/03-duyet-doanh-nghiep/duyet-doanh-nghiep.routes.js';
+import { adminLogRouter } from './admin/04-nhat-ky-duyet/nhat-ky.routes.js';
 import { businessInboxRouter } from './dn/08-hop-thu-ket-noi/hop-thu.routes.js';
 import { businessNegotiationsRouter } from './dn/09-16-dam-phan/dam-phan.routes.js';
 import { businessDashboardRouter } from './dn/01-ban-lam-viec/ban-lam-viec.routes.js';
 import { studentRdProblemsRouter } from './sv/09-13-bai-toan-rd/bai-toan-rd.routes.js';
+import { studentNegotiationsRouter } from './sv/14-dam-phan/dam-phan-sv.routes.js';
 import { businessProblemsRouter } from './dn/05-dang-bai-toan/bai-toan.routes.js';
+import { dangKyRouter } from './auth/dang-ky.routes.js';
+import { accountRouter } from './auth/tai-khoan.routes.js';
 import { authRouter } from './auth/auth.routes.js';
 import { publicRouter } from './public/public.routes.js';
 import { uploadsRouter } from './shared/taiTepLon.js';
@@ -44,7 +55,7 @@ app.use('/api/business-problems/import/confirm', express.json({ limit: '1mb' }))
 app.use(express.json());
 
 // Ghi log mỗi yêu cầu API (đối chiếu với tab Network khi kiểm thử). Không ghi mật khẩu, mã xác thực, token.
-const TRUONG_AN = new Set(['password', 'newPassword', 'code', 'resetToken']);
+const TRUONG_AN = new Set(['password', 'newPassword', 'currentPassword', 'code', 'resetToken']);
 function noiDungLog(body) {
   if (Buffer.isBuffer(body)) return `<tệp ${body.length} byte>`;
   return JSON.stringify(body ?? {}, (k, v) => (TRUONG_AN.has(k) ? '***' : v));
@@ -61,10 +72,13 @@ app.use('/api', (req, res, next) => {
 
 // Không cần phiên: dữ liệu công khai cho khách, đăng nhập. Mọi API khác đọc phiên rồi kiểm tra vai trò.
 app.use('/api/public', publicRouter);
+app.use('/api/auth/register', dangKyRouter);
 app.use('/api/auth', authRouter);
 app.use('/api', napPhien);
+app.use('/api/account', chiChoVaiTro('Student', 'Lecturer', 'Business'), accountRouter);
 const chiSv = chiChoVaiTro('Student');
 const chiDn = chiChoVaiTro('Business');
+const chiAdmin = chiChoVaiTro('Admin');
 app.use('/api/lab-applications', chiSv, labApplicationsRouter);
 app.use('/api/lab-topics', chiSv, labTopicsRouter);
 app.use('/api/student-search', chiSv, studentSearchRouter);
@@ -79,10 +93,19 @@ app.use('/api/student-cv', chiSv, studentCvRouter);
 app.use('/api/student-achievements', chiSv, studentAchievementsRouter);
 app.use('/api/student-showcase', chiSv, studentShowcaseRouter);
 app.use('/api/student-rd-problems', chiSv, studentRdProblemsRouter);
+app.use('/api/student-negotiations', chiSv, studentNegotiationsRouter);
+app.use('/api/student-scholarships', chiSv, studentScholarshipsRouter);
 app.use('/api/student-projects', chiSv, studentProjectsRouter);
 app.use('/api/student-teams', chiSv, teamProfileRouter, teamAvatarRouter, teamInviteRouter, teamMemberRouter,
   teamRecruitmentRouter, teamPortfolioRouter, studentTeamsRouter);
 app.use('/api/student-invitations', chiSv, myInvitationRouter);
+app.use('/api/business-profile', chiDn, businessProfileRouter);
+app.use('/api/admin/overview', chiAdmin, adminOverviewRouter);
+app.use('/api/admin/problems', chiAdmin, adminProblemsRouter);
+app.use('/api/admin/scholarships', chiAdmin, adminScholarshipsRouter);
+app.use('/api/admin/businesses', chiAdmin, adminBusinessesRouter);
+app.use('/api/admin/moderation-log', chiAdmin, adminLogRouter);
+app.use('/api/business-scholarships', chiDn, businessScholarshipsRouter);
 app.use('/api/business-problems', chiDn, businessProblemsRouter);
 app.use('/api/uploads', chiChoVaiTro('Student', 'Business'), uploadsRouter);
 app.use('/api/business-inbox', chiDn, businessInboxRouter);

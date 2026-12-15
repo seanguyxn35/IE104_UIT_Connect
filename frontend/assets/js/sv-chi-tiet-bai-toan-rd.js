@@ -103,6 +103,8 @@
         (oTep ? dong('Tệp', oTep) : '') + '</dl>' +
       lich + (p.lyDoTuChoi ? '<p class="text-body-sm text-red-700"><b>Lý do:</b> ' + esc(p.lyDoTuChoi) + '</p>' : '') +
       '<p class="text-body-xs text-text-secondary">' + esc(ghiChu) + '</p>' +
+      (p.tuMayChu && p.trangThai === 'dam-phan' && p.nguon !== 'lab' ? '<a class="w-full h-9 rounded bg-primary-container hover:bg-brand-blue-hover text-white text-body-sm font-semibold flex items-center justify-center gap-1.5" href="14_phong-dam-phan.html?phong=' + encodeURIComponent(p.idApi) + '">' +
+        '<span class="material-symbols-outlined text-[18px]">forum</span>Vào phòng đàm phán</a>' : '') +
       (duocRut ? '<button class="w-full h-9 rounded border border-red-200 text-red-700 hover:bg-red-50 text-body-sm font-semibold flex items-center justify-center gap-1.5" type="button" id="nut-rut-proposal">' +
         '<span class="material-symbols-outlined text-[18px]">undo</span>Rút proposal</button>' : '') +
       '</section>';

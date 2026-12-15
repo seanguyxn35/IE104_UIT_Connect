@@ -51,9 +51,9 @@
     Student: { ma: 'sv', ten: 'Sinh viên', trangChu: 'sv/01_trang-chu.html' },
     Lecturer: { ma: 'gv', ten: 'Giảng viên', trangChu: 'gv/01_trang-chu.html' },
     Business: { ma: 'dn', ten: 'Doanh nghiệp', trangChu: 'dn/01_ban-lam-viec.html' },
-    Admin: { ma: 'admin', ten: 'Quản trị viên', trangChu: null }
+    Admin: { ma: 'admin', ten: 'Quản trị viên', trangChu: 'admin/01_tong-quan.html' }
   };
-  var VAI_TRO_THEO_MA = { sv: 'Student', gv: 'Lecturer', dn: 'Business' };
+  var VAI_TRO_THEO_MA = { sv: 'Student', gv: 'Lecturer', dn: 'Business', admin: 'Admin' };
 
   var THONG_BAO_LOI = {
     INVALID_INPUT: 'Email hoặc mật khẩu chưa đúng định dạng.',

@@ -93,6 +93,49 @@
     };
   }
 
+  // Bài toán đầy đủ (GET /api/business-problems) → dạng bài toán mẫu của DN-04 / DN-15
+  var TT_DAY_DU = { Draft: 'nhap', Pending_Approval: 'cho-duyet', Open: 'dang-mo', In_Progress: 'dang-thuc-hien', Closed: 'da-dong', Rejected: 'tu-choi' };
+  var DOI_TUONG_NGUOC = { Team: 'nhom-sv', Lab: 'lab', Student: 'ca-nhan' };
+  var HINH_THUC_NGUOC = { Onsite: 'tai-dn', At_UIT: 'tai-uit', Remote: 'tu-xa', Hybrid: 'ket-hop' };
+  var MAU_NHOM = ['bg-primary-container text-on-primary', 'bg-tertiary-container text-on-tertiary', 'bg-brand-navy-dark text-on-primary'];
+  function trieu(v) { return v == null ? 0 : Math.round(Number(v) / 1000000); }
+  function baiToanDayDuTuApi(b) {
+    var max = trieu(b.funding), min = b.fundingMin != null ? trieu(b.fundingMin) : max;
+    return {
+      ma: b.code, tieuDe: b.title, loai: LOAI_BAI_TOAN[b.type] || 'ung-tuyen', linhVuc: linhVucTuTen(b.fieldName),
+      trangThai: TT_DAY_DU[b.status] || 'dang-mo', tomTat: b.summary || '', moTa: b.requirement || '',
+      tepDinhKem: (b.attachments || []).map(function (a) { return { ten: a.fileName, kichThuoc: dungLuong(a.sizeBytes) }; }),
+      kyNang: b.skills || [], doiTuong: (b.acceptedPartners || []).map(function (d) { return DOI_TUONG_NGUOC[d]; }).filter(Boolean),
+      quyMoNhom: { min: b.teamSizeMin || 0, max: b.teamSizeMax || 0 }, trl: b.trlLevel || 0, sanPham: b.deliverables || [],
+      tieuChi: b.selectionCriteria || '', yeuCauNda: !!b.ndaRequired,
+      nganSach: max ? { min: min, max: max } : null, thoaThuanNganSach: !max,
+      hanNop: b.deadline || '', ngayBatDau: b.startDate || '', thoiGian: b.durationWeeks || 0,
+      hinhThuc: HINH_THUC_NGUOC[b.workMode] || 'ket-hop', diaDiem: b.location || '',
+      moc: (b.milestones || []).map(function (m) { return { ten: m.name, tuan: m.dueWeek, phanTram: m.budgetPercent }; }),
+      ngayTao: gioVN(b.createdAt, 'ngay'), ngayLuu: gioVN(b.createdAt, 'ngay'), ngayNop: gioVN(b.createdAt, 'ngay'),
+      daTungDuyet: !!b.approvedAt, daSua: b.status === 'Pending_Approval' && !!b.approvedAt, lyDoTuChoi: b.rejectReason || '',
+      proposal: {
+        tong: b.proposalCount, moi: b.newProposalCount, loiMoi: b.invitationCount, ghiChu: b.proposalCount ? 'Nhóm nộp gần nhất' : '',
+        nhom: (b.recentPartners || []).map(function (ten, i) { return { kyHieu: kyHieu(ten), ten: ten, mau: MAU_NHOM[i % MAU_NHOM.length] }; })
+      }
+    };
+  }
+
+  // Tải bài toán của doanh nghiệp từ máy chủ và đặt làm nguồn cho DnBaiToan.layTatCa().
+  // Promise → true (đã dùng dữ liệu máy chủ) hoặc Error (giữ dữ liệu mẫu, trang tự báo lý do).
+  function napBaiToan() {
+    if (!coMayChu()) { var e0 = new Error('file'); e0.status = 0; return Promise.reject(e0); }
+    return goi('/api/business-problems').then(function (d) {
+      D.datBaiToanMayChu(d.problems.map(baiToanDayDuTuApi));
+      return true;
+    });
+  }
+
+  // Xóa mềm bài toán của doanh nghiệp. Promise → { code, declinedProposals }
+  function xoaBaiToan(ma, lyDo) {
+    return goi('/api/business-problems/' + encodeURIComponent(ma), { method: 'DELETE', body: JSON.stringify({ reason: lyDo || '' }) });
+  }
+
   function baiToanTuApi(b) {
     return { ma: b.code, tieuDe: b.title, trangThai: TT_BAI_TOAN[b.status] || 'dang-mo', linhVuc: linhVucTuTen(b.fieldName) };
   }
@@ -180,6 +223,8 @@
     goi: goi,
     proposalTuApi: proposalTuApi,
     baiToanTuApi: baiToanTuApi,
+    napBaiToan: napBaiToan,
+    xoaBaiToan: xoaBaiToan,
     phongTuApi: phongTuApi,
     veNguon: veNguon,
     lyDoDuLieuMau: lyDoDuLieuMau,

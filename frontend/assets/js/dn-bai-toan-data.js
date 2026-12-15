@@ -36,7 +36,8 @@
     'cho-duyet': { ten: 'Chờ duyệt', tab: 'Chờ Admin duyệt', icon: 'hourglass_empty', mau: 'bg-status-warning/20 text-on-surface' },
     'dang-mo': { ten: 'Đang mở', tab: 'Đang mở', icon: '', mau: 'bg-tertiary-fixed text-tertiary' },
     'dang-thuc-hien': { ten: 'Đang thực hiện', tab: 'Đang thực hiện', icon: 'sync', mau: 'bg-primary-fixed text-primary' },
-    'da-dong': { ten: 'Đã đóng', tab: 'Đã đóng', icon: 'lock', mau: 'bg-surface-container-high text-text-muted' }
+    'da-dong': { ten: 'Đã đóng', tab: 'Đã đóng', icon: 'lock', mau: 'bg-surface-container-high text-text-muted' },
+    'tu-choi': { ten: 'Bị từ chối', tab: 'Bị từ chối', icon: 'block', mau: 'bg-error-container text-on-error-container' }
   };
 
   var DOI_TUONG = {
@@ -738,8 +739,16 @@
     } catch (e) { return false; }
   }
 
-  // Trả về danh sách bài toán: dữ liệu mẫu (đã áp bản sửa cục bộ) + bài toán tạo mới trên trình duyệt.
+  // Bài toán của doanh nghiệp đang đăng nhập lấy từ máy chủ (dn-api.js: napBaiToan). null = chưa có máy chủ, dùng dữ liệu mẫu.
+  var duLieuMayChu = null;
+  function datBaiToanMayChu(ds) {
+    duLieuMayChu = ds ? ds.map(function (b) { b.tuMayChu = true; return b; }) : null;
+  }
+  function dangDungMayChu() { return duLieuMayChu !== null; }
+
+  // Trả về danh sách bài toán: bài của doanh nghiệp trên máy chủ, hoặc (không có máy chủ) dữ liệu mẫu đã áp bản sửa cục bộ.
   function layTatCa() {
+    if (duLieuMayChu) return duLieuMayChu.map(nhanBan);
     var kho = docKho();
     var ketQua = [];
     var daCo = {};
@@ -805,6 +814,11 @@
   function kiemTraXoa(ma) {
     var b = layTheoMa(ma);
     if (!b) return { duoc: false, lyDo: 'Không tìm thấy bài toán.' };
+    if (b.tuMayChu) {
+      // Dữ liệu máy chủ: máy chủ kiểm tra lại (bài đang thực hiện / đã ký không xóa được)
+      if (b.trangThai === 'dang-thuc-hien') return { duoc: false, lyDo: 'Bài toán đang thực hiện theo thỏa thuận đã ký nên không xóa được.' };
+      return { duoc: true, canLyDo: daTungDuyet(b), soProposal: (b.proposal && b.proposal.tong) || 0, soPhong: 0 };
+    }
     if (b.trangThai === 'dang-thuc-hien') {
       return { duoc: false, lyDo: 'Bài toán đang thực hiện theo thỏa thuận đã ký nên không xóa được.' };
     }
@@ -964,6 +978,15 @@
     if (!kt.duoc) { thongBao('Không xóa được: ' + kt.lyDo, 'canh-bao'); return; }
     var laNhap = b.trangThai === 'nhap';
     function thucHien(lyDo) {
+      if (b.tuMayChu) {
+        window.DnApi.xoaBaiToan(ma, lyDo).then(function (kqMayChu) {
+          duLieuMayChu = duLieuMayChu.filter(function (x) { return x.ma !== ma; });
+          if (sauKhiXoa) sauKhiXoa(true);
+          thongBao('Đã xóa bài đăng ' + ma + (lyDo ? ' (đã ghi lý do)' : '') + '.' +
+            (kqMayChu.declinedProposals ? ' ' + kqMayChu.declinedProposals + ' proposal đang xử lý đã chuyển sang "Từ chối".' : ''));
+        }, function (err) { thongBao('Không xóa được: ' + err.message, 'loi'); });
+        return;
+      }
       var kq = xoa(ma, lyDo);
       if (!kq.ok) { thongBao('Không xóa được: trình duyệt đang chặn lưu dữ liệu cục bộ.', 'loi'); return; }
       if (sauKhiXoa) sauKhiXoa(true);
@@ -1174,6 +1197,8 @@
     soNgayToi: soNgayToi,
     tenLinhVuc: tenLinhVuc,
     layTatCa: layTatCa,
+    datBaiToanMayChu: datBaiToanMayChu,
+    dangDungMayChu: dangDungMayChu,
     layTheoMa: layTheoMa,
     luu: luu,
     xoa: xoa,

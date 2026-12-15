@@ -19,7 +19,12 @@ backend/
 │   │   ├── resourceOwnership.js   # quy tắc SV sở hữu tài nguyên (nhóm đang tham gia / cá nhân)
 │   │   ├── rdFiles.js             # bucket "rd-files" của bài toán R&D, thời hạn liên kết ký tạm
 │   │   └── taiTepLon.js           # /api/uploads + tepDaTai(): tệp > 4 MB đi thẳng lên Storage (Vercel chặn thân > 4,5 MB)
-│   ├── auth/                      # /api/auth – đăng nhập, đăng xuất, quên mật khẩu (auth/01, 02, 07, 08, 14, 15)
+│   ├── admin/                     # chỉ vai trò Admin (chiAdmin ở server.js)
+│   │   ├── 01-tong-quan/              # tong-quan.* – /api/admin/overview
+│   │   ├── 02-duyet-bai-toan/         # duyet-bai-toan.* – /api/admin/problems (duyệt / từ chối bài toán R&D)
+│   │   ├── 03-duyet-doanh-nghiep/     # duyet-doanh-nghiep.* – /api/admin/businesses (xem giấy phép, xác minh / từ chối)
+│   │   └── 04-nhat-ky-duyet/          # nhat-ky.* – /api/admin/moderation-log
+│   ├── auth/                      # /api/auth – đăng nhập, đăng xuất, quên mật khẩu (auth/01, 02, 07, 08, 14, 15); dang-ky.* – `/api/auth/register*` (auth/03–06, 09–13); tai-khoan.* – /api/account (Cài đặt tài khoản SV-11, DN-12)
 │   ├── public/                    # /api/public – trang tổng quan, trang khách (không cần đăng nhập)
 │   ├── sv/
 │   │   ├── 04-ho-so-nang-luc-cv/
@@ -31,23 +36,27 @@ backend/
 │   │   │   ├── cong-trinh-trung-bay.* # /api/student-showcase
 │   │   │   ├── cv.*                   # /api/student-cv (gom dữ liệu CV)
 │   │   │   └── cv-pdf.service.js      # dựng PDF của CV bằng trình duyệt chạy ẩn
+│   │   ├── 10-hoc-bong-tai-tro/       # hoc-bong.* – /api/student-scholarships (xem, ứng tuyển kèm CV, rút đơn)
 │   │   ├── 05-de-tai-cua-toi/         # de-tai.* – /api/student-projects
 │   │   ├── 06-quan-tri-nhom/          # don-gia-nhap.* (duyệt đơn xin vào nhóm), ho-so-nhom.* (tab Thông tin nhóm), anh-nhom.* (ảnh nhóm), loi-moi.* (lời mời), thanh-vien.*, tin-tuyen.*, thanh-tich-nhom.* (3 tab còn lại) – /api/student-teams, /api/student-invitations
 │   │   ├── 01-trang-chu/             # tim-kiem.* – /api/student-search (tìm gộp ở trang chủ SV)
 │   │   ├── 07-cho-ghep-nhom/          # ung-tuyen-lab.* – /api/lab-applications (R1, R2, R3); de-tai-lab.* – /api/lab-topics (tìm kiếm, lọc)
 │   │   ├── 08-co-van/                 # danh-ba-giang-vien.* – /api/advisors; yeu-cau-co-van.* – /api/advisor-requests
-│   │   └── 09-13-bai-toan-rd/         # bai-toan-rd.* – /api/student-rd-problems
+│   │   ├── 09-13-bai-toan-rd/         # bai-toan-rd.* – /api/student-rd-problems
+│   │   └── 14-dam-phan/               # dam-phan-sv.* – /api/student-negotiations (phòng đàm phán phía SV / nhóm)
 │   └── dn/
+│       ├── 02-03-ho-so-doanh-nghiep/  # ho-so.* – /api/business-profile (sửa hồ sơ, tải giấy phép ĐKKD)
+│       ├── 10-hoc-bong-tai-tro/       # hoc-bong.* – /api/business-scholarships (đăng chương trình, xem CV ứng viên, trao / từ chối)
 │       ├── 01-ban-lam-viec/           # ban-lam-viec.* – /api/business-dashboard
 │       ├── 05-dang-bai-toan/          # bai-toan.*, kiem-tra.js – /api/business-problems
 │       ├── 08-hop-thu-ket-noi/        # hop-thu.* – /api/business-inbox
 │       └── 09-16-dam-phan/            # dam-phan.* – /api/business-negotiations
-├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:student-search, test:advisors, seed:dn-files
+├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:student-search, test:advisors, test:hoc-bong, test:hoc-bong-dn, test:sv-dam-phan, test:admin, seed:dn-files
 ├── .env.example                   # mẫu biến môi trường (file .env thật không commit)
 └── package.json
 ```
 
-Chưa có backend: các màn SV khác, DN 02–04, 06, 07 và 10–15, toàn bộ GV và Admin. DN-05 đã gọi API khi gửi duyệt bài mới
+Chưa có backend: các màn SV khác, DN 04, 06, 07 và 11–15, toàn bộ GV. Admin mới có duyệt bài toán R&D và hồ sơ doanh nghiệp (chưa có duyệt tin tuyển dụng, tài nguyên bị báo cáo, học bổng, quản lý tài khoản). DN-05 đã gọi API khi gửi duyệt bài mới
 (DN-04/14/15, bản nháp và sửa bài vẫn lưu tạm ở trình duyệt).
 Thư mục của vai trò / màn hình chỉ tạo khi có code.
 
@@ -70,9 +79,41 @@ npm start                # http://localhost:3000   (npm run dev: tự khởi đ�
 |---|---|---|
 | `GET` | `/api/public/overview` | **Không cần đăng nhập.** Trang tổng quan: `{ stats: { openProblems, inProgressProblems, partners, totalFunding }, problems, partners }`. Chỉ bài Open / In_Progress; không có dữ liệu sinh viên, tệp đính kèm, dữ liệu riêng của người xem. Lưu đệm 60 giây |
 | `GET` | `/api/public/problems/:code` | **Không cần đăng nhập.** Chi tiết đề bài (mô tả, mốc, quy mô nhóm...) không có tệp đính kèm → 200; chưa công khai / không có → 404 `PROBLEM_NOT_FOUND`; mã sai → 400 |
+| `GET` | `/api/public/scholarships` | **Không cần đăng nhập.** Chương trình học bổng / quỹ đề tài đang nhận đơn (`Open`, chưa quá hạn): `{ programs: [{ code, type, providerType, provider: { name, industry, logoUrl, isBusiness }, title, description, field, amount, amountUnit, slots, benefits, requirements, deadline, daysLeft, featured }] }`. Không có dữ liệu cá nhân |
+| `GET` | `/api/student-scholarships` | SV. Như API công khai, thêm `eligibility: { eligible, reasons }` (tính ở máy chủ từ GPA, điểm rèn luyện, năm học, khoa; **không trả GPA / ĐRL**) và `application` (đơn của chính SV hoặc `null`) |
+| `GET` | `/api/student-scholarships/:code` | SV. Chi tiết một chương trình (mã không phân biệt hoa thường) + `open`, `eligibility`, `application` → 200; không có → 404 `PROGRAM_NOT_FOUND`; mã sai → 400 |
+| `GET` | `/api/student-scholarships/applications` | SV. Đơn của tôi (tab "Đã ứng tuyển"): `{ applications: [{ id, status, appliedAt, proposalTitle, shareScores, program }] }` |
+| `POST` | `/api/student-scholarships/:code/applications` | SV. `{ "shareScores": bool (bắt buộc), "message"? (≤ 500), "proposalTitle"? (10–150, bắt buộc với quỹ đề tài) }` → 201 `{ id, status, appliedAt }`. CV được chụp lại lúc nộp (`cv_snapshot`), chỉ gồm phần SV đang công khai; GPA / ĐRL chỉ khi `shareScores`. 400 `INVALID_INPUT` / `SHARE_SCORES_REQUIRED` (chương trình xét GPA / ĐRL mà không đồng ý gửi); 404 `PROGRAM_NOT_FOUND`; 409 `PROGRAM_CLOSED` / `NOT_ELIGIBLE` / `ALREADY_APPLIED` |
+| `POST` | `/api/student-scholarships/applications/:id/withdraw` | SV. Rút đơn đang `Submitted` / `Under_Review` → 200 `{ status: "Withdrawn" }`; đơn người khác / không có → 404 `APPLICATION_NOT_FOUND`; đã xử lý hoặc đã rút → 409 `INVALID_STATE`. Nộp lại được nếu còn hạn (dùng lại dòng cũ) |
+| `GET` | `/api/business-scholarships/options` | DN. `{ fields, faculties }` cho biểu mẫu đăng chương trình |
+| `GET` | `/api/business-scholarships` | DN. Chương trình của chính DN (mọi trạng thái), kèm `applications: { total, pending, awarded }` và `visible` (đang `Open` và chưa quá hạn) |
+| `POST` | `/api/business-scholarships` | DN. `{ type (Scholarship/Research_Fund), title (10–200), description (20–3000), amount, amountUnit, deadline (YYYY-MM-DD), status? (Draft/Open, mặc định Open), slots?, fieldId?, benefits? (≤ 6, mỗi mục ≤ 60), minGpa?, minTrainingScore?, minStudyYear?, maxStudyYear?, language?, other?, facultyIds? }` → 201 (mã tự sinh `HB-<năm>-XXXXX`, nhà tài trợ là DN đăng nhập); sai dữ liệu / đăng với hạn nộp đã qua → 400 `INVALID_INPUT` |
+| `PUT` | `/api/business-scholarships/:id` | DN. Sửa (cùng thân như POST; `status: "Closed"` để giữ nguyên chương trình đã đóng). Đã có đơn ứng tuyển thì **không đổi** loại, mức hỗ trợ, điều kiện xét, không về nháp → 409 `HAS_APPLICATIONS`; số suất thấp hơn số đã trao → 409 `SLOTS_BELOW_AWARDED`; của DN khác → 404 `PROGRAM_NOT_FOUND` |
+| `POST` | `/api/business-scholarships/:id/close` / `reopen` | DN. Đóng nhận đơn / mở lại → 200; sai trạng thái → 409 `INVALID_STATE`; mở lại khi hạn nộp đã qua → 409 `DEADLINE_PASSED` |
+| `DELETE` | `/api/business-scholarships/:id` | DN. Chỉ xóa bản nháp chưa có đơn → 204; đã đăng → 409 `INVALID_STATE`; có đơn → 409 `HAS_APPLICATIONS` |
+| `GET` | `/api/business-scholarships/:id/applications` | DN. Đơn của chương trình (trừ đơn đã rút): `{ program, applications: [{ id, status, appliedAt, message, proposalTitle, shareScores, cv }] }`; `cv` là bản chụp lúc SV nộp, GPA / ĐRL chỉ có khi SV đồng ý |
+| `POST` | `/api/business-scholarships/applications/:applicationId/decision` | DN. `{ "status": "Under_Review" \| "Awarded" \| "Rejected" }` → 200. `Submitted` → `Under_Review` / `Awarded` / `Rejected`; `Awarded` / `Rejected` là cuối. 409 `INVALID_STATE`; trao quá số suất → 409 `SLOTS_FULL`; của DN khác → 404 `APPLICATION_NOT_FOUND` |
+| `GET` | `/api/business-profile` | DN. Hồ sơ của chính DN: `{ companyName, taxCode, website, industry, address, description, email, verifiedStatus, hasLicense, submittedAt, reviewedAt, lastReview (khi bị từ chối: lý do), locked: { companyName, license } }`. Không trả đường dẫn tệp |
+| `PATCH` | `/api/business-profile` | DN. `{ companyName (3–255), website? (http/https), industry? (≤150), address? (≤255), description? (≤2000) }` → 200. Mã số thuế không sửa qua API; đã `Verified` mà đổi tên → 409 `FIELD_LOCKED` |
+| `PUT` / `GET` | `/api/business-profile/license` | DN. PUT: thân là tệp PDF/JPG/PNG ≤ 5 MB (kiểm tra nội dung tệp, sai → 415) → hồ sơ về `Pending`, vào hàng chờ Admin; đã `Verified` → 409 `ALREADY_VERIFIED`. GET: 302 liên kết ký tạm 60 s tới giấy phép của chính DN. Bucket riêng tư `evidence`, thư mục `business-<id>/` |
+| `GET` | `/api/account/settings` | SV / GV / DN. Cài đặt tài khoản: `{ email, role, createdAt, lastLoginAt, notifications: { Connection, Review, Team, System: bật/tắt } }` (DN không có `Team`; chưa có dòng = bật) |
+| `PUT` | `/api/account/notifications` | `{ category, enabled: boolean }` → 200; loại sai / DN chọn `Team` / không phải boolean → 400 |
+| `POST` | `/api/account/password` | `{ currentPassword, newPassword }` → 200, đăng xuất mọi thiết bị khác (giữ phiên đang dùng). Sai mật khẩu hiện tại → 400 `WRONG_CURRENT_PASSWORD` (không dùng 401 để giao diện khỏi hiểu là hết phiên) và phải chờ 30 s (429); yếu → 400 `WEAK_PASSWORD`; trùng cũ → 400 `SAME_PASSWORD` |
+| `GET` | `/api/admin/overview` | Admin. `{ problems: { pending, published, rejected }, businesses: { pendingWithLicense, pendingNoLicense, verified, rejected } }` |
+| `GET` | `/api/admin/problems?status=&q=` | Admin. Bài toán R&D (tối đa 200, kèm `truncated`); `status`: `Pending_Approval`/`Open`/`In_Progress`/`Closed`/`Rejected`, sai → 400 |
+| `GET` | `/api/admin/problems/:id` | Admin. Chi tiết đề bài, kỹ năng, mốc nghiệm thu, doanh nghiệp, lịch sử duyệt → 200 / 404 |
+| `POST` | `/api/admin/problems/:id/decision` | Admin. `{ decision: "Approved" | "Rejected", reason? }`; từ chối bắt buộc lý do 10–500 ký tự (400). Chỉ từ `Pending_Approval`: duyệt → `Open`, từ chối → `Rejected`; sai trạng thái / hai Admin cùng lúc → 409 `INVALID_STATE`. Chạy bằng hàm CSDL `admin_duyet_bai_toan` (khóa dòng, ghi `moderation_log`, thông báo cho DN) |
+| `GET` | `/api/admin/businesses?status=&q=`, `/api/admin/businesses/:id` | Admin. Hồ sơ doanh nghiệp (`status`: `Pending`/`Verified`/`Rejected`) và chi tiết kèm lịch sử duyệt |
+| `GET` | `/api/admin/businesses/:id/license` | Admin. 302 liên kết ký tạm 60 s tới giấy phép → 404 `LICENSE_NOT_FOUND` |
+| `POST` | `/api/admin/businesses/:id/decision` | Admin. Cùng thân như duyệt bài toán. Chỉ từ `Pending`; duyệt khi chưa có giấy phép → 409 `NO_LICENSE`; hàm CSDL `admin_duyet_doanh_nghiep` |
+| `GET` | `/api/admin/moderation-log` | Admin. 100 quyết định gần nhất, kèm tên đối tượng và Admin |
 | `POST` | `/api/uploads` | SV / DN. Tệp lớn (Vercel chặn thân yêu cầu > 4,5 MB): `{ size }` (≤ 25 MB) → 201 `{ key, url }`; trình duyệt PUT tệp lên `url` (Supabase Storage, bucket riêng tư `uploads`), rồi gọi API tải tệp như cũ **không kèm thân**, chỉ kèm header `X-Upload-Key: <key>`. Áp dụng cho minh chứng, PDF SV-05, tệp SV-08, proposal SV-13, Excel DN. Key sai / của người khác / đã dùng → 400 `UPLOAD_NOT_FOUND`; vượt giới hạn của API → 413 `FILE_TOO_LARGE`. Giao diện gọi qua `frontend/assets/js/tai-tep-lon.js` |
 | `POST` | `/api/auth/login` | Đăng nhập `{ email, password, remember?, portal: "uit"|"business" }` → 200 `{ user }` + cookie HttpOnly `uitc_session`. 400 `INVALID_INPUT` / `INVALID_EMAIL` (SV phải là MSSV 8 số @gm.uit.edu.vn), 401 `INVALID_CREDENTIALS`, 403 `WRONG_PORTAL` / `ACCOUNT_DISABLED` / `EMAIL_NOT_VERIFIED`, 429 `TOO_MANY_ATTEMPTS` (vừa nhập sai mật khẩu: chờ 30 giây mới nhập lại) |
 | `GET` / `POST` | `/api/auth/me`, `/api/auth/logout` | Người dùng của phiên → 200 `{ user }` / 401 `UNAUTHENTICATED`; đăng xuất → 204 (thu hồi phiên) |
+| `GET` / `POST` | `/api/auth/register/options`, `/api/auth/register`, `/register/resend`, `/register/verify` | Đăng ký `role: student|lecturer|business`: `options` trả khoa, ngành; `register` tạo tài khoản + hồ sơ (201, 400 `INVALID_INPUT` / `INVALID_EMAIL` / `WEAK_PASSWORD` / `TERMS_REQUIRED`, 409 `EMAIL_TAKEN` / `CODE_TAKEN`) và in mã 6 số ra log; `resend` (202, 429 `RESEND_TOO_SOON`); `verify` (200 `{ role }`, 400 `INVALID_CODE`, 410 `CODE_EXPIRED`, 429 sau 5 lần sai). Chưa xác thực email thì chưa đăng nhập được (403 `EMAIL_NOT_VERIFIED`). |
+| `GET` | `/api/business-problems`, `/api/business-problems/:code` | (chỉ DN) Bài toán R&D của chính doanh nghiệp, mọi trạng thái, kèm số proposal / lời mời / mốc / tệp; `:code` của DN khác → 404 `PROBLEM_NOT_FOUND` |
+| `GET` | `/api/account/notifications/unread-count` | Số thông báo chưa đọc của tài khoản đăng nhập → 200 `{ unread }` (chuông ở header) |
+| `PUT` / `DELETE` | `/api/business-problems/:code` | Sửa (cùng thân với POST; chỉ bài `Open` / `Rejected`, sau đó về `Pending_Approval`; 409 `INVALID_STATE`) / xóa mềm `{ reason }` (bài đã duyệt cần lý do ≥ 10 ký tự, 400 `REASON_REQUIRED`; 409 `IN_PROGRESS`). Cần migration 024 |
 | `POST` | `/api/auth/password-reset/request|verify|confirm` | Quên mật khẩu: gửi mã 6 số (202, gửi lại sau 60 giây, mã in ra log máy chủ vì chưa có dịch vụ email) → xác thực mã (200 `{ resetToken }`, 400 `INVALID_CODE`, 410 `CODE_EXPIRED`) → đặt mật khẩu mới (204, 400 `WEAK_PASSWORD`, 410 `TOKEN_EXPIRED`; thu hồi mọi phiên cũ) |
 | `POST` | `/api/lab-applications` | SV (người đăng nhập; `AUTH_MODE=test` không kèm phiên thì dùng `TEST_STUDENT_ID`) ứng tuyển đề tài `{ "topicId": 9001 }`. 404 `TOPIC_NOT_FOUND`; 409 `TOPIC_CLOSED` (không `Open` hoặc quá hạn) / `ALREADY_APPLIED` / `TOPIC_FULL` |
 | `GET` | `/api/student-search?q=&faculty=&field=&limit=` | SV-01: tìm gộp tài nguyên `Published`, đề tài Lab, giảng viên, bài toán R&D công khai. `q` bắt buộc 2–100 ký tự (không phân biệt dấu, mọi từ phải khớp); `limit` 1–10 mỗi nhóm (mặc định 4); `faculty` không áp cho bài toán R&D. → `{ q, total, groups: { resources, topics, lecturers, businesses } }` (mỗi nhóm `{ total, items }`). 400 `INVALID_INPUT` |
@@ -172,7 +213,14 @@ Hồ sơ nhóm: dữ liệu thử `database/seed_team_profile.sql`; kiểm thử
 
 **Thành viên, tin tuyển, thành tích nhóm:** cần migration `013`. Rời nhóm, mời ra, chuyển quyền, lưu / đóng / xóa tin chạy bằng hàm CSDL (khóa dòng nhóm); chỉ mục `ux_team_member_leader` chặn hai Leader. Thành tích nhóm là tự khai, ghi thẳng bằng service. Thành viên được chỉ định bằng MSSV, không nhận `studentId`. `GET /api/student-teams/:teamId` trả thêm `portfolio { achievements, works }`; `.../applications` trả thêm `responseRate`. Kiểm thử: `npm run test:team-manage`.
 
-Phân quyền: `/api/student-*`, `/api/lab-applications`, `/api/lab-topics`, `/api/student-search`, `/api/advisors`, `/api/advisor-requests`, `/api/profile-visibility` chỉ cho vai trò `Student`, `/api/business-*` chỉ cho `Business` (sai vai trò → 403 `FORBIDDEN_ROLE`; không có phiên và `AUTH_MODE=session` → 401 `UNAUTHENTICATED`). Kiểm thử API công khai: `npm run test:public` (chỉ đọc). Kiểm thử đăng nhập: `npm run test:auth` (cần migration 007 + `database/seed_auth.sql`; khởi động lại máy chủ trước mỗi lần).
+Sửa / xóa bài toán DN: `npm run test:dn-sua-xoa` (cần migration 024; dùng DN 9511, 9501, Admin 9001).
+Danh sách bài toán DN: `npm run test:dn-ds-bai-toan` (máy chủ `AUTH_MODE=session`; tạo và dọn DN `testls.dn@rd-ls.example`).
+Đăng ký: `npm run test:dang-ky` (máy chủ chạy `AUTH_MODE=session DANG_NHAP_CHO_MS=800`; tự dọn các email `testdk`, 43 ca).
+Cài đặt tài khoản: `npm run test:tai-khoan` (máy chủ chạy `AUTH_MODE=session DANG_NHAP_CHO_MS=800`; cần migration 023 cho ca cuối; đổi mật khẩu DN 9511 rồi đặt lại).
+
+Admin duyệt: cần migration `021` và tài khoản Admin từ `seed_auth.sql`. Kiểm thử: `npm run test:admin` (`AUTH_MODE=session`, khởi động lại máy chủ trước; tạm đổi trạng thái hồ sơ DN 9511 rồi khôi phục, tự dọn bài toán `[TEST ADM]`).
+
+Phân quyền: `/api/student-*`, `/api/lab-applications`, `/api/lab-topics`, `/api/student-search`, `/api/advisors`, `/api/advisor-requests`, `/api/profile-visibility` chỉ cho vai trò `Student`, `/api/business-*` chỉ cho `Business`, `/api/admin/*` chỉ cho `Admin` (sai vai trò → 403 `FORBIDDEN_ROLE`; không có phiên và `AUTH_MODE=session` → 401 `UNAUTHENTICATED`). Kiểm thử API công khai: `npm run test:public` (chỉ đọc). Kiểm thử đăng nhập: `npm run test:auth` (cần migration 007 + `database/seed_auth.sql`; khởi động lại máy chủ trước mỗi lần).
 
 Kiểm thử API bài toán R&D phía SV (cần máy chủ đang chạy, đã chạy migration 006 + `database/seed_sv_rd.sql`): `npm run test:sv-rd` (tự dọn dữ liệu đã tạo).
 

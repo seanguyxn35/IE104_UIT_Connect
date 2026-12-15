@@ -28,6 +28,15 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: backend/scripts/test-public-api.js
 - Quy tắc: CLAUDE.md mục 5 (API công khai), mục 6 (trang công khai cho khách)
 
+## Trang công khai: Học bổng & tài trợ
+
+- Trang: frontend/index.html (mục `#hoc-bong`, có link trên thanh menu)
+- JS: frontend/assets/js/hoc-bong-cong-khai.js, hoc-bong-data.js (dữ liệu mẫu và hàm hiển thị dùng chung với SV-10, DN-10; trường khớp bảng scholarship_program)
+- Backend: `GET /api/public/scholarships` (backend/src/public/public.routes.js, dùng lại `listPublicPrograms` của SV-10). Không có máy chủ hoặc chưa có chương trình nào thì dùng dữ liệu mẫu và hiện chip "Dữ liệu minh họa"
+- Bảng: scholarship_program, scholarship_eligible_faculty, business_profile (logo, tên doanh nghiệp)
+- Test: backend/scripts/test-hoc-bong-api.js (mục 6)
+- Quy tắc: khách xem điều kiện, không thấy "Bạn đủ điều kiện". Luồng: "Xem chi tiết" → màn đăng nhập UIT SSO (`next` mang mã suất) → SV-10 mở hộp chi tiết đúng chương trình bằng `?ma=<mã>`
+
 ## Tải tệp lớn (dùng chung)
 
 - Trang: các trang có tải tệp (SV-04, SV-05, SV-08, SV-13, DN-04)
@@ -242,11 +251,12 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 ## SV-10 Học bổng & tài trợ
 
 - Trang: frontend/pages/sv/10_hoc-bong-tai-tro.html
-- JS: frontend/assets/js/hoc-bong.js
-- Backend: chưa có API (tìm, lọc, chia tab trên thẻ mẫu trong trang)
-- Bảng: chưa dùng
-- Test: chưa có
-- Quy tắc: CLAUDE.md mục 2 (danh sách UC)
+- JS: frontend/assets/js/hoc-bong.js (lọc, chi tiết, ứng tuyển, rút đơn; nhận `?ma=<mã>` từ trang công khai để mở đúng chương trình)
+- Backend: backend/src/sv/10-hoc-bong-tai-tro/hoc-bong.routes.js, hoc-bong.service.js (dùng lại `getCv` của SV-04)
+- Bảng: scholarship_program, scholarship_eligible_faculty, scholarship_application (cv_snapshot, share_scores: migration 020), business_profile, student_profile
+- Dữ liệu mẫu: database/seed_scholarship.sql (nhà tài trợ là DN có thật trong seed_dn.sql, nội dung minh họa)
+- Test: backend/scripts/test-hoc-bong-api.js (`npm run test:hoc-bong`), tests/unit/hoc-bong-dieu-kien.test.js
+- Quy tắc: CLAUDE.md mục 3 (Học bổng & tài trợ)
 
 ---
 
@@ -258,6 +268,39 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Bảng: business_problem, cộng các bảng của DN-08, DN-09
 - Test: chưa có
 - Quy tắc: CLAUDE.md mục 5 (DN-01)
+
+## SV-11 / DN-12 Cài đặt tài khoản
+
+- Trang: frontend/pages/sv/11_cai-dat-tai-khoan.html, dn/12_cai-dat-tai-khoan.html (nội dung do JS nối API)
+- JS: frontend/assets/js/tai-khoan.js
+- Backend: backend/src/auth/tai-khoan.routes.js, tai-khoan.service.js (/api/account; dùng lại băm scrypt của auth.service.js)
+- Bảng: account (password_hash), login_session, notification_setting; hàm gui_thong_bao (migration 023: thông báo của Admin tôn trọng công tắc)
+- Test: backend/scripts/test-tai-khoan-api.js (npm run test:tai-khoan)
+- Quy tắc: đổi mật khẩu phải nhập đúng mật khẩu hiện tại, mới ≥ 8 ký tự có chữ hoa, thường, số, ký tự đặc biệt; đổi xong đăng xuất thiết bị khác. Công tắc thông báo theo 4 loại (DN không có Nhóm). Chưa có: màn đọc thông báo (chuông), đổi email, đổi ảnh đại diện ở màn này
+
+---
+
+## DN-02 / DN-03 Hồ sơ doanh nghiệp và giấy tờ xác minh
+
+- Trang: frontend/pages/dn/02_ho-so-doanh-nghiep.html, 03_ho-so-giay-to-xac-minh.html (nội dung do JS dựng); dn/01, 06, 07 đọc trạng thái xác minh thật
+- JS: frontend/assets/js/dn-ho-so.js, dn-xac-minh-trang-thai.js
+- Backend: backend/src/dn/02-03-ho-so-doanh-nghiep/ho-so.routes.js, ho-so.service.js (dùng lại bucket evidence của SV-04)
+- Bảng: business_profile (verification_submitted_at, reviewed_at: migration 021), bucket evidence thư mục business-<id>/
+- Test: backend/scripts/test-admin-api.js (npm run test:admin, phần 4 và 5)
+- Quy tắc: DN tự sửa thông tin; trạng thái xác minh chỉ Admin đổi; đã Verified thì khóa tên và giấy phép; tải giấy phép thì về Pending. Chưa có: logo, "Lĩnh vực quan tâm hợp tác" (chưa có bảng)
+
+---
+
+## ADM-01..04 Admin duyệt
+
+- Trang: frontend/pages/admin/01_tong-quan.html, 02_duyet-bai-toan.html, 03_duyet-doanh-nghiep.html, 04_nhat-ky-duyet.html
+- JS: frontend/assets/js/admin-chung.js, admin-tong-quan.js, admin-duyet-bai-toan.js, admin-duyet-doanh-nghiep.js, admin-nhat-ky.js
+- Backend: backend/src/admin/01-tong-quan, 02-duyet-bai-toan, 03-duyet-doanh-nghiep, 04-nhat-ky-duyet (chỉ vai trò Admin)
+- Bảng: business_problem (reviewed_at), business_profile, moderation_log, notification; hàm admin_duyet_bai_toan, admin_duyet_doanh_nghiep (migration 021)
+- Test: backend/scripts/test-admin-api.js (npm run test:admin)
+- Quy tắc: bài Pending_Approval → Open / Rejected; hồ sơ Pending → Verified / Rejected, duyệt cần có giấy phép; từ chối cần lý do 10–500 ký tự; mọi quyết định ghi moderation_log và báo cho DN. Chưa làm: duyệt tin tuyển dụng, tài nguyên bị báo cáo, học bổng, quản lý tài khoản Admin
+
+---
 
 ## DN-04 / 15 Danh sách và chi tiết bài toán
 
@@ -304,6 +347,17 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: backend/scripts/test-sv-rd-api.js (chỉ phần proposal của SV hiện ở hộp thư)
 - Quy tắc: CLAUDE.md mục 5 (DN-08), mục 9
 
+## DN-10 Học bổng & tài trợ
+
+- Trang: frontend/pages/dn/10_hoc-bong-tai-tro.html
+- JS: frontend/assets/js/dn-hoc-bong.js (đăng / sửa / đóng / mở lại / xóa nháp, xem CV ứng viên, trao hoặc từ chối)
+- Backend: backend/src/dn/10-hoc-bong-tai-tro/hoc-bong.routes.js, hoc-bong.service.js (dùng chung `homNayVN`, `soNgayCon` của SV-10)
+- Bảng: scholarship_program, scholarship_eligible_faculty, scholarship_application (cv_snapshot, share_scores)
+- Test: backend/scripts/test-hoc-bong-dn-api.js (`npm run test:hoc-bong-dn`), tests/unit/hoc-bong-dn-kiem-tra.test.js
+- Quy tắc: CLAUDE.md mục 3 (Học bổng & tài trợ)
+
+---
+
 ## DN-09 / DN-16 Không gian đàm phán
 
 - Trang: frontend/pages/dn/09_khong-gian-dam-phan.html, 16_phong-dam-phan.html
@@ -315,10 +369,20 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 
 ---
 
+## SV-14 Phòng đàm phán phía SV / nhóm
+
+- Trang: frontend/pages/sv/14_phong-dam-phan.html (vào từ SV-13 "Vào phòng đàm phán" và menu trái)
+- JS: frontend/assets/js/sv-dam-phan.js
+- Backend: backend/src/sv/14-dam-phan/dam-phan-sv.routes.js, dam-phan-sv.service.js (dùng lại hàm dùng chung của backend/src/dn/09-16-dam-phan/dam-phan.service.js)
+- Bảng: connection_request, connection_step, connection_message, connection_meeting, rd_attachment, business_problem (không migration mới)
+- Test: npm run test:sv-dam-phan (39 ca)
+- Quy tắc: CLAUDE.md mục 3 "Kết nối DN"; chỉ Leader xác nhận bước; mọi thành viên xem và nhắn tin
+
+---
+
 ## Màn mới có giao diện (chưa gọi API)
 
-- Đăng ký: auth 03–06 (SV/GV), auth 09–13 (DN)
-- SV: 01 (trừ thanh tìm kiếm), 02 (trừ tìm kiếm và bộ lọc), 03, 11, 12
+- SV: 01 (trừ thanh tìm kiếm), 02 (trừ tìm kiếm và bộ lọc), 03, 12
 - GV: toàn bộ 01–15
-- DN: 02, 03, 06, 07, 10, 11, 12, 13, 14
-- Admin: chưa có màn hình
+- DN: 06, 07, 11, 13, 14
+- Admin: chưa có duyệt tin tuyển dụng, tài nguyên bị báo cáo, học bổng

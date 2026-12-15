@@ -9,6 +9,7 @@
   if (!D || !goc) return;
   var esc = D.escapeHtml;
 
+  function khoiDong() {
   var ma = new URLSearchParams(window.location.search).get('ma') || '';
   var b = ma ? D.layTheoMa(ma) : null;
   var bcCuoi = document.getElementById('bc-cuoi');
@@ -62,6 +63,8 @@
   if (b.trangThai === 'dang-mo') {
     nutThaoTac = nut('08_hop-thu-ket-noi.html?bai-toan=' + maHoa, LOP_CHINH, 'folder_open', 'Xem proposal (' + ((b.proposal && b.proposal.tong) || 0) + ')') +
       nut('05_dang-bai-toan-moi.html?ma=' + maHoa, LOP_PHU, 'edit', 'Chỉnh sửa');
+  } else if (b.trangThai === 'tu-choi') {
+    nutThaoTac = nut('05_dang-bai-toan-moi.html?ma=' + maHoa, LOP_CHINH, 'edit', 'Sửa & gửi lại');
   } else if (b.trangThai === 'nhap') {
     nutThaoTac = nut('05_dang-bai-toan-moi.html?ma=' + maHoa, LOP_CHINH, 'edit_note', 'Tiếp tục soạn');
   } else if (b.trangThai === 'dang-thuc-hien') {
@@ -246,4 +249,10 @@
     var el = document.getElementById('ho-so-du-an');
     if (el) el.scrollIntoView({ block: 'start' });
   }
+  }
+
+  // Có máy chủ: đọc bài toán của doanh nghiệp đang đăng nhập rồi mới dựng trang (bài của DN khác thì "không tìm thấy").
+  var A = window.DnApi;
+  if (A && A.napBaiToan) A.napBaiToan().then(khoiDong, khoiDong);
+  else khoiDong();
 })();
