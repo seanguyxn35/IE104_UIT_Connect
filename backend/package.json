@@ -15,6 +15,7 @@
     "test:hoc-bong-dn": "node --env-file=.env scripts/test-hoc-bong-dn-api.js",
     "test:admin": "node --env-file=.env scripts/test-admin-api.js",
     "test:dang-ky": "node --env-file=.env scripts/test-dang-ky-api.js",
+    "test:sv-dam-phan": "node --env-file=.env scripts/test-sv-dam-phan-api.js",
     "test:dn-sua-xoa": "node --env-file=.env scripts/test-dn-sua-xoa-api.js",
     "test:dn-ds-bai-toan": "node --env-file=.env scripts/test-dn-ds-bai-toan-api.js",
     "test:tai-khoan": "node --env-file=.env scripts/test-tai-khoan-api.js",

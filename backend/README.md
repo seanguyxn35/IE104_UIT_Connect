@@ -41,7 +41,8 @@ backend/
 │   │   ├── 06-quan-tri-nhom/          # don-gia-nhap.* (duyệt đơn xin vào nhóm), ho-so-nhom.* (tab Thông tin nhóm), anh-nhom.* (ảnh nhóm), loi-moi.* (lời mời), thanh-vien.*, tin-tuyen.*, thanh-tich-nhom.* (3 tab còn lại) – /api/student-teams, /api/student-invitations
 │   │   ├── 07-cho-ghep-nhom/          # ung-tuyen-lab.* – /api/lab-applications (R1, R2, R3); de-tai-lab.* – /api/lab-topics (tìm kiếm, lọc)
 │   │   ├── 08-co-van/                 # danh-ba-giang-vien.* – /api/advisors; yeu-cau-co-van.* – /api/advisor-requests
-│   │   └── 09-13-bai-toan-rd/         # bai-toan-rd.* – /api/student-rd-problems
+│   │   ├── 09-13-bai-toan-rd/         # bai-toan-rd.* – /api/student-rd-problems
+│   │   └── 14-dam-phan/               # dam-phan-sv.* – /api/student-negotiations (phòng đàm phán phía SV / nhóm)
 │   └── dn/
 │       ├── 02-03-ho-so-doanh-nghiep/  # ho-so.* – /api/business-profile (sửa hồ sơ, tải giấy phép ĐKKD)
 │       ├── 10-hoc-bong-tai-tro/       # hoc-bong.* – /api/business-scholarships (đăng chương trình, xem CV ứng viên, trao / từ chối)
@@ -49,7 +50,7 @@ backend/
 │       ├── 05-dang-bai-toan/          # bai-toan.*, kiem-tra.js – /api/business-problems
 │       ├── 08-hop-thu-ket-noi/        # hop-thu.* – /api/business-inbox
 │       └── 09-16-dam-phan/            # dam-phan.* – /api/business-negotiations
-├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:advisors, test:hoc-bong, test:hoc-bong-dn, test:admin, seed:dn-files
+├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:advisors, test:hoc-bong, test:hoc-bong-dn, test:sv-dam-phan, test:admin, seed:dn-files
 ├── .env.example                   # mẫu biến môi trường (file .env thật không commit)
 └── package.json
 ```

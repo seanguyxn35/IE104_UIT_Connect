@@ -37,6 +37,7 @@ import { businessInboxRouter } from './dn/08-hop-thu-ket-noi/hop-thu.routes.js';
 import { businessNegotiationsRouter } from './dn/09-16-dam-phan/dam-phan.routes.js';
 import { businessDashboardRouter } from './dn/01-ban-lam-viec/ban-lam-viec.routes.js';
 import { studentRdProblemsRouter } from './sv/09-13-bai-toan-rd/bai-toan-rd.routes.js';
+import { studentNegotiationsRouter } from './sv/14-dam-phan/dam-phan-sv.routes.js';
 import { businessProblemsRouter } from './dn/05-dang-bai-toan/bai-toan.routes.js';
 import { dangKyRouter } from './auth/dang-ky.routes.js';
 import { accountRouter } from './auth/tai-khoan.routes.js';
@@ -88,6 +89,7 @@ app.use('/api/student-cv', chiSv, studentCvRouter);
 app.use('/api/student-achievements', chiSv, studentAchievementsRouter);
 app.use('/api/student-showcase', chiSv, studentShowcaseRouter);
 app.use('/api/student-rd-problems', chiSv, studentRdProblemsRouter);
+app.use('/api/student-negotiations', chiSv, studentNegotiationsRouter);
 app.use('/api/student-scholarships', chiSv, studentScholarshipsRouter);
 app.use('/api/student-projects', chiSv, studentProjectsRouter);
 app.use('/api/student-teams', chiSv, teamProfileRouter, teamAvatarRouter, teamInviteRouter, teamMemberRouter,

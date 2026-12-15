@@ -14,7 +14,7 @@ import { BUCKET, SIGNED_URL_SECONDS } from '../../shared/rdFiles.js';
 import { COT_YEU_CAU, chuyenYeuCau } from '../08-hop-thu-ket-noi/hop-thu.service.js';
 
 export const BUOC = ['Technical', 'NDA_IP', 'Contract'];
-const TEN_BUOC = { Technical: 'Trao đổi kỹ thuật', NDA_IP: 'NDA & IP', Contract: 'Hợp đồng' };
+export const TEN_BUOC = { Technical: 'Trao đổi kỹ thuật', NDA_IP: 'NDA & IP', Contract: 'Hợp đồng' };
 const TRANG_THAI_PHONG = ['In_Discussion', 'Contracted', 'Completed'];
 
 const COT_PHONG = COT_YEU_CAU +
@@ -22,10 +22,10 @@ const COT_PHONG = COT_YEU_CAU +
   ', problem:business_problem!fk_connection_request_problem(problem_id, problem_code, title, problem_type, funding, status)' +
   ', steps:connection_step(step_code, business_confirmed, partner_confirmed, business_confirmed_at, partner_confirmed_at, note)';
 
-const xong = (b) => Boolean(b?.business_confirmed && b?.partner_confirmed);
+export const xong = (b) => Boolean(b?.business_confirmed && b?.partner_confirmed);
 
 // Trạng thái phòng suy ra từ các bước (giống giao diện): đã ký / chờ DN / chờ đối tác / đang trao đổi
-function trangThaiPhong(steps) {
+export function trangThaiPhong(steps) {
   if (xong(steps.Contract)) return 'Contracted';
   const ds = BUOC.map((b) => steps[b]).filter(Boolean);
   if (ds.some((b) => b.partner_confirmed && !b.business_confirmed)) return 'Awaiting_Business';
@@ -33,7 +33,7 @@ function trangThaiPhong(steps) {
   return 'In_Discussion';
 }
 
-function dinhDangNgay(iso) {
+export function dinhDangNgay(iso) {
   return new Date(iso).toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
@@ -150,12 +150,12 @@ export async function getRoom(businessId, roomId) {
   };
 }
 
-async function themTinHeThong(roomId, noiDung) {
+export async function themTinHeThong(roomId, noiDung) {
   const { error } = await supabase.from('connection_message').insert({ request_id: roomId, sender_type: 'System', content: noiDung });
   if (error) throw error;
 }
 
-async function docBuoc(roomId) {
+export async function docBuoc(roomId) {
   const { data, error } = await supabase
     .from('connection_step')
     .select('step_code, business_confirmed, partner_confirmed')
