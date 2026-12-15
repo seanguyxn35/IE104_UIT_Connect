@@ -66,6 +66,15 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: backend/scripts/test-student-resources-api.js; backend/tests/unit/kho-tai-nguyen.test.js
 - Quy tắc: CLAUDE.md mục 5 (`GET /api/student-resources`), mục 9 (SV-02)
 
+## SV-03 Tải PDF gốc của tài liệu
+
+- Trang: frontend/pages/sv/03_chi-tiet-tai-nguyen.html (nội dung còn dữ liệu mẫu; chỉ nút "Tải PDF" và nút tải trong khung xem đã nối, nhận `?id=<resourceId>` từ SV-02)
+- JS: frontend/assets/js/chi-tiet-tai-nguyen.js
+- Backend: `GET /api/student-resources/:id/file` trong backend/src/sv/02-kho-tai-nguyen/kho-tai-nguyen.routes.js, `getResourceFileUrl` ở kho-tai-nguyen.service.js (trả `{ url }` ký 60 giây)
+- Bảng: academic_resource (chỉ `Published`, cột `file_url`), bucket `papers`
+- Test: backend/scripts/test-student-resources-api.js (mục "Tải PDF gốc")
+- Quy tắc: tải đúng tệp PDF gốc, không dựng lại; tài nguyên không công khai hoặc chưa có tệp thì 404. Chưa có API chi tiết tài liệu nên phần còn lại của trang vẫn là dữ liệu mẫu
+
 ## SV-04 Ảnh đại diện
 
 - Trang: frontend/pages/sv/04_ho-so-nang-luc-cv.html

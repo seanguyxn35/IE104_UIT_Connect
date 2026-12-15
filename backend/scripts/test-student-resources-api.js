@@ -79,6 +79,23 @@ async function chay() {
     kiem('trang vượt quá → trả trang cuối', trang.data.page === 2 && ids(trang).length === 1, trang.data);
     kiem('số đếm theo loại có trong câu trả lời', Array.isArray(all.data.types) && all.data.types.find((t) => t.type === 'Paper')?.count === 2);
 
+    console.log('Tải PDF gốc (SV-03)');
+    const pdfPath = `9340/${'0'.repeat(8)}-0000-0000-0000-${'0'.repeat(12)}.pdf`;
+    ok(await supabase.storage.from('papers').upload(pdfPath, Buffer.from('%PDF-1.4 test'), { contentType: 'application/pdf', upsert: true }));
+    ok(await supabase.from('academic_resource').update({ file_url: pdfPath }).eq('resource_id', 9340));
+    const f = (id, c) => goi(`${URL_}/${id}/file`, c);
+    const co = await f(9340, sv);
+    kiem('Published có tệp → 200 kèm url ký', la(co, 200) && /^https?:\/\//.test(co.data.url ?? ''), co.data);
+    kiem('Published chưa có tệp → 404 FILE_NOT_FOUND', la(await f(9341, sv), 404, 'FILE_NOT_FOUND'));
+    kiem('bản nháp → 404 RESOURCE_NOT_FOUND', la(await f(9343, sv), 404, 'RESOURCE_NOT_FOUND'));
+    kiem('mã không có → 404', la(await f(2147483647, sv), 404, 'RESOURCE_NOT_FOUND'));
+    kiem('mã chữ → 400', la(await f('abc', sv), 400, 'INVALID_INPUT'));
+    if (config.authMode === 'session') {
+      kiem('tải tệp không đăng nhập → 401', la(await f(9340), 401));
+      if (dn) kiem('tải tệp bằng tài khoản doanh nghiệp → 403', la(await f(9340, dn), 403));
+    }
+    await supabase.storage.from('papers').remove([pdfPath]);
+
     console.log('Đầu vào sai → 400');
     for (const [ten, query] of [
       ['loại không có', { type: 'Video' }], ['mã khoa 0', { faculty: '0' }], ['mã lĩnh vực chữ', { field: 'abc' }],
