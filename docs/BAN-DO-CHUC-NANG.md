@@ -48,6 +48,15 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: backend/scripts/test-student-search-api.js
 - Quy tắc: CLAUDE.md mục 5 (`GET /api/student-search`), mục 9 (SV-01)
 
+## SV-02 Kho tài nguyên học thuật (tìm kiếm, lọc)
+
+- Trang: frontend/pages/sv/02_kho-tai-nguyen-hoc-thuat.html
+- JS: frontend/assets/js/kho-tai-nguyen.js
+- Backend: backend/src/sv/02-kho-tai-nguyen/kho-tai-nguyen.routes.js, kho-tai-nguyen.service.js
+- Bảng: academic_resource (chỉ `Published`), student_team, lecturer_profile, field, faculty. Lọc "Công nghệ & Kỹ năng" theo cột `keywords`
+- Test: backend/scripts/test-student-resources-api.js; backend/tests/unit/kho-tai-nguyen.test.js
+- Quy tắc: CLAUDE.md mục 5 (`GET /api/student-resources`), mục 9 (SV-02)
+
 ## SV-04 Ảnh đại diện
 
 - Trang: frontend/pages/sv/04_ho-so-nang-luc-cv.html
@@ -309,7 +318,7 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 ## Màn mới có giao diện (chưa gọi API)
 
 - Đăng ký: auth 03–06 (SV/GV), auth 09–13 (DN)
-- SV: 01 (trừ thanh tìm kiếm), 02, 03, 11, 12
+- SV: 01 (trừ thanh tìm kiếm), 02 (trừ tìm kiếm và bộ lọc), 03, 11, 12
 - GV: toàn bộ 01–15
 - DN: 02, 03, 06, 07, 10, 11, 12, 13, 14
 - Admin: chưa có màn hình
