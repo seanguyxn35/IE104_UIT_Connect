@@ -66,14 +66,14 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: backend/scripts/test-student-resources-api.js; backend/tests/unit/kho-tai-nguyen.test.js
 - Quy tắc: CLAUDE.md mục 5 (`GET /api/student-resources`), mục 9 (SV-02)
 
-## SV-03 Tải PDF gốc của tài liệu
+## SV-03 Chi tiết tài liệu, tải PDF gốc, nút lưu
 
-- Trang: frontend/pages/sv/03_chi-tiet-tai-nguyen.html (nội dung còn dữ liệu mẫu; chỉ nút "Tải PDF" và nút tải trong khung xem đã nối, nhận `?id=<resourceId>` từ SV-02)
+- Trang: frontend/pages/sv/03_chi-tiet-tai-nguyen.html (nhận `?id=<resourceId>` từ SV-01, SV-02, SV-12; không có `?id=` thì là trang mẫu)
 - JS: frontend/assets/js/chi-tiet-tai-nguyen.js
-- Backend: `GET /api/student-resources/:id/file` trong backend/src/sv/02-kho-tai-nguyen/kho-tai-nguyen.routes.js, `getResourceFileUrl` ở kho-tai-nguyen.service.js (trả `{ url }` ký 60 giây)
-- Bảng: academic_resource (chỉ `Published`, cột `file_url`), bucket `papers`
-- Test: backend/scripts/test-student-resources-api.js (mục "Tải PDF gốc")
-- Quy tắc: tải đúng tệp PDF gốc, không dựng lại; tài nguyên không công khai hoặc chưa có tệp thì 404. Chưa có API chi tiết tài liệu nên phần còn lại của trang vẫn là dữ liệu mẫu
+- Backend: `GET /api/student-resources/:id` (`getResource`) và `GET /api/student-resources/:id/file` trong backend/src/sv/02-kho-tai-nguyen/kho-tai-nguyen.routes.js, `getResourceFileUrl` ở kho-tai-nguyen.service.js (trả `{ url }` ký 60 giây). Nút lưu gọi API của SV-12
+- Bảng: academic_resource (chỉ `Published`, cột `file_url`), saved_resource, bucket `papers`
+- Test: backend/scripts/test-student-resources-api.js (mục "Tải PDF gốc"), test-student-saved-api.js (chi tiết, lưu)
+- Quy tắc: tải đúng tệp PDF gốc, không dựng lại; tài nguyên không công khai hoặc chưa có tệp thì 404. Khung xem PDF và nút "Trích dẫn" chưa có chức năng
 
 ## SV-04 Ảnh đại diện
 
@@ -278,6 +278,17 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 
 ---
 
+## SV-12 Kho tài nguyên đã lưu
+
+- Trang: frontend/pages/sv/12_kho-tai-nguyen-da-luu.html
+- JS: frontend/assets/js/kho-da-luu.js
+- Backend: backend/src/sv/12-kho-da-luu/kho-da-luu.routes.js, kho-da-luu.service.js (dùng lại `filterResources`, `toItem` của sv/02-kho-tai-nguyen/kho-tai-nguyen.service.js)
+- Bảng: saved_resource, academic_resource (chỉ `Published`), field
+- Test: backend/scripts/test-student-saved-api.js (`npm run test:student-saved`); backend/tests/unit/kho-da-luu.test.js
+- Quy tắc: CLAUDE.md mục 3 "Kho tài nguyên đã lưu"
+
+---
+
 ## DN-01 Bàn làm việc
 
 - Trang: frontend/pages/dn/01_ban-lam-viec.html
@@ -389,7 +400,7 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 
 ## Màn mới có giao diện (chưa gọi API)
 
-- SV: 01 (trừ thanh tìm kiếm), 02 (trừ tìm kiếm và bộ lọc), 03, 12
+- SV: 01 (trừ thanh tìm kiếm), 02 (trừ tìm kiếm và bộ lọc)
 - GV: toàn bộ 01–15
 - DN: 06, 07, 11, 13, 14
 - Admin: chưa có duyệt tin tuyển dụng, tài nguyên bị báo cáo, học bổng

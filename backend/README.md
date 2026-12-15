@@ -37,6 +37,7 @@ backend/
 │   │   │   ├── cv.*                   # /api/student-cv (gom dữ liệu CV)
 │   │   │   └── cv-pdf.service.js      # dựng PDF của CV bằng trình duyệt chạy ẩn
 │   │   ├── 10-hoc-bong-tai-tro/       # hoc-bong.* – /api/student-scholarships (xem, ứng tuyển kèm CV, rút đơn)
+│   │   ├── 12-kho-da-luu/             # kho-da-luu.* – /api/student-saved-resources (tìm, lọc, lưu, Đọc sau, bỏ lưu)
 │   │   ├── 05-de-tai-cua-toi/         # de-tai.* – /api/student-projects
 │   │   ├── 06-quan-tri-nhom/          # don-gia-nhap.* (duyệt đơn xin vào nhóm), ho-so-nhom.* (tab Thông tin nhóm), anh-nhom.* (ảnh nhóm), loi-moi.* (lời mời), thanh-vien.*, tin-tuyen.*, thanh-tich-nhom.* (3 tab còn lại) – /api/student-teams, /api/student-invitations
 │   │   ├── 01-trang-chu/             # tim-kiem.* – /api/student-search (tìm gộp ở trang chủ SV)
@@ -79,6 +80,11 @@ npm start                # http://localhost:3000   (npm run dev: tự khởi đ�
 | `GET` | `/api/public/overview` | **Không cần đăng nhập.** Trang tổng quan: `{ stats: { openProblems, inProgressProblems, partners, totalFunding }, problems, partners }`. Chỉ bài Open / In_Progress; không có dữ liệu sinh viên, tệp đính kèm, dữ liệu riêng của người xem. Lưu đệm 60 giây |
 | `GET` | `/api/public/problems/:code` | **Không cần đăng nhập.** Chi tiết đề bài (mô tả, mốc, quy mô nhóm...) không có tệp đính kèm → 200; chưa công khai / không có → 404 `PROBLEM_NOT_FOUND`; mã sai → 400 |
 | `GET` | `/api/public/scholarships` | **Không cần đăng nhập.** Chương trình học bổng / quỹ đề tài đang nhận đơn (`Open`, chưa quá hạn): `{ programs: [{ code, type, providerType, provider: { name, industry, logoUrl, isBusiness }, title, description, field, amount, amountUnit, slots, benefits, requirements, deadline, daysLeft, featured }] }`. Không có dữ liệu cá nhân |
+| `GET` | `/api/student-resources/:id` | SV. Chi tiết tài liệu `Published` + `doi, pageCount, hasFile, saved` → 200; không có / chưa công khai → 404 `RESOURCE_NOT_FOUND` |
+| `GET` | `/api/student-saved-resources?q=&type=&field=&readLater=1&sort=&page=&pageSize=` | SV. Kho đã lưu của mình. `sort`: `newest`, `oldest`, `title`, `pages` → 200 `{ total, totalAll, readLaterCount, page, totalPages, items, types, fields }`; tham số sai → 400 |
+| `PUT` | `/api/student-saved-resources/:id` | SV. Lưu tài liệu (lưu lại vẫn 200) → 200 `{ saved: true }`; không `Published` → 404 `RESOURCE_NOT_FOUND` |
+| `PATCH` | `/api/student-saved-resources/:id` | SV. `{ "isReadLater": bool }` → 200; chưa lưu → 404 `NOT_SAVED` |
+| `DELETE` | `/api/student-saved-resources` | SV. `{ "resourceIds": [1–200 mã] }` → 200 `{ removed }` |
 | `GET` | `/api/student-scholarships` | SV. Như API công khai, thêm `eligibility: { eligible, reasons }` (tính ở máy chủ từ GPA, điểm rèn luyện, năm học, khoa; **không trả GPA / ĐRL**) và `application` (đơn của chính SV hoặc `null`) |
 | `GET` | `/api/student-scholarships/:code` | SV. Chi tiết một chương trình (mã không phân biệt hoa thường) + `open`, `eligibility`, `application` → 200; không có → 404 `PROGRAM_NOT_FOUND`; mã sai → 400 |
 | `GET` | `/api/student-scholarships/applications` | SV. Đơn của tôi (tab "Đã ứng tuyển"): `{ applications: [{ id, status, appliedAt, proposalTitle, shareScores, program }] }` |
