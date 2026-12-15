@@ -378,17 +378,6 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 
 ---
 
-## SV-14 Phòng đàm phán phía SV / nhóm
-
-- Trang: frontend/pages/sv/14_phong-dam-phan.html (vào từ SV-13 "Vào phòng đàm phán" và menu trái)
-- JS: frontend/assets/js/sv-dam-phan.js
-- Backend: backend/src/sv/14-dam-phan/dam-phan-sv.routes.js, dam-phan-sv.service.js (dùng lại hàm dùng chung của backend/src/dn/09-16-dam-phan/dam-phan.service.js)
-- Bảng: connection_request, connection_step, connection_message, connection_meeting, rd_attachment, business_problem (không migration mới)
-- Test: npm run test:sv-dam-phan (39 ca)
-- Quy tắc: CLAUDE.md mục 3 "Kết nối DN"; chỉ Leader xác nhận bước; mọi thành viên xem và nhắn tin
-
----
-
 ## Màn mới có giao diện (chưa gọi API)
 
 - SV: 01 (trừ thanh tìm kiếm), 02 (trừ tìm kiếm và bộ lọc), 03, 12

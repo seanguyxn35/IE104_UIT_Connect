@@ -84,7 +84,7 @@
     var ghiChu = {
       'cho-phan-hoi': 'Doanh nghiệp chưa phản hồi. Bạn có thể rút proposal để chỉnh sửa và nộp lại.',
       'da-hen': 'Doanh nghiệp muốn trao đổi thêm trước khi quyết định.',
-      'dam-phan': 'Doanh nghiệp đã chấp nhận và mở phòng đàm phán (Trao đổi kỹ thuật → NDA & IP → Hợp đồng).',
+      'dam-phan': 'Doanh nghiệp đã chấp nhận proposal của bạn.',
       'tu-choi': 'Proposal không được chọn lần này. Bạn có thể tham khảo các bài toán khác.'
     }[p.trangThai] || '';
     var duocRut = p.tuMayChu ? p.coTheRut : (p.trangThai === 'cho-phan-hoi' && p.tuSinhVien);
@@ -103,8 +103,6 @@
         (oTep ? dong('Tệp', oTep) : '') + '</dl>' +
       lich + (p.lyDoTuChoi ? '<p class="text-body-sm text-red-700"><b>Lý do:</b> ' + esc(p.lyDoTuChoi) + '</p>' : '') +
       '<p class="text-body-xs text-text-secondary">' + esc(ghiChu) + '</p>' +
-      (p.tuMayChu && p.trangThai === 'dam-phan' && p.nguon !== 'lab' ? '<a class="w-full h-9 rounded bg-primary-container hover:bg-brand-blue-hover text-white text-body-sm font-semibold flex items-center justify-center gap-1.5" href="14_phong-dam-phan.html?phong=' + encodeURIComponent(p.idApi) + '">' +
-        '<span class="material-symbols-outlined text-[18px]">forum</span>Vào phòng đàm phán</a>' : '') +
       (duocRut ? '<button class="w-full h-9 rounded border border-red-200 text-red-700 hover:bg-red-50 text-body-sm font-semibold flex items-center justify-center gap-1.5" type="button" id="nut-rut-proposal">' +
         '<span class="material-symbols-outlined text-[18px]">undo</span>Rút proposal</button>' : '') +
       '</section>';
