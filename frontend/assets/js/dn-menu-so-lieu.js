@@ -1,6 +1,5 @@
 // Số liệu thật cho huy hiệu ở menu trái và chuông thông báo của các trang Doanh nghiệp (thay số cứng trong HTML):
 //   - "Hộp thư kết nối": proposal đang chờ phản hồi     (GET /api/business-dashboard → counts.newProposals)
-//   - "Không gian đàm phán": phòng đang chờ DN xác nhận  (counts.awaitingConfirmation)
 //   - Chuông: thông báo chưa đọc                          (GET /api/account/notifications/unread-count)
 // Số bằng 0 thì ẩn huy hiệu. Không có máy chủ (file://, GitHub Pages) hoặc API lỗi: giữ nguyên số mẫu trong HTML.
 (function () {
@@ -23,14 +22,12 @@
   }
 
   var oThu = huyHieuCuaLienKet('08_hop-thu-ket-noi.html');
-  var oDamPhan = huyHieuCuaLienKet('09_khong-gian-dam-phan.html');
   var nutChuong = document.querySelector('button[aria-label="Thông báo"]');
   var oChuong = nutChuong && nutChuong.lastElementChild && /^\d+$/.test(nutChuong.lastElementChild.textContent.trim()) ? nutChuong.lastElementChild : null;
 
-  if (oThu || oDamPhan) {
+  if (oThu) {
     lay('/api/business-dashboard').then(function (d) {
       datSo(oThu, d.counts.newProposals);
-      datSo(oDamPhan, d.counts.awaitingConfirmation);
     }, function () { /* giữ số mẫu */ });
   }
   if (oChuong) {

@@ -73,7 +73,6 @@
         return na - nb;
       }
       if (boLoc.sapXep === 'kinh-phi') return S.nganSachMax(b) - S.nganSachMax(a);
-      if (boLoc.sapXep === 'phu-hop') return S.mucPhuHop(b) - S.mucPhuHop(a);
       return String(b.ngayDang).localeCompare(String(a.ngayDang));
     });
   }

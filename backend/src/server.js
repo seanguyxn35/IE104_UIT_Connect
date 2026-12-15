@@ -38,7 +38,6 @@ import { adminProblemsRouter } from './admin/02-duyet-bai-toan/duyet-bai-toan.ro
 import { adminBusinessesRouter } from './admin/03-duyet-doanh-nghiep/duyet-doanh-nghiep.routes.js';
 import { adminLogRouter } from './admin/04-nhat-ky-duyet/nhat-ky.routes.js';
 import { businessInboxRouter } from './dn/08-hop-thu-ket-noi/hop-thu.routes.js';
-import { businessNegotiationsRouter } from './dn/09-16-dam-phan/dam-phan.routes.js';
 import { businessDashboardRouter } from './dn/01-ban-lam-viec/ban-lam-viec.routes.js';
 import { studentRdProblemsRouter } from './sv/09-13-bai-toan-rd/bai-toan-rd.routes.js';
 import { businessProblemsRouter } from './dn/05-dang-bai-toan/bai-toan.routes.js';
@@ -111,7 +110,6 @@ app.use('/api/business-scholarships', chiDn, businessScholarshipsRouter);
 app.use('/api/business-problems', chiDn, businessProblemsRouter);
 app.use('/api/uploads', chiChoVaiTro('Student', 'Business'), uploadsRouter);
 app.use('/api/business-inbox', chiDn, businessInboxRouter);
-app.use('/api/business-negotiations', chiDn, businessNegotiationsRouter);
 app.use('/api/business-dashboard', chiDn, businessDashboardRouter);
 
 app.use('/api', (req, res) => {

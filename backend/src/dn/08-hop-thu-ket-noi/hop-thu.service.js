@@ -1,37 +1,38 @@
 // Nghiệp vụ "Hộp thư kết nối" của Doanh nghiệp (DN-08): proposal SV / GV / Lab gửi tới bài toán R&D của DN.
-// Bảng: connection_request (+ connection_meeting, rd_attachment), migration 004.
+// Bảng: connection_request (+ rd_attachment), migration 004.
+// Hộp thư là danh sách SV / nhóm quan tâm bài toán; DN chỉ Chấp nhận hoặc Từ chối. Liên hệ tiếp theo (email, điện thoại,
+// hẹn gặp) DN tự làm ngoài hệ thống, nên không có lịch hẹn hay phòng trao đổi.
 //
 // Trạng thái proposal và tab giao diện:
-//   Submitted → Chờ phản hồi | Scheduled → Đã hẹn trao đổi | In_Discussion / Contracted / Completed → Chuyển đàm phán
-//   Declined → Đã từ chối
+//   Submitted → Chờ phản hồi | In_Discussion / Contracted / Completed → Đã chấp nhận | Declined → Đã từ chối
 // Chuyển trạng thái hợp lệ (sai thì 409 INVALID_STATE):
-//   Từ chối:    Submitted | Scheduled → Declined
-//   Hoàn tác:   Declined → Scheduled (nếu đã có lịch hẹn) | Submitted
-//   Hẹn:        Submitted | Scheduled → Scheduled (thêm lịch mới)
-//   Chấp nhận:  Submitted | Scheduled → In_Discussion
+//   Từ chối:   Submitted → Declined
+//   Hoàn tác:  Declined → Submitted
+//   Chấp nhận: Submitted → In_Discussion
 // Proposal không thuộc DN đang đăng nhập trả 404 như không tồn tại (không lộ dữ liệu DN khác).
 import { supabase } from '../../db.js';
 import { AppError } from '../../shared/errors.js';
 import { BUCKET, SIGNED_URL_SECONDS } from '../../shared/rdFiles.js';
 
-const CO_THE_PHAN_HOI = ['Submitted', 'Scheduled'];
+const CO_THE_PHAN_HOI = ['Submitted'];
 
 const SINH_VIEN = 'full_name, student_code, gpa, training_score, class_name, cohort, ' +
   'major:major!fk_student_profile_major(faculty:faculty!fk_major_faculty(name))';
 export const COT_YEU_CAU = 'request_id, problem_id, team_id, lecturer_id, student_id, initiated_by, title, proposal_content, ' +
-  'cover_letter, tags, trl_label, fit_score, status, decline_reason, read_at, created_at, updated_at, ' +
+  'cover_letter, tags, trl_label, status, decline_reason, read_at, created_at, updated_at, ' +
   'team:student_team!fk_connection_request_team(team_name, lab:lab!fk_student_team_lab(name), ' +
   `members:team_member(role_in_team, position_title, student:student_profile!fk_team_member_student(${SINH_VIEN}))), ` +
   'lecturer:lecturer_profile!fk_connection_request_lecturer(full_name, academic_title, position_title, ' +
   'faculty:faculty!fk_lecturer_profile_faculty(name), lab:lab!fk_lecturer_profile_lab(name)), ' +
-  `student:student_profile!fk_connection_request_student(${SINH_VIEN}), ` +
-  'meetings:connection_meeting(start_at, mode, agenda, created_at)';
+  `student:student_profile!fk_connection_request_student(${SINH_VIEN})`;
 
-function sinhVien(s) {
+// Email liên hệ (MSSV@gm.uit.edu.vn) chỉ trả khi DN đã chấp nhận proposal, để DN tự liên hệ ngoài hệ thống
+function sinhVien(s, lienHe = false) {
   if (!s) return null;
   return {
     name: s.full_name,
     studentCode: s.student_code,
+    email: lienHe && s.student_code ? `${s.student_code}@gm.uit.edu.vn` : null,
     gpa: s.gpa,
     trainingScore: s.training_score,
     className: s.class_name,
@@ -41,8 +42,9 @@ function sinhVien(s) {
 }
 
 export function chuyenYeuCau(r, problemCode, tep) {
+  const lienHe = ['In_Discussion', 'Contracted', 'Completed'].includes(r.status);
   const members = (r.team?.members ?? [])
-    .map((m) => ({ ...sinhVien(m.student), role: m.position_title, isLeader: m.role_in_team === 'Leader' }))
+    .map((m) => ({ ...sinhVien(m.student, lienHe), role: m.position_title, isLeader: m.role_in_team === 'Leader' }))
     .sort((a, b) => Number(b.isLeader) - Number(a.isLeader));
   const lecturer = r.lecturer
     ? {
@@ -52,9 +54,8 @@ export function chuyenYeuCau(r, problemCode, tep) {
         lab: r.lecturer.lab?.name ?? null,
       }
     : null;
-  const student = sinhVien(r.student);
+  const student = sinhVien(r.student, lienHe);
   const leader = student ?? members.find((m) => m.isLeader) ?? members[0] ?? null;
-  const meeting = [...(r.meetings ?? [])].sort((a, b) => b.created_at.localeCompare(a.created_at))[0] ?? null;
 
   let partnerType = 'team';
   if (r.student_id) partnerType = 'student';
@@ -71,7 +72,6 @@ export function chuyenYeuCau(r, problemCode, tep) {
     coverLetter: r.cover_letter,
     tags: r.tags ?? [],
     trlLabel: r.trl_label,
-    fitScore: r.fit_score,
     declineReason: r.decline_reason,
     isNew: r.read_at === null && r.status === 'Submitted',
     createdAt: r.created_at,
@@ -84,7 +84,6 @@ export function chuyenYeuCau(r, problemCode, tep) {
     lecturer,
     leader,
     members: student ? [{ ...student, role: null, isLeader: false }] : members,
-    meeting: meeting ? { startAt: meeting.start_at, mode: meeting.mode, agenda: meeting.agenda } : null,
     attachments: tep.map((t) => ({ id: t.attachment_id, fileName: t.file_name, sizeBytes: t.size_bytes, docType: t.doc_type })),
   };
 }
@@ -189,53 +188,15 @@ export async function declineRequest(businessId, requestId, reason) {
 export async function reopenRequest(businessId, requestId) {
   const yc = await findOwn(businessId, requestId);
   if (yc.status !== 'Declined') throw sai(yc.status, 'hoàn tác từ chối');
-  const { count, error } = await supabase
-    .from('connection_meeting')
-    .select('meeting_id', { count: 'exact', head: true })
-    .eq('request_id', requestId);
-  if (error) throw error;
-  return doiTrangThai(businessId, requestId, ['Declined'],
-    { status: count > 0 ? 'Scheduled' : 'Submitted', decline_reason: null }, 'hoàn tác từ chối');
+  return doiTrangThai(businessId, requestId, ['Declined'], { status: 'Submitted', decline_reason: null }, 'hoàn tác từ chối');
 }
 
-export async function scheduleMeeting(businessId, requestId, accountId, { startAt, mode, agenda }) {
-  const yc = await findOwn(businessId, requestId);
-  if (!CO_THE_PHAN_HOI.includes(yc.status)) throw sai(yc.status, 'hẹn trao đổi');
-  const { data: meeting, error } = await supabase
-    .from('connection_meeting')
-    .insert({ request_id: requestId, start_at: startAt, mode, agenda: agenda || null, created_by_account_id: accountId })
-    .select('meeting_id, start_at, mode, agenda')
-    .single();
-  if (error) throw error;
-  try {
-    const ketQua = await doiTrangThai(businessId, requestId, CO_THE_PHAN_HOI,
-      { status: 'Scheduled', read_at: new Date().toISOString() }, 'hẹn trao đổi');
-    return { ...ketQua, meeting: { id: meeting.meeting_id, startAt: meeting.start_at, mode: meeting.mode, agenda: meeting.agenda } };
-  } catch (err) {
-    // Trạng thái vừa bị đổi bởi yêu cầu khác: bỏ lịch vừa thêm để không để lại dữ liệu lệch
-    await supabase.from('connection_meeting').delete().eq('meeting_id', meeting.meeting_id);
-    throw err;
-  }
-}
-
-// Chấp nhận = mở phòng đàm phán: chuyển In_Discussion, tạo 3 bước (chưa bên nào xác nhận) và tin hệ thống
+// Chấp nhận: chuyển In_Discussion ("Đã chấp nhận"). DN tự liên hệ SV / nhóm ngoài hệ thống.
 export async function acceptRequest(businessId, requestId) {
   const yc = await findOwn(businessId, requestId);
   if (!CO_THE_PHAN_HOI.includes(yc.status)) throw sai(yc.status, 'chấp nhận');
   const now = new Date().toISOString();
-  const ketQua = await doiTrangThai(businessId, requestId, CO_THE_PHAN_HOI,
-    { status: 'In_Discussion', read_at: now, room_opened_at: now, business_last_read_at: now }, 'chấp nhận');
-
-  const { error: stepError } = await supabase
-    .from('connection_step')
-    .upsert(['Technical', 'NDA_IP', 'Contract'].map((step) => ({ request_id: requestId, step_code: step })),
-      { onConflict: 'request_id,step_code', ignoreDuplicates: true });
-  if (stepError) throw stepError;
-  const { error: msgError } = await supabase
-    .from('connection_message')
-    .insert({ request_id: requestId, sender_type: 'System', content: 'Doanh nghiệp đã chấp nhận proposal, phòng đàm phán được mở.' });
-  if (msgError) throw msgError;
-  return { ...ketQua, roomId: requestId };
+  return doiTrangThai(businessId, requestId, CO_THE_PHAN_HOI, { status: 'In_Discussion', read_at: now }, 'chấp nhận');
 }
 
 // Liên kết ký tạm 60 giây để xem / tải tệp đính kèm của proposal (bucket riêng tư)

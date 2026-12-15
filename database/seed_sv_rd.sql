@@ -50,7 +50,7 @@ DELETE FROM problem_milestone WHERE problem_id IN (9301, 9302, 9303, 9304, 9305,
 DELETE FROM problem_skill WHERE problem_id IN (9301, 9302, 9303, 9304, 9305, 9306, 9307, 9308, 9309, 9310, 9311, 9312, 9313, 9314, 9315, 9084, 9079, 9071, 9091);
 DELETE FROM business_problem WHERE problem_id IN (9301, 9302, 9303, 9304, 9305, 9306, 9307, 9308, 9309, 9310, 9311, 9312, 9313, 9314, 9315);
 DELETE FROM team_member WHERE team_id IN (9821, 9822, 9823);
-DELETE FROM student_team WHERE team_id IN (9821, 9822, 9823);
+-- Không xóa student_team 9821–9823: đề tài / tài nguyên SV tạo khi thử (academic_resource) có thể đang tham chiếu; bước 7 ghi đè bằng upsert.
 
 -- 2. Tài khoản & hồ sơ DN / Lab đăng bài (DN bắt buộc có mật khẩu: giá trị giả, không đăng nhập được)
 INSERT INTO account (account_id, email, password_hash, role, is_active, email_verified_at, terms_accepted_at)
@@ -303,7 +303,8 @@ VALUES
 INSERT INTO student_team (team_id, team_name, faculty_id, status)
 SELECT v.id, v.ten, f.faculty_id, 'Active'
 FROM (VALUES (9821, 'Nhóm thử SV A – Edge AI'), (9822, 'Nhóm thử AI Club (SV A là thành viên)'), (9823, 'Nhóm thử 5 người (SV A trưởng nhóm)')) AS v(id, ten)
-LEFT JOIN faculty AS f ON f.code = 'KHMT';
+LEFT JOIN faculty AS f ON f.code = 'KHMT'
+ON CONFLICT (team_id) DO UPDATE SET team_name = EXCLUDED.team_name, faculty_id = EXCLUDED.faculty_id, status = 'Active';
 
 INSERT INTO team_member (team_id, student_id, role_in_team, position_title)
 VALUES

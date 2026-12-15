@@ -68,13 +68,13 @@
   } else if (b.trangThai === 'nhap') {
     nutThaoTac = nut('05_dang-bai-toan-moi.html?ma=' + maHoa, LOP_CHINH, 'edit_note', 'Tiếp tục soạn');
   } else if (b.trangThai === 'dang-thuc-hien') {
-    nutThaoTac = nut('09_khong-gian-dam-phan.html', LOP_CHINH.replace('bg-primary-container', 'bg-secondary').replace('hover:bg-brand-navy-dark', 'hover:bg-on-secondary-container'), 'handshake', 'Đàm phán & Báo cáo');
+    nutThaoTac = nut('08_hop-thu-ket-noi.html?bai-toan=' + maHoa, LOP_CHINH.replace('bg-primary-container', 'bg-secondary').replace('hover:bg-brand-navy-dark', 'hover:bg-on-secondary-container'), 'handshake', 'Xem đối tác đã chọn');
   } else if (b.trangThai === 'cho-duyet') {
     nutThaoTac = '<span class="h-10 px-4 rounded-lg bg-surface-container-low text-text-muted font-body-md text-body-md inline-flex items-center gap-1.5" title="Bài toán đang trong quá trình Admin xét duyệt">' +
       '<span class="material-symbols-outlined text-[16px]">lock</span>Đang chờ duyệt, chưa sửa được</span>';
   }
 
-  // Nút xóa bài đăng (quy tắc ở DnBaiToan.kiemTraXoa: không xóa bài đang thực hiện / đang đàm phán)
+  // Nút xóa bài đăng (quy tắc ở DnBaiToan.kiemTraXoa: không xóa bài đang thực hiện)
   var ktXoa = D.kiemTraXoa(b.ma);
   nutThaoTac += '<button class="h-10 px-4 rounded-lg font-label-md text-label-md inline-flex items-center gap-1.5 transition-colors ' +
     (ktXoa.duoc ? 'bg-white/10 text-white hover:bg-red-600' : 'bg-white/5 text-white/60 cursor-help') + '" type="button" data-xoa-bai' +

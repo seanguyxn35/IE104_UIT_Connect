@@ -193,13 +193,6 @@ tailwind.config = {
 </div>
 <span class="sidebar-badge min-w-[20px] h-5 px-1.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-semibold flex items-center justify-center">5</span>
 </a>
-<a class="nav-item has-badge group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors justify-between" href="09_khong-gian-dam-phan.html" title="Không gian đàm phán">
-<div class="flex items-center gap-3 min-w-0">
-<span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">handshake</span>
-<span class="sidebar-text truncate">Không gian đàm phán</span>
-</div>
-<span class="sidebar-badge min-w-[20px] h-5 px-1.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-semibold flex items-center justify-center">2</span>
-</a>
 <div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Tài trợ</div>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="10_hoc-bong-tai-tro.html" title="Học bổng &amp; Tài trợ">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">workspace_premium</span>
@@ -231,446 +224,80 @@ tailwind.config = {
 <!-- CONTENT AREA WRAPPER -->
 <div class="flex-1 flex flex-col min-w-0 bg-[#F5F7FA]" id="main-wrapper">
 <main class="w-full bg-[#F5F7FA] p-4 sm:p-6 lg:p-8">
-<!-- ===== NỘI DUNG TRANG: Hộp thư kết nối ===== -->
-<div class="max-w-[1280px] mx-auto w-full">
+<!-- ===== NỘI DUNG TRANG: Hộp thư kết nối (dn-hop-thu.js vẽ danh sách và chi tiết) ===== -->
+<div class="max-w-[1280px] mx-auto w-full space-y-6">
 
-<div class="max-w-[1440px] mx-auto space-y-6">
-<!-- BREADCRUMB & PAGE HEADER -->
+<!-- Tiêu đề -->
 <div class="space-y-3">
 <div class="flex items-center gap-2 text-xs text-text-muted">
 <a class="hover:text-primary transition-colors" href="01_ban-lam-viec.html">Trang chủ</a>
-<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
 <span class="text-on-surface font-medium">Hộp thư kết nối</span>
 </div>
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
 <div>
 <h1 class="text-2xl font-semibold text-on-surface tracking-tight">Hộp thư kết nối</h1>
-<p class="text-xs text-text-muted mt-1 max-w-2xl">Xem xét proposal giải pháp và phản hồi từ nhóm sinh viên, phòng Lab gửi tới các bài toán R&amp;D của doanh nghiệp.</p>
+<p class="text-sm text-text-muted mt-1 max-w-2xl">Sinh viên và nhóm sinh viên quan tâm đến bài toán R&amp;D của bạn. Xem hồ sơ, CV đính kèm rồi <b class="text-on-surface">Chấp nhận</b> hoặc <b class="text-on-surface">Từ chối</b>. Sau khi chấp nhận, bạn tự liên hệ với họ qua email.</p>
 </div>
-<!-- RIGHT SIDE CAPACITY CARD -->
-<div class="bg-surface-container-lowest rounded-lg border border-border-subtle p-4 shadow-xs flex flex-wrap items-center gap-6 shrink-0">
-<div class="space-y-1.5 min-w-[210px]">
-<div class="flex items-center justify-between text-xs">
-<span class="font-semibold text-on-surface" id="ht-da-phan-hoi">Proposal đã phản hồi: 8/13</span>
-<span class="font-semibold text-primary" id="ht-phan-tram">62%</span>
-</div>
-<!-- Progress bar 60% with primary #1F4E78 color -->
-<div class="w-full h-2 rounded-xl bg-slate-200 overflow-hidden">
-<div class="h-full bg-primary-container rounded-xl" id="ht-thanh" style="width: 62%;"></div>
-</div>
-<div class="flex items-center gap-1.5 text-[11px] text-text-muted">
-<span class="size-1.5 rounded-xl bg-status-warning"></span>
-<span id="ht-con-cho">Còn 5 proposal chờ phản hồi</span>
-</div>
-</div>
-<div class="h-8 w-px bg-border-subtle hidden sm:block"></div>
-<!-- Switch/Toggle: Đang nhận hướng dẫn in ON state -->
-<div class="flex items-center gap-3">
-<div class="text-right">
-<span class="block text-xs font-semibold text-on-surface">Đang nhận proposal</span>
-<span class="block text-[11px] text-emerald-600 font-medium" id="ht-dang-nhan">BẬT (2 bài toán đang mở)</span>
-</div>
-<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-xl border-2 border-transparent bg-primary-container transition-colors duration-200 ease-in-out focus:outline-none" role="switch" type="button">
-<span aria-hidden="true" class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-xl bg-white shadow-md ring-0 transition duration-200 ease-in-out"></span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<!-- TABS ROW: lọc proposal theo trạng thái; dn-hop-thu.js đổi tab đang chọn và đếm lại theo bộ lọc đã áp dụng -->
-<div class="border-b border-border-subtle flex items-center gap-8 text-xs font-medium overflow-x-auto" role="tablist" aria-label="Trạng thái proposal">
-<button class="pb-3 text-primary font-semibold border-b-2 border-primary flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap" type="button" role="tab" aria-selected="true" data-tab-ht="cho-phan-hoi">
-<span>Chờ phản hồi</span>
-<span class="px-2 py-0.5 text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed-variant rounded-xl" data-dem>4</span>
-</button>
-<button class="pb-3 text-text-muted hover:text-on-surface border-b-2 border-transparent flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap" type="button" role="tab" aria-selected="false" data-tab-ht="da-hen">
-<span>Đã hẹn trao đổi</span>
-<span class="px-2 py-0.5 text-[11px] font-semibold bg-surface-container text-on-surface-variant rounded-xl" data-dem>2</span>
-</button>
-<button class="pb-3 text-text-muted hover:text-on-surface border-b-2 border-transparent flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap" type="button" role="tab" aria-selected="false" data-tab-ht="dam-phan">
-<span>Chuyển đàm phán</span>
-<span class="px-2 py-0.5 text-[11px] font-semibold bg-surface-container text-on-surface-variant rounded-xl" data-dem>5</span>
-</button>
-<button class="pb-3 text-text-muted hover:text-on-surface border-b-2 border-transparent flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap" type="button" role="tab" aria-selected="false" data-tab-ht="tu-choi">
-<span>Đã từ chối</span>
-<span class="px-2 py-0.5 text-[11px] font-semibold bg-surface-container text-on-surface-variant rounded-xl" data-dem>4</span>
-</button>
-</div>
-<!-- TOOLBAR: chọn điều kiện rồi bấm "Lọc" (hoặc Enter trong ô tìm kiếm) mới áp dụng -->
-<form class="flex flex-wrap items-center justify-between gap-3 bg-surface-container-lowest p-3 rounded-lg border border-border-subtle shadow-xs" id="form-loc-hop-thu" role="search">
-<div class="relative flex-1 min-w-[240px]">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
-<input class="w-full pl-9 pr-3 py-1.5 text-xs bg-brand-surface border border-border-subtle rounded focus:outline-none focus:ring-1 focus:ring-primary focus:bg-white text-on-surface placeholder:text-text-muted" id="loc-tim" placeholder="Tìm theo nhóm, người gửi, bài toán, mã RD-xxxx..." type="search" aria-label="Từ khóa tìm kiếm">
-</div>
-<div class="flex flex-wrap items-center gap-2.5">
-<div class="relative">
-<select class="appearance-none bg-brand-surface border border-border-subtle rounded pl-3 pr-8 py-1.5 text-xs font-medium text-on-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer max-w-[230px]" id="loc-bai-toan" aria-label="Lọc theo bài toán">
-<option value="">Bài toán: Tất cả</option>
-</select>
-<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline text-[16px] pointer-events-none">expand_more</span>
-</div>
-<div class="relative">
-<select class="appearance-none bg-brand-surface border border-border-subtle rounded pl-3 pr-8 py-1.5 text-xs font-medium text-on-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="loc-nguon" aria-label="Lọc theo nguồn">
-<option value="">Nguồn: Tất cả</option>
-<option value="nhom-sv">Nhóm sinh viên</option>
-<option value="lab">Phòng Lab</option>
-<option value="ca-nhan">Cá nhân</option>
-</select>
-<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline text-[16px] pointer-events-none">expand_more</span>
-</div>
-<div class="relative">
-<select class="appearance-none bg-brand-surface border border-border-subtle rounded pl-3 pr-8 py-1.5 text-xs font-medium text-on-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="loc-linh-vuc" aria-label="Lọc theo lĩnh vực">
-<option value="">Lĩnh vực: Tất cả</option>
-</select>
-<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline text-[16px] pointer-events-none">expand_more</span>
-</div>
-<div class="relative">
-<select class="appearance-none bg-brand-surface border border-border-subtle rounded pl-3 pr-8 py-1.5 text-xs font-medium text-on-surface focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="loc-sap-xep" aria-label="Sắp xếp">
-<option value="moi-nhat">Sắp xếp: Mới nhất</option>
-<option value="phu-hop">Mức phù hợp cao nhất</option>
-<option value="uu-tien">Ưu tiên phản hồi</option>
-</select>
-<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline text-[16px] pointer-events-none">sort</span>
-</div>
-<button class="px-4 py-1.5 bg-primary-container hover:bg-brand-navy-dark text-white rounded text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer" id="nut-loc" type="submit">
-<span class="material-symbols-outlined text-[16px]">filter_alt</span>Lọc
-</button>
-<button class="px-3 py-1.5 border border-border-subtle text-on-surface hover:bg-surface-container rounded text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer" id="nut-dat-lai-loc" type="button" title="Bỏ mọi điều kiện lọc">
-<span class="material-symbols-outlined text-[16px]">filter_alt_off</span>Đặt lại
-</button>
-</div>
-<p class="hidden w-full text-[11px] text-status-warning font-medium flex items-center gap-1" id="loc-chua-ap-dung">
-<span class="material-symbols-outlined text-[14px]">info</span>Có điều kiện lọc chưa áp dụng, bấm "Lọc" để cập nhật danh sách.
-</p>
-</form>
-<!-- MASTER-DETAIL TWO-COLUMN LAYOUT -->
-<div class="grid grid-cols-12 gap-6 items-start">
-<!-- LEFT COLUMN (40% width approx 5 cols on lg) - Request List -->
-<!-- Danh sách proposal: dn-hop-thu.js dựng lại từ dữ liệu, hỗ trợ ?bai-toan=<mã> -->
-<div class="col-span-12 lg:col-span-5 space-y-3" id="ds-proposal">
-<!-- Item 1: SELECTED -->
-<div class="bg-blue-50/70 border-l-4 border-l-primary-container border-y border-r border-border-subtle rounded-r-lg p-4 shadow-sm cursor-pointer transition hover:shadow-md">
-<div class="flex items-center justify-between gap-2">
-<div class="flex items-center gap-2.5">
-<div class="size-8 rounded-xl bg-blue-100 text-blue-700 font-semibold flex items-center justify-center text-xs ring-1 ring-blue-300">
-                    VA
-                  </div>
-<div>
-<span class="text-xs font-semibold text-on-surface">Nguyễn Văn An</span>
-</div>
-</div>
-<div class="flex items-center gap-1.5">
-<span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-xl font-medium">Nhóm 3 SV</span>
-<span class="bg-emerald-100 text-emerald-700 text-[11px] font-semibold px-2 py-0.5 rounded-xl">Mới</span>
-</div>
-</div>
-<h3 class="font-semibold text-on-surface text-xs mt-2 line-clamp-1 leading-snug">
-                Edge-AI phát hiện bất thường &amp; tấn công DDoS tầng ứng dụng trên thiết bị biên
-              </h3>
-<div class="text-[11px] text-text-muted mt-2.5 flex items-center justify-between pt-2 border-t border-blue-200/60">
-<span class="">RD-2026-084 · Nhóm VisionLab UIT</span>
-<span class="flex items-center gap-1 font-medium text-primary">
-<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
-                  2 giờ trước
-                </span>
-</div>
-</div>
-<!-- Item 2 -->
-<div class="bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-xs cursor-pointer hover:border-primary-fixed-dim hover:bg-surface-container-low transition">
-<div class="flex items-center justify-between gap-2">
-<div class="flex items-center gap-2.5">
-<div class="size-8 rounded-xl bg-purple-100 text-purple-700 font-semibold flex items-center justify-center text-xs">
-                    MQ
-                  </div>
-<span class="text-xs font-semibold text-on-surface">Trần Minh Quân</span>
-</div>
-<div class="flex items-center gap-1.5">
-<span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-xl font-medium">Nhóm 3 SV</span>
-<span class="bg-emerald-100 text-emerald-700 text-[11px] font-semibold px-2 py-0.5 rounded-xl">Mới</span>
-</div>
-</div>
-<h3 class="font-semibold text-on-surface text-xs mt-2 line-clamp-1">
-                Proposal: Phát hiện bất thường DDoS bằng eBPF và học sâu đồ thị
-              </h3>
-<div class="text-[11px] text-text-muted mt-2.5 flex items-center justify-between pt-2 border-t border-border-subtle">
-<span class="">RD-2026-084 · SecLab Fellows UIT</span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
-                  5 giờ trước
-                </span>
-</div>
-</div>
-<!-- Item 3 -->
-<div class="bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-xs cursor-pointer hover:border-primary-fixed-dim hover:bg-surface-container-low transition">
-<div class="flex items-center justify-between gap-2">
-<div class="flex items-center gap-2.5">
-<div class="size-8 rounded-xl bg-amber-100 text-amber-700 font-semibold flex items-center justify-center text-xs">
-                    HY
-                  </div>
-<span class="text-xs font-semibold text-on-surface">Lê Hoàng Yến</span>
-</div>
-<div class="flex items-center gap-1.5">
-<span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-xl font-medium">Nhóm 4 SV</span>
-</div>
-</div>
-<h3 class="font-semibold text-on-surface text-xs mt-2 line-clamp-1">
-                Proposal: LLM tiếng Việt cho y tế dự phòng với RAG đa tầng
-              </h3>
-<div class="text-[11px] text-text-muted mt-2.5 flex items-center justify-between pt-2 border-t border-border-subtle">
-<span class="">RD-2026-079 · Nhóm AI HealthTech</span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
-                  1 ngày trước
-                </span>
-</div>
-</div>
-<!-- Item 4 -->
-<div class="bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-xs cursor-pointer hover:border-primary-fixed-dim hover:bg-surface-container-low transition">
-<div class="flex items-center justify-between gap-2">
-<div class="flex items-center gap-2.5">
-<div class="size-8 rounded-xl bg-teal-100 text-teal-700 font-semibold flex items-center justify-center text-xs">
-                    QB
-                  </div>
-<span class="text-xs font-semibold text-on-surface">Phạm Quốc Bảo</span>
-</div>
-<div class="flex items-center gap-1.5">
-<span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-xl font-medium">Cá nhân</span>
-</div>
-</div>
-<h3 class="font-semibold text-on-surface text-xs mt-2 line-clamp-1">
-                Phản hồi lời mời: Đồng ý trao đổi về bài toán LLM y tế
-              </h3>
-<div class="text-[11px] text-text-muted mt-2.5 flex items-center justify-between pt-2 border-t border-border-subtle">
-<span class="">Lời mời đã gửi 12/10 · Khoa KHMT</span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
-                  2 ngày trước
-                </span>
-</div>
-</div>
-<!-- Item 5 -->
-<div class="bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-xs cursor-pointer hover:border-primary-fixed-dim hover:bg-surface-container-low transition">
-<div class="flex items-center justify-between gap-2">
-<div class="flex items-center gap-2.5">
-<div class="size-8 rounded-xl bg-rose-100 text-rose-700 font-semibold flex items-center justify-center text-xs">
-                    MA
-                  </div>
-<span class="text-xs font-semibold text-on-surface">Đỗ Mai Anh</span>
-</div>
-<div class="flex items-center gap-1.5">
-<span class="bg-surface-container text-on-surface-variant text-[11px] px-2 py-0.5 rounded-xl font-medium">Nhóm 2 SV</span>
-</div>
-</div>
-<h3 class="font-semibold text-on-surface text-xs mt-2 line-clamp-1">
-                Proposal: Nén mô hình LLM 7B chạy suy luận trên hạ tầng Hybrid-Cloud
-              </h3>
-<div class="text-[11px] text-text-muted mt-2.5 flex items-center justify-between pt-2 border-t border-border-subtle">
-<span class="">RD-2026-079 · Nhóm Data Science Club</span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
-                  3 ngày trước
-                </span>
-</div>
-</div>
-<!-- Pagination info for list -->
-<div class="text-center pt-2">
-<span class="text-xs text-text-muted font-medium">Hiển thị 5 trên 5 proposal đang chờ</span>
-</div>
-</div>
-<!-- RIGHT COLUMN (60% width approx 7 cols on lg) - Detail View of Selected Request -->
-<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest rounded-lg p-6 border border-border-subtle shadow-xs relative">
-<!-- Khung chi tiết proposal: dn-hop-thu.js vẽ lại theo proposal đang chọn (nội dung tĩnh dưới đây là bản dự phòng) -->
-<div id="chi-tiet-proposal">
-<!-- Detail Header -->
-<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-border-subtle">
-<div class="flex items-start gap-4">
-<div class="size-14 rounded-xl bg-blue-100 text-blue-700 font-semibold flex items-center justify-center text-lg ring-2 ring-blue-300 shrink-0">
-                  VA
-                </div>
-<div class="space-y-1">
-<div class="flex items-center gap-2">
-<h2 class="text-base font-semibold text-on-surface">Nguyễn Văn An</h2>
-<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
-<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold px-2 py-0.2 rounded-xl">Top 5% Khoá</span>
-</div>
-<p class="text-xs text-text-muted leading-tight">MSSV: 21520001 · Khoa Khoa học Máy tính · Lớp KHMT2021 (K19)</p>
-<div class="flex items-center gap-3 pt-1 text-xs">
-<span class="font-semibold text-primary">GPA: 8.92 / 10</span>
-<span class="text-text-muted">•</span>
-<span class="text-text-muted">Điểm rèn luyện: <strong class="text-on-surface font-semibold">94</strong></span>
-</div>
-</div>
-</div>
-<!-- Header Actions on Right -->
-<div class="flex sm:flex-col items-end gap-2 shrink-0">
-<span class="bg-blue-50 text-blue-700 border border-blue-200 px-3 py-1 rounded-xl text-xs font-semibold">
-                  Nhóm VisionLab UIT (3 SV)
-                </span>
-<a class="text-primary text-xs font-semibold hover:underline inline-flex items-center gap-1 mt-1" href="#">
-<span class="">Xem hồ sơ năng lực</span>
-<span class="material-symbols-outlined text-[14px]" data-icon="open_in_new">open_in_new</span>
+<a class="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg bg-primary-container hover:bg-brand-navy-dark text-white text-sm font-semibold shrink-0 transition-colors" href="05_dang-bai-toan-moi.html">
+<span class="material-symbols-outlined text-[18px]">add</span>Đăng bài toán mới
 </a>
 </div>
 </div>
-<!-- Section "Đề tài đề xuất" -->
-<div class="py-5 border-b border-border-subtle space-y-3">
-<div class="flex items-center justify-between">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">Proposal giải pháp</span>
-<span class="text-xs text-secondary font-semibold bg-secondary-fixed/50 px-2.5 py-0.5 rounded-xl">Bài toán RD-2026-084</span>
+
+<!-- Thống kê -->
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Thống kê proposal">
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle p-4 flex items-center gap-3">
+<span class="size-10 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">inbox</span></span>
+<div><div class="text-2xl font-semibold text-on-surface leading-none" id="ht-tong">0</div><div class="text-xs text-text-muted mt-1">Tổng proposal</div></div>
 </div>
-<h3 class="text-base font-semibold text-on-surface leading-snug">
-                Edge-AI phát hiện bất thường &amp; tấn công DDoS tầng ứng dụng trên thiết bị biên
-              </h3>
-<p class="text-xs text-on-surface-variant leading-relaxed">
-                Đề xuất pipeline eBPF thu thập lưu lượng kết hợp mô hình phân loại hành vi đã nén chạy trên NVIDIA Jetson Orin Nano: độ trễ suy luận &lt; 12ms, F1-score 96,8% trên tập CIC-DDoS2019. Bàn giao mã nguồn, mô hình và báo cáo kỹ thuật sau 16 tuần.
-              </p>
-<!-- Field Chips -->
-<div class="flex flex-wrap gap-2 pt-1">
-<span class="px-2.5 py-1 bg-surface-container text-on-surface-variant text-[11px] rounded font-medium border border-border-subtle">Network Security</span>
-<span class="px-2.5 py-1 bg-surface-container text-on-surface-variant text-[11px] rounded font-medium border border-border-subtle">Edge AI</span>
-<span class="px-2.5 py-1 bg-surface-container text-on-surface-variant text-[11px] rounded font-medium border border-border-subtle">eBPF</span>
-<span class="px-2.5 py-1 bg-surface-container text-on-surface-variant text-[11px] rounded font-medium border border-border-subtle">NVIDIA Jetson</span>
-<span class="px-2.5 py-1 bg-tertiary-container/10 text-tertiary font-semibold text-[11px] rounded border border-tertiary-container/30">TRL 4 (Lab Prototype)</span>
+<div class="bg-surface-container-lowest rounded-xl border border-amber-200 p-4 flex items-center gap-3">
+<span class="size-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">hourglass_top</span></span>
+<div><div class="text-2xl font-semibold text-on-surface leading-none" id="ht-cho">0</div><div class="text-xs text-text-muted mt-1">Chờ phản hồi</div></div>
 </div>
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle p-4 flex items-center gap-3">
+<span class="size-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">check_circle</span></span>
+<div><div class="text-2xl font-semibold text-on-surface leading-none" id="ht-chap-nhan">0</div><div class="text-xs text-text-muted mt-1">Đã chấp nhận</div></div>
 </div>
-<!-- Section "Thư giới thiệu gửi doanh nghiệp" -->
-<div class="py-5 border-b border-border-subtle space-y-2">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">Thư giới thiệu gửi doanh nghiệp</span>
-<div class="bg-brand-surface border border-border-subtle rounded p-4 text-xs text-on-surface-variant leading-relaxed space-y-2.5">
-<p class="font-medium text-on-surface">Kính gửi Ban Công nghệ V-Tech Global,</p>
-<p class="">
-                  Em là Nguyễn Văn An, trưởng nhóm VisionLab UIT. Nhóm đã có mô hình mẫu (TRL 4) phát hiện bất thường lưu lượng mạng chạy trên thiết bị biên và rất mong được đồng hành cùng V-Tech Global giải quyết bài toán RD-2026-084, hướng tới triển khai thử nghiệm trên hạ tầng thực tế của doanh nghiệp.
-                </p>
-<p class="">
-                  Chúng em xin gửi kèm proposal kỹ thuật và hồ sơ năng lực của nhóm để Quý doanh nghiệp xem xét.
-                </p>
-<p class="font-medium text-on-surface pt-1">Trân trọng cảm ơn Quý doanh nghiệp</p>
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle p-4 flex items-center gap-3">
+<span class="size-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">cancel</span></span>
+<div><div class="text-2xl font-semibold text-on-surface leading-none" id="ht-tu-choi">0</div><div class="text-xs text-text-muted mt-1">Đã từ chối</div></div>
 </div>
+</section>
+
+<!-- Tab + bộ lọc -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+<div class="inline-flex p-1 rounded-xl bg-slate-200/70 self-start" role="tablist" aria-label="Trạng thái proposal">
+<button class="px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors cursor-pointer" type="button" role="tab" aria-selected="true" data-tab-ht="cho-phan-hoi"><span>Chờ phản hồi</span><span class="px-1.5 min-w-5 text-center text-[11px] font-semibold rounded-full" data-dem>0</span></button>
+<button class="px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors cursor-pointer" type="button" role="tab" aria-selected="false" data-tab-ht="dam-phan"><span>Đã chấp nhận</span><span class="px-1.5 min-w-5 text-center text-[11px] font-semibold rounded-full" data-dem>0</span></button>
+<button class="px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors cursor-pointer" type="button" role="tab" aria-selected="false" data-tab-ht="tu-choi"><span>Đã từ chối</span><span class="px-1.5 min-w-5 text-center text-[11px] font-semibold rounded-full" data-dem>0</span></button>
 </div>
-<!-- Section "Tài liệu đính kèm (2)" -->
-<div class="py-5 border-b border-border-subtle space-y-3">
-<div class="flex items-center justify-between">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">Tài liệu đính kèm (2)</span>
-<button class="text-xs text-primary font-medium hover:underline flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]" data-icon="download">download</span>
-                  Tải toàn bộ (.zip)
-                </button>
+<form class="flex flex-wrap items-center gap-2" id="form-loc-hop-thu" role="search">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-56 pl-9 pr-3 py-2 text-sm bg-surface-container-lowest border border-border-subtle rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary placeholder:text-text-muted" id="loc-tim" type="search" placeholder="Tìm theo nhóm, người gửi…" autocomplete="off">
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-<!-- Attachment 1 -->
-<div class="flex items-center justify-between p-3 rounded border border-border-subtle bg-surface-container-low hover:bg-surface-container transition-colors">
-<div class="flex items-center gap-3 overflow-hidden">
-<div class="size-8 rounded-sm bg-red-100 text-status-error flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>
+<select class="bg-surface-container-lowest border border-border-subtle rounded-lg px-3 py-2 text-sm text-on-surface cursor-pointer max-w-[220px] focus:outline-none focus:ring-2 focus:ring-primary/30" id="loc-bai-toan" aria-label="Lọc theo bài toán"><option value="">Mọi bài toán</option></select>
+<select class="bg-surface-container-lowest border border-border-subtle rounded-lg px-3 py-2 text-sm text-on-surface cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/30" id="loc-nguon" aria-label="Lọc theo nguồn">
+<option value="">Mọi nguồn</option><option value="nhom-sv">Nhóm sinh viên</option><option value="lab">Phòng Lab</option><option value="ca-nhan">Cá nhân</option>
+</select>
+<select class="bg-surface-container-lowest border border-border-subtle rounded-lg px-3 py-2 text-sm text-on-surface cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/30" id="loc-sap-xep" aria-label="Sắp xếp">
+<option value="moi-nhat">Mới nhất</option><option value="uu-tien">Ưu tiên phản hồi</option>
+</select>
+<button class="h-9 px-3 rounded-lg border border-border-subtle text-sm text-text-muted hover:bg-surface-container-lowest hover:text-on-surface flex items-center gap-1 transition-colors cursor-pointer" id="nut-dat-lai-loc" type="button" title="Bỏ mọi điều kiện lọc"><span class="material-symbols-outlined text-[18px]">filter_alt_off</span>Đặt lại</button>
+</form>
 </div>
-<div class="overflow-hidden">
-<p class="text-xs font-semibold text-on-surface truncate" title="Proposal_DDoS_EdgeAI_VisionLab.pdf">Proposal_DDoS_EdgeAI_VisionLab.pdf</p>
-<p class="text-[11px] text-text-muted">2.4 MB · Proposal kỹ thuật</p>
-</div>
-</div>
-<div class="flex items-center gap-1 shrink-0">
-<button class="p-1.5 text-on-surface-variant hover:text-primary rounded-sm hover:bg-white" title="Xem trước tài liệu">
-<span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span>
-</button>
-<button class="p-1.5 text-on-surface-variant hover:text-primary rounded-sm hover:bg-white" title="Tải xuống">
-<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-<!-- Attachment 2 -->
-<div class="flex items-center justify-between p-3 rounded border border-border-subtle bg-surface-container-low hover:bg-surface-container transition-colors">
-<div class="flex items-center gap-3 overflow-hidden">
-<div class="size-8 rounded-sm bg-red-100 text-status-error flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[20px]" data-icon="picture_as_pdf">picture_as_pdf</span>
-</div>
-<div class="overflow-hidden">
-<p class="text-xs font-semibold text-on-surface truncate" title="Ho_so_nang_luc_VisionLab.pdf">Ho_so_nang_luc_VisionLab.pdf</p>
-<p class="text-[11px] text-text-muted">1.8 MB · Hồ sơ năng lực</p>
-</div>
-</div>
-<div class="flex items-center gap-1 shrink-0">
-<button class="p-1.5 text-on-surface-variant hover:text-primary rounded-sm hover:bg-white" title="Xem trước tài liệu">
-<span class="material-symbols-outlined text-[16px]" data-icon="visibility">visibility</span>
-</button>
-<button class="p-1.5 text-on-surface-variant hover:text-primary rounded-sm hover:bg-white" title="Tải xuống">
-<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<!-- Section "Thành viên nhóm (3 SV)" -->
-<div class="pt-5 space-y-3">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-text-muted">Thành viên nhóm (3 SV)</span>
-<div class="space-y-2">
-<!-- Member 1 -->
-<div class="flex items-center justify-between p-2.5 rounded border border-border-subtle bg-surface-container-lowest">
-<div class="flex items-center gap-3">
-<div class="size-7 rounded-xl bg-blue-100 text-blue-700 font-semibold flex items-center justify-center text-[11px]">
-                      1
-                    </div>
-<div>
-<p class="text-xs font-semibold text-on-surface">Nguyễn Văn An <span class="text-primary font-normal text-[11px]">(Trưởng nhóm)</span></p>
-<p class="text-[11px] text-text-muted">MSSV: 21520001 · Xử lý mô hình AI &amp; Pipeline tối ưu hóa</p>
-</div>
-</div>
-<span class="text-xs font-semibold text-secondary">GPA: 8.92</span>
-</div>
-<!-- Member 2 -->
-<div class="flex items-center justify-between p-2.5 rounded border border-border-subtle bg-surface-container-lowest">
-<div class="flex items-center gap-3">
-<div class="size-7 rounded-xl bg-surface-container text-on-surface font-semibold flex items-center justify-center text-[11px]">
-                      2
-                    </div>
-<div>
-<p class="text-xs font-semibold text-on-surface">Đặng Hoàng Nam</p>
-<p class="text-[11px] text-text-muted">MSSV: 21520342 · Nhúng phần cứng &amp; NVIDIA Jetson Edge SDK</p>
-</div>
-</div>
-<span class="text-xs font-semibold text-secondary">GPA: 8.45</span>
-</div>
-<!-- Member 3 -->
-<div class="flex items-center justify-between p-2.5 rounded border border-border-subtle bg-surface-container-lowest">
-<div class="flex items-center gap-3">
-<div class="size-7 rounded-xl bg-surface-container text-on-surface font-semibold flex items-center justify-center text-[11px]">
-                      3
-                    </div>
-<div>
-<p class="text-xs font-semibold text-on-surface">Vũ Thảo Nhi</p>
-<p class="text-[11px] text-text-muted">MSSV: 21520678 · Thu thập dữ liệu giao thông &amp; Dashboard Web</p>
-</div>
-</div>
-<span class="text-xs font-semibold text-secondary">GPA: 8.60</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Hết khung chi tiết proposal -->
-<!-- Sticky Footer Action Bar -->
-<div id="thanh-nut-proposal" class="sticky bottom-0 z-20 -mx-6 -mb-6 mt-6 px-6 py-4 flex flex-wrap justify-between items-center gap-3 bg-surface-container-lowest border-t border-border-subtle rounded-b-lg shadow-[0_-6px_16px_-8px_rgba(15,39,68,0.18)]">
-<!-- Left Action: Từ chối -->
-<button class="px-4 py-2 text-status-error hover:bg-red-50 border border-transparent hover:border-red-200 rounded text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
-<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
-<span class="">Từ chối</span>
-</button>
-<!-- Right Actions: Hẹn gặp & Chấp nhận &amp; mở đàm phán -->
-<div class="flex items-center gap-2.5">
-<button class="px-4 py-2 border border-border-subtle text-on-surface hover:bg-surface-container rounded text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs">
-<span class="material-symbols-outlined text-[18px] text-text-muted" data-icon="calendar_month">calendar_month</span>
-<span class="">Hẹn trao đổi</span>
-</button>
-<button class="px-6 py-2 bg-primary-container hover:bg-brand-navy-dark text-white rounded text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors cursor-pointer" data-href="09_khong-gian-dam-phan.html">
-<span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
-<span class="">Chấp nhận &amp; mở đàm phán</span>
-</button>
-</div>
-</div>
-</div>
-</div>
+
+<!-- Danh sách + chi tiết -->
+<div class="grid grid-cols-12 gap-5 items-start">
+<div class="col-span-12 lg:col-span-5 space-y-2.5 lg:max-h-[calc(100vh-180px)] lg:overflow-y-auto lg:pr-1" id="ds-proposal"></div>
+<section class="col-span-12 lg:col-span-7 bg-surface-container-lowest rounded-xl border border-border-subtle shadow-xs overflow-hidden" aria-label="Chi tiết proposal">
+<div class="p-6" id="chi-tiet-proposal"></div>
+<div class="hidden sticky bottom-0 z-10 px-6 py-4 flex flex-wrap justify-between items-center gap-3 bg-surface-container-lowest/95 backdrop-blur border-t border-border-subtle" id="thanh-nut-proposal"></div>
+</section>
 </div>
 
 </div>
-<!-- ===== HẾT NỘI DUNG TRANG ===== -->
 </main>
 <!-- FOOTER -->
 <footer class="site-footer w-full bg-[#163A59] text-white py-12 px-8 md:px-12 mt-12 border-t border-[#1F4E78]">
