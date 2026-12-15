@@ -31,12 +31,14 @@ backend/
 │   │   │   ├── cong-trinh-trung-bay.* # /api/student-showcase
 │   │   │   ├── cv.*                   # /api/student-cv (gom dữ liệu CV)
 │   │   │   └── cv-pdf.service.js      # dựng PDF của CV bằng trình duyệt chạy ẩn
+│   │   ├── 10-hoc-bong-tai-tro/       # hoc-bong.* – /api/student-scholarships (xem, ứng tuyển kèm CV, rút đơn)
 │   │   ├── 05-de-tai-cua-toi/         # de-tai.* – /api/student-projects
 │   │   ├── 06-quan-tri-nhom/          # don-gia-nhap.* (duyệt đơn xin vào nhóm), ho-so-nhom.* (tab Thông tin nhóm), anh-nhom.* (ảnh nhóm), loi-moi.* (lời mời), thanh-vien.*, tin-tuyen.*, thanh-tich-nhom.* (3 tab còn lại) – /api/student-teams, /api/student-invitations
 │   │   ├── 07-cho-ghep-nhom/          # ung-tuyen-lab.* – /api/lab-applications (R1, R2, R3); de-tai-lab.* – /api/lab-topics (tìm kiếm, lọc)
 │   │   ├── 08-co-van/                 # danh-ba-giang-vien.* – /api/advisors; yeu-cau-co-van.* – /api/advisor-requests
 │   │   └── 09-13-bai-toan-rd/         # bai-toan-rd.* – /api/student-rd-problems
 │   └── dn/
+│       ├── 10-hoc-bong-tai-tro/       # hoc-bong.* – /api/business-scholarships (đăng chương trình, xem CV ứng viên, trao / từ chối)
 │       ├── 01-ban-lam-viec/           # ban-lam-viec.* – /api/business-dashboard
 │       ├── 05-dang-bai-toan/          # bai-toan.*, kiem-tra.js – /api/business-problems
 │       ├── 08-hop-thu-ket-noi/        # hop-thu.* – /api/business-inbox
@@ -69,6 +71,20 @@ npm start                # http://localhost:3000   (npm run dev: tự khởi đ�
 |---|---|---|
 | `GET` | `/api/public/overview` | **Không cần đăng nhập.** Trang tổng quan: `{ stats: { openProblems, inProgressProblems, partners, totalFunding }, problems, partners }`. Chỉ bài Open / In_Progress; không có dữ liệu sinh viên, tệp đính kèm, dữ liệu riêng của người xem. Lưu đệm 60 giây |
 | `GET` | `/api/public/problems/:code` | **Không cần đăng nhập.** Chi tiết đề bài (mô tả, mốc, quy mô nhóm...) không có tệp đính kèm → 200; chưa công khai / không có → 404 `PROBLEM_NOT_FOUND`; mã sai → 400 |
+| `GET` | `/api/public/scholarships` | **Không cần đăng nhập.** Chương trình học bổng / quỹ đề tài đang nhận đơn (`Open`, chưa quá hạn): `{ programs: [{ code, type, providerType, provider: { name, industry, logoUrl, isBusiness }, title, description, field, amount, amountUnit, slots, benefits, requirements, deadline, daysLeft, featured }] }`. Không có dữ liệu cá nhân |
+| `GET` | `/api/student-scholarships` | SV. Như API công khai, thêm `eligibility: { eligible, reasons }` (tính ở máy chủ từ GPA, điểm rèn luyện, năm học, khoa; **không trả GPA / ĐRL**) và `application` (đơn của chính SV hoặc `null`) |
+| `GET` | `/api/student-scholarships/:code` | SV. Chi tiết một chương trình (mã không phân biệt hoa thường) + `open`, `eligibility`, `application` → 200; không có → 404 `PROGRAM_NOT_FOUND`; mã sai → 400 |
+| `GET` | `/api/student-scholarships/applications` | SV. Đơn của tôi (tab "Đã ứng tuyển"): `{ applications: [{ id, status, appliedAt, proposalTitle, shareScores, program }] }` |
+| `POST` | `/api/student-scholarships/:code/applications` | SV. `{ "shareScores": bool (bắt buộc), "message"? (≤ 500), "proposalTitle"? (10–150, bắt buộc với quỹ đề tài) }` → 201 `{ id, status, appliedAt }`. CV được chụp lại lúc nộp (`cv_snapshot`), chỉ gồm phần SV đang công khai; GPA / ĐRL chỉ khi `shareScores`. 400 `INVALID_INPUT` / `SHARE_SCORES_REQUIRED` (chương trình xét GPA / ĐRL mà không đồng ý gửi); 404 `PROGRAM_NOT_FOUND`; 409 `PROGRAM_CLOSED` / `NOT_ELIGIBLE` / `ALREADY_APPLIED` |
+| `POST` | `/api/student-scholarships/applications/:id/withdraw` | SV. Rút đơn đang `Submitted` / `Under_Review` → 200 `{ status: "Withdrawn" }`; đơn người khác / không có → 404 `APPLICATION_NOT_FOUND`; đã xử lý hoặc đã rút → 409 `INVALID_STATE`. Nộp lại được nếu còn hạn (dùng lại dòng cũ) |
+| `GET` | `/api/business-scholarships/options` | DN. `{ fields, faculties }` cho biểu mẫu đăng chương trình |
+| `GET` | `/api/business-scholarships` | DN. Chương trình của chính DN (mọi trạng thái), kèm `applications: { total, pending, awarded }` và `visible` (đang `Open` và chưa quá hạn) |
+| `POST` | `/api/business-scholarships` | DN. `{ type (Scholarship/Research_Fund), title (10–200), description (20–3000), amount, amountUnit, deadline (YYYY-MM-DD), status? (Draft/Open, mặc định Open), slots?, fieldId?, benefits? (≤ 6, mỗi mục ≤ 60), minGpa?, minTrainingScore?, minStudyYear?, maxStudyYear?, language?, other?, facultyIds? }` → 201 (mã tự sinh `HB-<năm>-XXXXX`, nhà tài trợ là DN đăng nhập); sai dữ liệu / đăng với hạn nộp đã qua → 400 `INVALID_INPUT` |
+| `PUT` | `/api/business-scholarships/:id` | DN. Sửa (cùng thân như POST; `status: "Closed"` để giữ nguyên chương trình đã đóng). Đã có đơn ứng tuyển thì **không đổi** loại, mức hỗ trợ, điều kiện xét, không về nháp → 409 `HAS_APPLICATIONS`; số suất thấp hơn số đã trao → 409 `SLOTS_BELOW_AWARDED`; của DN khác → 404 `PROGRAM_NOT_FOUND` |
+| `POST` | `/api/business-scholarships/:id/close` / `reopen` | DN. Đóng nhận đơn / mở lại → 200; sai trạng thái → 409 `INVALID_STATE`; mở lại khi hạn nộp đã qua → 409 `DEADLINE_PASSED` |
+| `DELETE` | `/api/business-scholarships/:id` | DN. Chỉ xóa bản nháp chưa có đơn → 204; đã đăng → 409 `INVALID_STATE`; có đơn → 409 `HAS_APPLICATIONS` |
+| `GET` | `/api/business-scholarships/:id/applications` | DN. Đơn của chương trình (trừ đơn đã rút): `{ program, applications: [{ id, status, appliedAt, message, proposalTitle, shareScores, cv }] }`; `cv` là bản chụp lúc SV nộp, GPA / ĐRL chỉ có khi SV đồng ý |
+| `POST` | `/api/business-scholarships/applications/:applicationId/decision` | DN. `{ "status": "Under_Review" \| "Awarded" \| "Rejected" }` → 200. `Submitted` → `Under_Review` / `Awarded` / `Rejected`; `Awarded` / `Rejected` là cuối. 409 `INVALID_STATE`; trao quá số suất → 409 `SLOTS_FULL`; của DN khác → 404 `APPLICATION_NOT_FOUND` |
 | `POST` | `/api/uploads` | SV / DN. Tệp lớn (Vercel chặn thân yêu cầu > 4,5 MB): `{ size }` (≤ 25 MB) → 201 `{ key, url }`; trình duyệt PUT tệp lên `url` (Supabase Storage, bucket riêng tư `uploads`), rồi gọi API tải tệp như cũ **không kèm thân**, chỉ kèm header `X-Upload-Key: <key>`. Áp dụng cho minh chứng, PDF SV-05, tệp SV-08, proposal SV-13, Excel DN. Key sai / của người khác / đã dùng → 400 `UPLOAD_NOT_FOUND`; vượt giới hạn của API → 413 `FILE_TOO_LARGE`. Giao diện gọi qua `frontend/assets/js/tai-tep-lon.js` |
 | `POST` | `/api/auth/login` | Đăng nhập `{ email, password, remember?, portal: "uit"|"business" }` → 200 `{ user }` + cookie HttpOnly `uitc_session`. 400 `INVALID_INPUT` / `INVALID_EMAIL` (SV phải là MSSV 8 số @gm.uit.edu.vn), 401 `INVALID_CREDENTIALS`, 403 `WRONG_PORTAL` / `ACCOUNT_DISABLED` / `EMAIL_NOT_VERIFIED`, 429 `TOO_MANY_ATTEMPTS` (vừa nhập sai mật khẩu: chờ 30 giây mới nhập lại) |
 | `GET` / `POST` | `/api/auth/me`, `/api/auth/logout` | Người dùng của phiên → 200 `{ user }` / 401 `UNAUTHENTICATED`; đăng xuất → 204 (thu hồi phiên) |

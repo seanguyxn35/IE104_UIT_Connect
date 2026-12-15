@@ -19,7 +19,7 @@ const files = [
   'schema.postgres.sql',
   ...fs.readdirSync(path.join(DB, 'migrations')).sort().map((f) => `migrations/${f}`),
   // thứ tự nạp theo database/README.md
-  'seed.sql', 'seed_dn.sql', 'seed_sv_rd.sql', 'seed_auth.sql', 'seed_advisors.sql', 'seed_lab_topics.sql',
+  'seed.sql', 'seed_dn.sql', 'seed_sv_rd.sql', 'seed_auth.sql', 'seed_advisors.sql', 'seed_lab_topics.sql', 'seed_scholarship.sql',
 ];
 
 const RESET = `

@@ -25,6 +25,8 @@ import { studentTeamsRouter } from './sv/06-quan-tri-nhom/don-gia-nhap.routes.js
 import { teamMemberRouter } from './sv/06-quan-tri-nhom/thanh-vien.routes.js';
 import { teamRecruitmentRouter } from './sv/06-quan-tri-nhom/tin-tuyen.routes.js';
 import { teamPortfolioRouter } from './sv/06-quan-tri-nhom/thanh-tich-nhom.routes.js';
+import { studentScholarshipsRouter } from './sv/10-hoc-bong-tai-tro/hoc-bong.routes.js';
+import { businessScholarshipsRouter } from './dn/10-hoc-bong-tai-tro/hoc-bong.routes.js';
 import { businessInboxRouter } from './dn/08-hop-thu-ket-noi/hop-thu.routes.js';
 import { businessNegotiationsRouter } from './dn/09-16-dam-phan/dam-phan.routes.js';
 import { businessDashboardRouter } from './dn/01-ban-lam-viec/ban-lam-viec.routes.js';
@@ -75,10 +77,12 @@ app.use('/api/student-cv', chiSv, studentCvRouter);
 app.use('/api/student-achievements', chiSv, studentAchievementsRouter);
 app.use('/api/student-showcase', chiSv, studentShowcaseRouter);
 app.use('/api/student-rd-problems', chiSv, studentRdProblemsRouter);
+app.use('/api/student-scholarships', chiSv, studentScholarshipsRouter);
 app.use('/api/student-projects', chiSv, studentProjectsRouter);
 app.use('/api/student-teams', chiSv, teamProfileRouter, teamAvatarRouter, teamInviteRouter, teamMemberRouter,
   teamRecruitmentRouter, teamPortfolioRouter, studentTeamsRouter);
 app.use('/api/student-invitations', chiSv, myInvitationRouter);
+app.use('/api/business-scholarships', chiDn, businessScholarshipsRouter);
 app.use('/api/business-problems', chiDn, businessProblemsRouter);
 app.use('/api/uploads', chiChoVaiTro('Student', 'Business'), uploadsRouter);
 app.use('/api/business-inbox', chiDn, businessInboxRouter);

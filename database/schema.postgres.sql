@@ -677,6 +677,8 @@ CREATE TABLE scholarship_application (
     CONSTRAINT ck_scholarship_application_status    CHECK (status IN ('Submitted','Under_Review','Awarded','Rejected','Withdrawn'))
 );
 CREATE UNIQUE INDEX ux_scholarship_application_student ON scholarship_application (program_id, student_id) WHERE student_id IS NOT NULL;
+CREATE INDEX ix_scholarship_application_student ON scholarship_application (student_id);  -- (020)
+CREATE INDEX ix_scholarship_program_status ON scholarship_program (status, deadline);      -- (020)
 
 /* =====================================================================
    NHÓM 7: TUYỂN THÀNH VIÊN NỘI BỘ NHÓM (SV – SV)

@@ -28,6 +28,15 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: backend/scripts/test-public-api.js
 - Quy tắc: CLAUDE.md mục 5 (API công khai), mục 6 (trang công khai cho khách)
 
+## Trang công khai: Học bổng & tài trợ
+
+- Trang: frontend/index.html (mục `#hoc-bong`, có link trên thanh menu)
+- JS: frontend/assets/js/hoc-bong-cong-khai.js, hoc-bong-data.js (dữ liệu mẫu và hàm hiển thị dùng chung với SV-10, DN-10; trường khớp bảng scholarship_program)
+- Backend: `GET /api/public/scholarships` (backend/src/public/public.routes.js, dùng lại `listPublicPrograms` của SV-10). Không có máy chủ hoặc chưa có chương trình nào thì dùng dữ liệu mẫu và hiện chip "Dữ liệu minh họa"
+- Bảng: scholarship_program, scholarship_eligible_faculty, business_profile (logo, tên doanh nghiệp)
+- Test: backend/scripts/test-hoc-bong-api.js (mục 6)
+- Quy tắc: khách xem điều kiện, không thấy "Bạn đủ điều kiện". Luồng: "Xem chi tiết" → màn đăng nhập UIT SSO (`next` mang mã suất) → SV-10 mở hộp chi tiết đúng chương trình bằng `?ma=<mã>`
+
 ## Tải tệp lớn (dùng chung)
 
 - Trang: các trang có tải tệp (SV-04, SV-05, SV-08, SV-13, DN-04)
@@ -224,11 +233,12 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 ## SV-10 Học bổng & tài trợ
 
 - Trang: frontend/pages/sv/10_hoc-bong-tai-tro.html
-- JS: frontend/assets/js/hoc-bong.js
-- Backend: chưa có API (tìm, lọc, chia tab trên thẻ mẫu trong trang)
-- Bảng: chưa dùng
-- Test: chưa có
-- Quy tắc: CLAUDE.md mục 2 (danh sách UC)
+- JS: frontend/assets/js/hoc-bong.js (lọc, chi tiết, ứng tuyển, rút đơn; nhận `?ma=<mã>` từ trang công khai để mở đúng chương trình)
+- Backend: backend/src/sv/10-hoc-bong-tai-tro/hoc-bong.routes.js, hoc-bong.service.js (dùng lại `getCv` của SV-04)
+- Bảng: scholarship_program, scholarship_eligible_faculty, scholarship_application (cv_snapshot, share_scores: migration 020), business_profile, student_profile
+- Dữ liệu mẫu: database/seed_scholarship.sql (nhà tài trợ là DN có thật trong seed_dn.sql, nội dung minh họa)
+- Test: backend/scripts/test-hoc-bong-api.js (`npm run test:hoc-bong`), tests/unit/hoc-bong-dieu-kien.test.js
+- Quy tắc: CLAUDE.md mục 3 (Học bổng & tài trợ)
 
 ---
 
@@ -285,6 +295,17 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Bảng: connection_request, connection_meeting (004), rd_attachment (004), connection_message, connection_step (005), business_problem, business_profile, bucket `rd-files`
 - Test: backend/scripts/test-sv-rd-api.js (chỉ phần proposal của SV hiện ở hộp thư)
 - Quy tắc: CLAUDE.md mục 5 (DN-08), mục 9
+
+## DN-10 Học bổng & tài trợ
+
+- Trang: frontend/pages/dn/10_hoc-bong-tai-tro.html
+- JS: frontend/assets/js/dn-hoc-bong.js (đăng / sửa / đóng / mở lại / xóa nháp, xem CV ứng viên, trao hoặc từ chối)
+- Backend: backend/src/dn/10-hoc-bong-tai-tro/hoc-bong.routes.js, hoc-bong.service.js (dùng chung `homNayVN`, `soNgayCon` của SV-10)
+- Bảng: scholarship_program, scholarship_eligible_faculty, scholarship_application (cv_snapshot, share_scores)
+- Test: backend/scripts/test-hoc-bong-dn-api.js (`npm run test:hoc-bong-dn`), tests/unit/hoc-bong-dn-kiem-tra.test.js
+- Quy tắc: CLAUDE.md mục 3 (Học bổng & tài trợ)
+
+---
 
 ## DN-09 / DN-16 Không gian đàm phán
 

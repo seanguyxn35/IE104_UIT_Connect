@@ -78,6 +78,12 @@ Bản hướng dẫn từng bước trên VS Code cho thành viên mới dùng G
   - Đính kèm: 1 công trình của nhóm (hoặc tài nguyên cá nhân) + tối đa 3 tệp PDF ≤ 25 MB (khớp CHECK `file_size_kb <= 25600`), lưu riêng tư (bucket `advisor-files`).
   - GV nhận (GV-05, chưa làm): gán `student_team.advisor_lecturer_id`, các yêu cầu chờ khác của nhóm tự `Cancelled`.
 - Ảnh đại diện: JPG/PNG/WebP ≤ 2 MB, server kiểm tra nội dung tệp, không tin `Content-Type`.
+- Học bổng & tài trợ (SV-10, chốt 15/12/2026):
+  - Chương trình là `scholarship_program`; nhà tài trợ doanh nghiệp lấy tên, ngành, logo từ `business_profile`. Chỉ hiện chương trình `Open` và chưa quá hạn (so theo ngày giờ Việt Nam).
+  - "Bạn đủ điều kiện" tính ở máy chủ (GPA, điểm rèn luyện, năm học = năm nhập học, khoa); thiếu số liệu trong hồ sơ thì coi là chưa đủ. Không bao giờ trả GPA / ĐRL của SV về trình duyệt.
+  - Ứng tuyển bằng CV: lưu bản chụp CV tại lúc nộp (`cv_snapshot`), chỉ gồm phần SV đang công khai trên CV. GPA / ĐRL chỉ gửi khi SV tích đồng ý trên đúng đơn đó (`share_scores`); chương trình có điều kiện GPA / ĐRL thì bắt buộc đồng ý (400 `SHARE_SCORES_REQUIRED`).
+  - Mỗi SV một đơn cho mỗi chương trình (chỉ mục duy nhất); rút đơn (`Submitted`/`Under_Review` → `Withdrawn`) rồi nộp lại thì dùng lại dòng cũ. Quỹ đề tài cần tên đề tài. 
+  - Doanh nghiệp (DN-10): chỉ đăng / sửa / đóng chương trình của chính mình (nhà tài trợ lấy từ phiên). Bản nháp SV không thấy. Đã có đơn ứng tuyển thì không đổi loại, mức hỗ trợ, điều kiện xét, không về nháp, không xóa (chỉ đóng): SV đã nộp theo điều kiện cũ. Xử lý đơn: `Submitted` → `Under_Review` / `Awarded` / `Rejected`, `Awarded` / `Rejected` là cuối; không trao quá số suất (kiểm tra lại sau khi ghi để chặn hai yêu cầu cùng lúc). Chưa có thông báo cho SV khi đơn đổi trạng thái (SV thấy ở tab "Đã ứng tuyển").
 - **Danh tính lấy ở server**, không bao giờ nhận `studentId`/`accountId` từ client.
 
 ## 4. Công nghệ và cấu trúc
@@ -162,7 +168,9 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
   - DN-01 Bàn làm việc: `GET /api/business-dashboard`.
   - Tệp lớn (bản deploy Vercel chặn thân yêu cầu > 4,5 MB): `POST /api/uploads` cấp liên kết ký để trình duyệt đẩy tệp thẳng lên bucket riêng tư `uploads`, rồi API tải tệp cũ nhận header `X-Upload-Key` thay cho thân (`shared/taiTepLon.js`, `tepDaTai(giới hạn)` đặt sau `express.raw`). Giao diện gửi tệp qua `TaiTepLon.fetch` (`assets/js/tai-tep-lon.js`, tệp ≤ 4 MB vẫn gửi thẳng). API nhận tệp mới cũng phải làm vậy.
   - DN-05 Đăng bài toán: `POST /api/business-problems` (`dn/05-dang-bai-toan/`, hàm CSDL `tao_bai_toan_rd`), `GET /api/business-problems/options`; DN-05 gọi qua `dn-dang-bai-toan-api.js`.
-  - Công khai, không cần đăng nhập (`public/public.routes.js`, `public/public.service.js`): `GET /api/public/overview`, `GET /api/public/problems/:code`.
+  - DN-10 Học bổng & tài trợ: `GET|POST /api/business-scholarships`, `GET .../options`, `PUT|DELETE .../:id`, `POST .../:id/close|reopen`, `GET .../:id/applications`, `POST .../applications/:applicationId/decision` (`dn/10-hoc-bong-tai-tro/`).
+  - SV-10 Học bổng & tài trợ: `GET /api/student-scholarships`, `GET .../:code`, `GET .../applications`, `POST .../:code/applications`, `POST .../applications/:id/withdraw` (`sv/10-hoc-bong-tai-tro/`).
+  - Công khai, không cần đăng nhập (`public/public.routes.js`, `public/public.service.js`): `GET /api/public/overview`, `GET /api/public/problems/:code`, `GET /api/public/scholarships`.
     Chỉ bài Open/In_Progress; không trả tệp đính kèm, dữ liệu sinh viên, dữ liệu riêng của người xem. Dùng chung `tomTatCongKhai` / `chiTietCongKhai` với API SV.
   - SV-09 / SV-13 Bài toán R&D phía SV (`sv/09-13-bai-toan-rd/bai-toan-rd.service.js`):
     - `GET /api/student-rd-problems`, `GET .../:code`, `PUT|DELETE .../:code/saved`
@@ -175,7 +183,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
 - Thêm API mới: tạo file trong thư mục màn hình, gắn route ở `server.js` kèm `chiSv` / `chiDn` / `chiChoVaiTro(...)`, cập nhật `backend/README.md` (các bước ở `CONTRIBUTING.md` mục 6).
 - Xuất PDF CV trên Vercel (biến `VERCEL` có sẵn) dùng `@sparticuz/chromium-min`, tải Chromium về `/tmp` ở lần đầu; đổi phiên bản gói thì đổi cả `SERVERLESS_CHROMIUM`.
 - `sv/04-ho-so-nang-luc-cv/cv-pdf.service.js` đọc `frontend/assets/` bằng đường dẫn tương đối: đổi độ sâu thư mục thì phải sửa và thử xuất PDF (chưa bộ test nào phủ phần này).
-- Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `020`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
+- Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `021`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
 - Bài học kỹ thuật (đã gặp lỗi thật):
   - Supabase trả **tối đa 1000 dòng mỗi truy vấn**, cắt bớt không báo lỗi. Không tải cả bảng về để tự đếm; để CSDL đếm (view, hàm SQL), ví dụ `v_giang_vien_so_lieu` (migration 015).
   - "Kiểm tra rồi mới ghi" dễ chạy đua khi hai yêu cầu đến cùng lúc: viết thành hàm CSDL khóa dòng (`FOR UPDATE`) như migration 009–014, hoặc kiểm tra lại sau khi ghi rồi hoàn tác (ví dụ tệp đính kèm SV-08).
@@ -258,6 +266,7 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
   - Hồ sơ nhóm: `migrations/010_sv_ho_so_nhom.sql`, `011_sv_anh_nhom.sql` (một lần) → `seed_team_profile.sql` (sau `seed_showcase.sql`).
   - Chợ ghép nhóm (SV-07): `seed_lab_topics.sql` (đề tài Lab mẫu 9011–9022, sau `seed.sql`, `seed_dn.sql`).
   - Danh bạ cố vấn (SV-08): `migrations/014_sv_yeu_cau_co_van.sql` (một lần) → `seed_advisors.sql` (sau `seed_auth.sql`; GV mẫu 9704–9709 không có mật khẩu, `'!'`) → `migrations/015_sv_so_lieu_giang_vien.sql` (view số liệu GV, backend SV-08 cần).
+  - Học bổng & tài trợ (SV-10): `migrations/020_sv_hoc_bong_ung_tuyen.sql` (một lần) → `seed_scholarship.sql` (sau `seed_dn.sql`; ID 9051–9061, chạy lại để làm mới hạn nộp) → `npm run test:hoc-bong`, `npm run test:hoc-bong-dn`.
   - Bỏ SSO: `migrations/019_bo_sso_bat_buoc_mat_khau.sql` (một lần, sau 007): xóa `external_login`, `password_hash` NOT NULL.
   - Đăng nhập: `migrations/007_dang_nhap.sql` (một lần) → `seed_auth.sql` (sau `seed_sv_rd.sql`; chạy lại seed khác thì chạy lại file này).
     Mật khẩu chung các tài khoản thử: `MatKhau@123`. Admin 9001 `admin.uitconnect@uit.edu.vn`; GV `test.gv@uit.edu.vn` (UIT SSO); SV 9103 chưa xác thực email, 9104 bị khóa.
@@ -270,7 +279,7 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 - Bộ test tự động (Bài thực hành 5, `backend/tests/{unit,integration,e2e}/`, `node:test` + `playwright-core`): chạy trên **CSDL test riêng** (project Supabase `uit-connect-test`), không đụng CSDL dùng chung.
   - Cần `backend/.env.test` (mẫu `.env.test.example`, có `DATABASE_URL`; không commit). `npm run test:db-setup`: xóa và dựng lại CSDL test từ `schema.postgres.sql` + migration + seed (tự chặn nếu trỏ CSDL chung). `npm test`: 50 ca (gồm unit), cần Chrome cho E2E; `npm run test:unit`: không cần mạng.
   - Kết quả tham chiếu (09/12/2026, đã sửa BUG-01, có migration 019): **50/50 đạt**. Tài liệu: `docs/TEST_PLAN.md`, `TEST_CASES.md`, `test-results.txt`, `BUGS.md`. Thêm migration / seed mới thì thêm vào danh sách trong `backend/scripts/setup-test-db.js`.
-- Script test cũ (`backend/scripts/test-*.js`) chạy trên **CSDL dùng chung**. Riêng bài toán R&D phía SV: `cd backend && npm run test:sv-rd`; đăng nhập: `npm run test:auth`; đơn xin vào nhóm: `npm run test:team-join`; hồ sơ nhóm: `npm run test:team-profile`; lời mời: `npm run test:team-invite`; thành viên / tin tuyển / thành tích: `npm run test:team-manage`; tìm kiếm đề tài Lab: `npm run test:lab-topics`; danh bạ / yêu cầu cố vấn: `npm run test:advisors`; API công khai: `npm run test:public` (máy chủ đang chạy, khởi động lại trước mỗi lần; tự dọn dữ liệu).
+- Script test cũ (`backend/scripts/test-*.js`) chạy trên **CSDL dùng chung**. Riêng bài toán R&D phía SV: `cd backend && npm run test:sv-rd`; đăng nhập: `npm run test:auth`; đơn xin vào nhóm: `npm run test:team-join`; hồ sơ nhóm: `npm run test:team-profile`; lời mời: `npm run test:team-invite`; thành viên / tin tuyển / thành tích: `npm run test:team-manage`; tìm kiếm đề tài Lab: `npm run test:lab-topics`; danh bạ / yêu cầu cố vấn: `npm run test:advisors`; API công khai: `npm run test:public`; học bổng: `npm run test:hoc-bong`, `npm run test:hoc-bong-dn` (máy chủ đang chạy, khởi động lại trước mỗi lần; tự dọn dữ liệu).
   - Kết quả tham chiếu (30/11/2026, commit `5e33dc7`): 9 script, **508/508 ca đạt**. `test:public`, `test:sv-rd` chạy ở `AUTH_MODE=test`; các script còn lại chạy ở `session` để có ca 401. Mỗi script cần máy chủ vừa khởi động lại.
   - Đăng bài toán DN-05: `npm run test:dn-bai-toan` (`AUTH_MODE=session`), 14/14 đạt ngày 08/12/2026. Bộ `tests/integration/dn-dang-bai-toan.test.js` đạt trên CSDL test (09/12/2026).
   - `test:sv-rd` cần `TEST_STUDENT_ID=9101` (giá trị khác làm trượt 9 ca). `test:auth` tạm đổi mật khẩu SV 9102 rồi khôi phục: báo nhóm trước khi chạy.
