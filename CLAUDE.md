@@ -10,6 +10,7 @@ Bản hướng dẫn từng bước trên VS Code cho thành viên mới dùng G
 - UIT Connect: cổng kết nối Sinh viên – Giảng viên – Doanh nghiệp của UIT, phạm vi **một Khoa**.
 - Yêu cầu dữ liệu gốc: `docs/datab.pdf` (Requirement Draft, 8 nhóm luồng, 22 bảng).
 - Hiện trạng: frontend prototype đủ 3 vai trò; backend đã có đăng nhập và nối một phần trang SV, DN (xem mục 5).
+- Bản đồ chức năng (mỗi chức năng: trang, JS, route, service, bảng, test, mục quy tắc): [docs/BAN-DO-CHUC-NANG.md](docs/BAN-DO-CHUC-NANG.md). Thêm hoặc đổi chức năng thì cập nhật file này.
 
 ## 2. Vai trò và phạm vi
 
