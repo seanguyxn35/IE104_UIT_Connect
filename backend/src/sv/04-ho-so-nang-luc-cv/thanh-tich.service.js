@@ -16,10 +16,10 @@ const EDITABLE_STATUSES = ['Self_Declared', 'Rejected'];
 
 export const ACHIEVEMENT_CATEGORIES = ['Award', 'Publication', 'Language_Cert', 'Tech_Cert'];
 
-const BUCKET = 'evidence';
-const SIGNED_URL_SECONDS = 60;
+export const BUCKET = 'evidence';
+export const SIGNED_URL_SECONDS = 60;
 export const MAX_EVIDENCE_BYTES = 5 * 1024 * 1024;
-const EVIDENCE_TYPES_MAP = {
+export const EVIDENCE_TYPES_MAP = {
   'application/pdf': { ext: 'pdf', magic: (b) => b.toString('ascii', 0, 5) === '%PDF-' },
   'image/jpeg': { ext: 'jpg', magic: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff },
   'image/png': { ext: 'png', magic: (b) => b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 },
@@ -69,7 +69,7 @@ async function removeFile(path) {
 }
 
 let bucketReady;
-function ensureBucket() {
+export function ensureBucket() {
   bucketReady ??= (async () => {
     const { data } = await supabase.storage.getBucket(BUCKET);
     if (data) return;

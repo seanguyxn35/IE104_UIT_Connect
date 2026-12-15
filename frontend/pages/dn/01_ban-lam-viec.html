@@ -160,7 +160,7 @@
 <div class="flex-1 max-w-[720px] mx-auto">
 </div>
 <!-- Right: Bell badge & avatar only -->
-<div class="flex items-center gap-3 shrink-0"><button aria-label="Thông báo" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-4 h-4 bg-red-600 text-white text-[11px] font-semibold rounded-full flex items-center justify-center shadow-xs">3</span></button><div class="flex items-center gap-2.5 cursor-pointer pl-1 pr-2 rounded-lg" onclick="openLogoutModal()"><div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-semibold text-xs shadow-xs hover:ring-2 hover:ring-[#1F4E78]/30 transition">VT</div><div class="hidden md:flex flex-col text-left"><span class="text-xs font-semibold text-[#1A1A1A] leading-tight">V-Tech Global</span><span class="text-[11px] text-amber-600 font-medium leading-tight mt-0.5 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Đang chờ xác minh</span></div></div></div>
+<div class="flex items-center gap-3 shrink-0"><button aria-label="Thông báo" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-4 h-4 bg-red-600 text-white text-[11px] font-semibold rounded-full flex items-center justify-center shadow-xs">3</span></button><div class="flex items-center gap-2.5 cursor-pointer pl-1 pr-2 rounded-lg" onclick="openLogoutModal()"><div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-semibold text-xs shadow-xs hover:ring-2 hover:ring-[#1F4E78]/30 transition">VT</div><div class="hidden md:flex flex-col text-left"><span class="text-xs font-semibold text-[#1A1A1A] leading-tight">V-Tech Global</span><span class="text-[11px] text-amber-600 font-medium leading-tight mt-0.5 flex items-center gap-1" data-xm-chip><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Đang chờ xác minh</span></div></div></div>
 </header>
 <!-- MAIN APP BODY: Sidebar + Content -->
 <div class="app-body flex-1 flex w-full relative">
@@ -247,7 +247,7 @@
 <div class="max-w-[1280px] mx-auto w-full">
 <div class="flex flex-col w-full gap-space-xl">
 <!-- 1. BANNER XÁC MINH (VERIFICATION BANNER) -->
-<section aria-label="Thông báo trạng thái xác minh tài khoản" class="w-full bg-[#FFF7E6] rounded-xl p-space-lg shadow-xs border-l-4 border-status-warning flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
+<section data-xm-banner aria-label="Thông báo trạng thái xác minh tài khoản" class="w-full bg-[#FFF7E6] rounded-xl p-space-lg shadow-xs border-l-4 border-status-warning flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
 <div class="flex items-start gap-space-md">
 <div class="w-10 h-10 rounded-full bg-status-warning/15 flex items-center justify-center shrink-0 text-status-warning">
 <span class="material-symbols-outlined text-[24px]">hourglass_top</span>
@@ -852,5 +852,6 @@
 <script src="../../assets/js/dn-ban-lam-viec.js"></script>
 <script src="../../assets/js/app-shell.js"></script>
 <script src="../../assets/js/ux-effects.js"></script>
+<script src="../../assets/js/dn-xac-minh-trang-thai.js"></script>
 </body>
 </html>
