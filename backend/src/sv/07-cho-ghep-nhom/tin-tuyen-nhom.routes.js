@@ -2,12 +2,14 @@
 //   GET  /api/team-recruitments?q=&limit=      q ≤ 100 ký tự, limit 1–24 (mặc định 12)
 //        -> 200 { total, items[{ recruitId, title, requirement, slots, accepted, deadline, field, skills, team,
 //                                isMyTeam, myApplication }] } | 400 INVALID_INPUT
+//   GET  /api/team-recruitments/mine -> 200 { items[{ applyId, status, appliedAt, respondedAt, responseNote, post:{recruitId,title,state}, team:{teamId,name} }] }
+//        (đơn của chính SV ở mọi tin, tối đa 50, mới nhất trước)
 //   POST /api/team-recruitments/:recruitId/applications   { message?, shareGpa? }  (message ≤ 1000 ký tự)
 //        -> 201 { applyId, recruitId, status, appliedAt } | 400 INVALID_INPUT | 404 POST_NOT_FOUND
 //           | 409 POST_CLOSED / ALREADY_MEMBER / ALREADY_APPLIED
 import { Router } from 'express';
 import { AppError } from '../../shared/errors.js';
-import { applyToRecruitment, listTeamRecruitments } from './tin-tuyen-nhom.service.js';
+import { applyToRecruitment, listMyApplications, listTeamRecruitments } from './tin-tuyen-nhom.service.js';
 
 export const teamRecruitmentsMarketRouter = Router();
 
@@ -23,6 +25,11 @@ teamRecruitmentsMarketRouter.get('/', async (req, res) => {
   if (limit < 1 || limit > 24) throw invalid('Số tin tối đa phải từ 1 đến 24.');
   res.set('Cache-Control', 'no-store');
   res.json(await listTeamRecruitments(req.user.accountId, { q: text, limit }));
+});
+
+teamRecruitmentsMarketRouter.get('/mine', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json(await listMyApplications(req.user.accountId));
 });
 
 teamRecruitmentsMarketRouter.post('/:recruitId/applications', async (req, res) => {

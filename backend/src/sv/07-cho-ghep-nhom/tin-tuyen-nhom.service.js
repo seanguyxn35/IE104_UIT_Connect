@@ -1,8 +1,9 @@
 // SV-07: tin tuyển quân của các nhóm (đăng ở SV-06) hiện ở Chợ ghép nhóm, và SV nộp đơn vào tin.
 //   - Chỉ tin thật sự đang nhận đơn (postState = Open) của nhóm Active.
-//   - Nộp đơn: kiểm tra theo thứ tự tồn tại -> còn nhận đơn -> chưa là thành viên -> chưa nộp -> mới ghi.
+//   - Nộp đơn: kiểm tra theo thứ tự tồn tại -> còn nhận đơn -> chưa là thành viên -> chưa nộp -> mới ghi (cả bốn bước trong hàm CSDL).
 //     Mỗi SV một đơn cho mỗi tin (uq_recruitment_application): đơn đã rút cũng không nộp lại được (409 ALREADY_APPLIED).
-//   - Đơn ghi vào recruitment_application, Leader duyệt ở SV-06 (don-gia-nhap.service.js).
+//   - Đơn ghi vào recruitment_application bằng hàm CSDL nop_don_tin_tuyen (migration 025, khóa dòng), Leader duyệt ở SV-06.
+//   - Chấp nhận một đơn thì các đơn chờ khác của người đó ở cùng nhóm tự Withdrawn (chap_nhan_don_gia_nhap, migration 025).
 import { supabase } from '../../db.js';
 import { AppError } from '../../shared/errors.js';
 import { postState } from '../06-quan-tri-nhom/don-gia-nhap.service.js';
@@ -60,27 +61,46 @@ export async function listTeamRecruitments(studentId, { q, limit }) {
   return { total: items.length, items: items.slice(0, limit) };
 }
 
-export async function applyToRecruitment(studentId, recruitId, { message, shareGpa }) {
-  const post = check(await supabase.from('team_recruitment')
-    .select('recruit_id, team_id, slots, deadline, status, student_team(status)').eq('recruit_id', recruitId).maybeSingle());
-  if (!post) throw new AppError(404, 'POST_NOT_FOUND', 'Không tìm thấy tin tuyển này.');
-  const accepted = check(await supabase.from('recruitment_application').select('apply_id')
-    .eq('recruit_id', recruitId).eq('status', 'Accepted')).length;
-  if (post.student_team.status !== 'Active' || postState(post, accepted) !== 'Open') {
-    throw new AppError(409, 'POST_CLOSED', 'Tin tuyển đã đóng, hết hạn hoặc đủ chỉ tiêu.');
-  }
-  const member = check(await supabase.from('team_member').select('student_id')
-    .eq('team_id', post.team_id).eq('student_id', studentId).maybeSingle());
-  if (member) throw new AppError(409, 'ALREADY_MEMBER', 'Bạn đã là thành viên của nhóm này.');
-  const existing = check(await supabase.from('recruitment_application').select('apply_id')
-    .eq('recruit_id', recruitId).eq('student_id', studentId).maybeSingle());
-  const already = () => new AppError(409, 'ALREADY_APPLIED', 'Bạn đã nộp đơn vào tin tuyển này.');
-  if (existing) throw already();
+const ERRORS = {
+  POST_NOT_FOUND: () => new AppError(404, 'POST_NOT_FOUND', 'Không tìm thấy tin tuyển này.'),
+  POST_CLOSED: () => new AppError(409, 'POST_CLOSED', 'Tin tuyển đã đóng, hết hạn hoặc đủ chỉ tiêu.'),
+  ALREADY_MEMBER: () => new AppError(409, 'ALREADY_MEMBER', 'Bạn đã là thành viên của nhóm này.'),
+  ALREADY_APPLIED: () => new AppError(409, 'ALREADY_APPLIED', 'Bạn đã nộp đơn vào tin tuyển này.'),
+};
 
-  const { data, error } = await supabase.from('recruitment_application')
-    .insert({ recruit_id: recruitId, student_id: studentId, message: message || null, share_gpa: shareGpa })
-    .select('apply_id, status, applied_at').single();
-  if (error?.code === '23505') throw already(); // hai yêu cầu cùng lúc: CSDL chặn bằng uq_recruitment_application
-  if (error) throw error;
-  return { applyId: data.apply_id, recruitId, status: data.status, appliedAt: data.applied_at };
+// Ghi bằng hàm CSDL nop_don_tin_tuyen (migration 025): khóa nhóm + tin nên không đua với Leader chấp nhận / đóng / xóa tin.
+export async function applyToRecruitment(studentId, recruitId, { message, shareGpa }) {
+  const result = check(await supabase.rpc('nop_don_tin_tuyen', {
+    p_student_id: studentId, p_recruit_id: recruitId, p_message: message || null, p_share_gpa: shareGpa,
+  }));
+  if (result.error) throw ERRORS[result.error]();
+  return { applyId: result.applyId, recruitId, status: result.status, appliedAt: result.appliedAt };
+}
+
+// Đơn của chính SV ở mọi tin (kể cả tin đã đủ / đóng / hết hạn, không còn trong danh sách chợ)
+export async function listMyApplications(studentId) {
+  const rows = check(await supabase.from('recruitment_application')
+    .select(`apply_id, status, applied_at, responded_at, response_note,
+             team_recruitment(recruit_id, title, slots, deadline, status, student_team(team_id, team_name))`)
+    .eq('student_id', studentId).order('applied_at', { ascending: false }).limit(50));
+  const recruitIds = rows.map((r) => r.team_recruitment.recruit_id);
+  const accepted = recruitIds.length
+    ? check(await supabase.from('recruitment_application').select('recruit_id').eq('status', 'Accepted').in('recruit_id', recruitIds))
+    : [];
+  const acceptedBy = new Map();
+  for (const a of accepted) acceptedBy.set(a.recruit_id, (acceptedBy.get(a.recruit_id) ?? 0) + 1);
+  return {
+    items: rows.map((r) => {
+      const post = r.team_recruitment;
+      return {
+        applyId: r.apply_id,
+        status: r.status, // Pending | Accepted | Rejected | Withdrawn
+        appliedAt: r.applied_at,
+        respondedAt: r.responded_at,
+        responseNote: r.status === 'Rejected' ? r.response_note : null,
+        post: { recruitId: post.recruit_id, title: post.title, state: postState(post, acceptedBy.get(post.recruit_id) ?? 0) },
+        team: { teamId: post.student_team.team_id, name: post.student_team.team_name },
+      };
+    }),
+  };
 }

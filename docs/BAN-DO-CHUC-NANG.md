@@ -215,8 +215,8 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Trang: frontend/pages/sv/07_cho-ghep-nhom.html (mục "Nhóm đang tuyển thành viên", nút "Đăng tin tuyển quân" chuyển sang SV-06)
 - JS: frontend/assets/js/tin-tuyen-cho-ghep.js
 - Backend: backend/src/sv/07-cho-ghep-nhom/tin-tuyen-nhom.routes.js, tin-tuyen-nhom.service.js (dùng lại postState của sv/06-quan-tri-nhom/don-gia-nhap.service.js)
-- Bảng: team_recruitment, recruitment_skill, recruitment_application, student_team, team_member, field, skill
-- Test: backend/scripts/test-team-recruitments-api.js (26 ca)
+- Bảng: team_recruitment, recruitment_skill, recruitment_application, student_team, team_member, field, skill, nop_don_tin_tuyen() (025); chap_nhan_don_gia_nhap() đã sửa ở 025 để rút các đơn chờ khác cùng nhóm
+- Test: backend/scripts/test-team-recruitments-api.js (cần migration 025)
 - Quy tắc: CLAUDE.md mục 3 "Nộp đơn vào tin tuyển quân của nhóm"; đơn do Leader duyệt ở "SV-06 Đơn xin gia nhập nhóm"
 
 ## SV-07 Ứng tuyển đề tài Lab
