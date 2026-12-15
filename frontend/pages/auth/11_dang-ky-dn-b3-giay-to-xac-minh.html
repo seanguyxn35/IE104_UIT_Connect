@@ -142,7 +142,7 @@
           </p>
 </header>
 <!-- Upload Form Core Component -->
-<form class="space-y-4" id="verification-form" onsubmit="event.preventDefault();">
+<form class="space-y-4" id="verification-form" novalidate>
 <div class="flex flex-col space-y-2">
 <div class="flex justify-between items-baseline">
 <label class="font-label-md text-label-md text-on-surface flex items-center gap-1 font-semibold" for="file-upload">
@@ -221,7 +221,7 @@
 <span class="material-symbols-outlined text-base">arrow_back</span>
               Quay lại Bước 2
             </a>
-<button class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-brand-navy-dark transition duration-200 font-label-md text-label-md font-semibold shadow-xs flex items-center justify-center gap-2 group" type="submit" data-path="dang-ky-dn-4">
+<button class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-brand-navy-dark transition duration-200 font-label-md text-label-md font-semibold shadow-xs flex items-center justify-center gap-2 group" type="submit">
               Tiếp tục: Gửi mã OTP xác thực email
               <span class="material-symbols-outlined text-base group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
 </button>
@@ -240,4 +240,6 @@
 </div>
 </div></main><script src="../../assets/js/ux-effects.js"></script>
 <script src="../../assets/js/router.js"></script>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/dang-ky.js"></script>
 </body></html>

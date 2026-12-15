@@ -195,7 +195,7 @@
 <span class="material-symbols-outlined text-base">arrow_back</span>
               Quay lại Bước 3
             </button>
-<button class="w-full sm:flex-1 px-6 py-3 rounded-xl bg-primary-container hover:bg-brand-navy-dark text-on-primary font-headline-sm text-headline-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 group" type="button" data-path="dang-ky-dn-xong">
+<button class="w-full sm:flex-1 px-6 py-3 rounded-xl bg-primary-container hover:bg-brand-navy-dark text-on-primary font-headline-sm text-headline-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 group" type="button" id="dk-xac-nhan">
 <span>Xác thực &amp; Hoàn tất</span>
 <span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1">check</span>
 </button>
@@ -210,42 +210,8 @@
 </section>
 </div>
 </div>
-<script>
-  // Simple micro-interaction for OTP inputs auto-advance
-  const inputs = document.querySelectorAll('#otp-container input');
-  inputs.forEach((input, index) => {
-    input.addEventListener('keyup', (e) => {
-      if (e.key >= '0' && e.key <= '9') {
-        if (index < inputs.length - 1) {
-          inputs[index + 1].focus();
-        }
-      } else if (e.key === 'Backspace') {
-        if (index > 0 && !input.value) {
-          inputs[index - 1].focus();
-        }
-      }
-    });
-  });
-
-  // Simulated countdown
-  let timeLeft = 58;
-  const timerSpan = document.getElementById('countdown-timer');
-  const resendBtn = document.getElementById('resend-btn');
-
-  const interval = setInterval(() => {
-    if (timeLeft > 0) {
-      timeLeft--;
-      if (timerSpan) timerSpan.innerText = '(' + timeLeft + 's)';
-    } else {
-      clearInterval(interval);
-      if (timerSpan) timerSpan.innerText = '';
-      if (resendBtn) {
-        resendBtn.removeAttribute('disabled');
-        resendBtn.classList.remove('text-text-muted');
-        resendBtn.classList.add('text-secondary', 'font-semibold');
-      }
-    }
-  }, 1000);
-</script></main><script src="../../assets/js/ux-effects.js"></script>
+</main><script src="../../assets/js/ux-effects.js"></script>
 <script src="../../assets/js/router.js"></script>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/dang-ky.js"></script>
 </body></html>

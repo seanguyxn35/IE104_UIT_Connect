@@ -38,6 +38,7 @@ import { businessNegotiationsRouter } from './dn/09-16-dam-phan/dam-phan.routes.
 import { businessDashboardRouter } from './dn/01-ban-lam-viec/ban-lam-viec.routes.js';
 import { studentRdProblemsRouter } from './sv/09-13-bai-toan-rd/bai-toan-rd.routes.js';
 import { businessProblemsRouter } from './dn/05-dang-bai-toan/bai-toan.routes.js';
+import { dangKyRouter } from './auth/dang-ky.routes.js';
 import { accountRouter } from './auth/tai-khoan.routes.js';
 import { authRouter } from './auth/auth.routes.js';
 import { publicRouter } from './public/public.routes.js';
@@ -68,6 +69,7 @@ app.use('/api', (req, res, next) => {
 
 // Không cần phiên: dữ liệu công khai cho khách, đăng nhập. Mọi API khác đọc phiên rồi kiểm tra vai trò.
 app.use('/api/public', publicRouter);
+app.use('/api/auth/register', dangKyRouter);
 app.use('/api/auth', authRouter);
 app.use('/api', napPhien);
 app.use('/api/account', chiChoVaiTro('Student', 'Lecturer', 'Business'), accountRouter);

@@ -139,13 +139,13 @@
           </p>
 </header>
 <!-- Form Elements -->
-<form class="flex flex-col gap-4" id="org-registration-form" onsubmit="event.preventDefault();">
+<form class="flex flex-col gap-4" id="org-registration-form" novalidate>
 <!-- Tên doanh nghiệp -->
 <div class="flex flex-col gap-1.5">
 <label class="font-label-md text-label-md text-on-surface" for="company-name">
               Tên doanh nghiệp <span class="text-error font-semibold">*</span>
 </label>
-<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/50 focus:bg-surface-container-lowest focus:shadow-xs transition" id="company-name" name="companyName" placeholder="Nhập tên doanh nghiệp đầy đủ" required="" type="text" value="Công ty TNHH V-Tech Global"/>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-on-surface-variant/50 focus:bg-surface-container-lowest focus:shadow-xs transition" id="company-name" name="companyName" placeholder="Nhập tên doanh nghiệp đầy đủ" required="" type="text"/>
 </div>
 <!-- Mã số thuế & Lĩnh vực (2 columns on tablet+) -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -223,7 +223,7 @@
 <span class="material-symbols-outlined text-sm">arrow_back</span>
               Quay lại
             </button>
-<button class="inline-flex items-center gap-2 bg-primary-container hover:bg-brand-navy-dark text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-lg shadow-xs hover:shadow transition" type="submit" data-path="dang-ky-dn-3">
+<button class="inline-flex items-center gap-2 bg-primary-container hover:bg-brand-navy-dark text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-lg shadow-xs hover:shadow transition" type="submit">
               Tiếp tục: Tải giấy tờ xác minh
               <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </button>
@@ -239,4 +239,6 @@
 </div>
 </div></main><script src="../../assets/js/ux-effects.js"></script>
 <script src="../../assets/js/router.js"></script>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/dang-ky.js"></script>
 </body></html>
