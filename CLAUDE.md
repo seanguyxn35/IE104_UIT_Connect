@@ -9,7 +9,7 @@ Bản hướng dẫn từng bước trên VS Code cho thành viên mới dùng G
 
 - UIT Connect: cổng kết nối Sinh viên – Giảng viên – Doanh nghiệp của UIT, phạm vi **một Khoa**.
 - Yêu cầu dữ liệu gốc: `docs/datab.pdf` (Requirement Draft, 8 nhóm luồng, 22 bảng).
-- Hiện trạng: frontend prototype đủ 3 vai trò; backend đã có đăng nhập và nối một phần trang SV, DN (xem mục 5).
+- Hiện trạng: frontend đủ 3 vai trò + Admin (5 màn) + trang công khai; backend có đăng nhập, đăng ký, cài đặt tài khoản và nối nhiều trang SV, DN, Admin (xem mục 5, 9); trang GV còn dữ liệu tĩnh.
 - Bản đồ chức năng (mỗi chức năng: trang, JS, route, service, bảng, test, mục quy tắc): [docs/BAN-DO-CHUC-NANG.md](docs/BAN-DO-CHUC-NANG.md). Thêm hoặc đổi chức năng thì cập nhật file này.
 
 ## 2. Vai trò và phạm vi
@@ -160,7 +160,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
     - `GET /api/business-inbox`
     - `POST /api/business-inbox/:id/decline|reopen|accept`
     - `GET .../:id/attachments/:attachmentId[?download=1]` (liên kết ký tạm 60 s, bucket riêng tư `rd-files`)
-    - `accept` chuyển proposal sang `In_Discussion` ("Đã chấp nhận"), không tạo phòng.
+    - `accept` chuyển proposal sang `In_Discussion` ("Đã chấp nhận"), không tạo phòng, không có API hẹn trao đổi (DN tự email SV). Email liên hệ `MSSV@gm.uit.edu.vn` của thành viên chỉ có trong `GET /api/business-inbox` khi proposal đã chấp nhận.
   - DN-01 Bàn làm việc: `GET /api/business-dashboard`.
   - Tệp lớn (bản deploy Vercel chặn thân yêu cầu > 4,5 MB): `POST /api/uploads` cấp liên kết ký để trình duyệt đẩy tệp thẳng lên bucket riêng tư `uploads`, rồi API tải tệp cũ nhận header `X-Upload-Key` thay cho thân (`shared/taiTepLon.js`, `tepDaTai(giới hạn)` đặt sau `express.raw`). Giao diện gửi tệp qua `TaiTepLon.fetch` (`assets/js/tai-tep-lon.js`, tệp ≤ 4 MB vẫn gửi thẳng). API nhận tệp mới cũng phải làm vậy.
   - DN-04 / DN-15 Bài toán của tôi: `GET /api/business-problems` (mọi bài của DN đang đăng nhập, kèm số proposal), `GET .../:code` (404 nếu là bài của DN khác); `dn/05-dang-bai-toan/danh-sach.service.js`, frontend `DnApi.napBaiToan()`. Có máy chủ thì DN-04/15 chỉ hiện bài trong CSDL của chính DN (tài khoản mới thì trống); `PUT .../:code` (sửa bài đang mở hoặc bị từ chối → `Pending_Approval`, giữ `approved_at` nên là bài "Đã sửa"; 409 `INVALID_STATE` với bài khác), `DELETE .../:code { reason }` (xóa mềm `deleted_at`, bài đã duyệt cần lý do ≥ 10 ký tự, 400 `REASON_REQUIRED`; bài đang thực hiện / đã ký 409 `IN_PROGRESS`; proposal đang xử lý chuyển `Declined`); hàm CSDL `sua_bai_toan_rd`, `xoa_bai_toan_rd` (migration 024). `npm run test:dn-ds-bai-toan`, `test:dn-sua-xoa`. Chưa có lưu nháp và sửa tệp đính kèm trên máy chủ.
@@ -172,6 +172,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
   - SV-09 / SV-13 Bài toán R&D phía SV (`sv/09-13-bai-toan-rd/bai-toan-rd.service.js`):
     - `GET /api/student-rd-problems`, `GET .../:code`, `PUT|DELETE .../:code/saved`
     - `POST .../proposal-files` (tải PDF, bước 1) → `POST .../:code/proposals` (nộp, bước 2), `POST .../:code/proposals/:id/withdraw`
+    - Proposal kèm **1–6 PDF** (`files: [{ uploadId, docType: 'Proposal kỹ thuật'|'CV' }]`): mỗi tệp ≤ 5 MB, tổng ≤ 20 MB (413 `FILES_TOO_LARGE`); nhóm nộp 1 PDF gộp CV các thành viên hoặc mỗi người một CV; vẫn nhận `uploadId` đơn (cũ). Bỏ "mức phù hợp" (migration 026).
     - `GET .../:code/attachments/:id`, `GET .../:code/proposals/:id/attachments/:aid`
     - SV chỉ thấy bài `Open`/`In_Progress`. Proposal ghi vào `connection_request` nên hiện ngay ở `/api/business-inbox`; proposal đã rút (`Cancelled`) bị ẩn khỏi hộp thư DN.
     - Frontend gọi qua `sv-bai-toan-rd-data.js`; không có máy chủ thì dùng dữ liệu mẫu và báo "chưa lưu".
@@ -301,11 +302,11 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 - SV-06: cả 5 tab đã nối API (`nhom-thong-tin.js`, `nhom-thanh-vien.js`, `nhom-don-gia-nhap.js`, `nhom-tin-tuyen.js`, `nhom-portfolio.js`), lời mời ở `nhom-loi-moi.js`. Đã bỏ nút "Xem Portfolio công khai" (nhóm chốt không làm trang công khai) và nút "Nhắn tin" / "Xem Portfolio cá nhân" trên thẻ đơn (chat ngoài phạm vi). Chợ ghép nhóm (SV-07) chưa hiện tin tuyển của nhóm. Chưa có API cho SV nộp / rút đơn (SV-07) và đọc thông báo.
 - SV-07: thanh tìm kiếm, lọc khoa / lĩnh vực, phân trang đã nối `GET /api/lab-topics` (`cho-ghep-nhom.js`; bộ lọc ghi lên địa chỉ trang). Không có máy chủ thì lọc trên 6 thẻ mẫu. Thẻ thống kê đầu trang, "Đề tài đã lưu", "Đăng tin tuyển quân", "Chi tiết Lab" chưa có chức năng.
 - SV-08: danh bạ (tìm, lọc khoa / lĩnh vực / đang nhận, sắp xếp, phân trang), popup hồ sơ GV, gửi / rút yêu cầu cố vấn kèm tệp PDF đã nối API (`co-van.js`). Không có máy chủ thì lọc thẻ mẫu và báo "chưa gửi". **Chưa có GV-05** (GV trả lời) nên yêu cầu dừng ở "Chờ phản hồi".
-- Trang gọi API: SV-04, SV-05, SV-06, SV-07, SV-08, SV-09, SV-13 và DN-01, DN-04, DN-05, DN-08, DN-15; trang GV còn dữ liệu tĩnh.
+- Trang gọi API: SV-04 đến SV-10, SV-13 và DN-01 đến DN-05, DN-08, DN-10, DN-15, các màn Admin; trang GV còn dữ liệu tĩnh.
 - SV-05: đã có tạo, xem, sửa bản nháp và tải PDF. **Chưa có** chọn GV, gửi thẩm định, lịch sử nộp và API thẩm định cho GV (GV-06, GV-07).
 - Nhóm trang Bài toán R&D của DN (dn/04, 05, 08, 14, 15): dn/08 đã có API (mục 5), dn/05 gửi duyệt bài mới qua API (nháp, sửa, tệp đính kèm chưa có); dn/04, 15, 05 (sửa) đã nối API bài toán của DN (`GET|PUT|DELETE /api/business-problems`; chưa có nháp và tệp đính kèm); dn/14 **chưa có API**; huy hiệu "Hộp thư" ở menu trái và chuông ở header của 16 trang DN lấy số thật (`assets/js/dn-menu-so-lieu.js`: `/api/business-dashboard`, `/api/account/notifications/unread-count`; ẩn khi bằng 0, giữ số mẫu khi không có máy chủ). Trang SV / GV vẫn là số cứng:
   - Dữ liệu mẫu dùng chung ở `assets/js/dn-bai-toan-data.js` (5 bài toán, 15 proposal).
-  - Bài DN tạo / sửa và thao tác Từ chối / Hẹn / Chấp nhận proposal chỉ lưu tạm trong `localStorage`; trang báo "chưa lưu lên máy chủ".
+  - Bài DN tạo / sửa và thao tác Chấp nhận / Từ chối proposal chỉ lưu tạm trong `localStorage`; trang báo "chưa lưu lên máy chủ".
   - Chỉ bài toán đã công khai (Đang mở, Đang thực hiện) mới có proposal; tệp đính kèm là PDF minh họa tạo trên trình duyệt.
   - Sửa / xóa bài đăng theo quy tắc ở mục 3. Proposal của bài đã xóa bị ẩn.
 
