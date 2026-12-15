@@ -7,6 +7,7 @@
 //   - shortcut: lọc trong bộ nhớ trên tối đa 1000 dòng Published mới nhất (giới hạn của Supabase), đủ cho phạm vi một Khoa;
 //     vượt thì chuyển sang hàm CSDL như v_giang_vien_so_lieu (migration 015).
 import { supabase } from '../../db.js';
+import { AppError } from '../../shared/errors.js';
 import { normalize } from '../07-cho-ghep-nhom/de-tai-lab.service.js';
 
 export const RESOURCE_TYPES = ['Paper', 'Project', 'Product', 'Thesis', 'Textbook', 'Slide'];
@@ -145,4 +146,16 @@ export async function listResources(f) {
     fields: fields.filter((x) => keep(x.field_id, f.fieldIds, fieldCounts))
       .map((x) => ({ fieldId: x.field_id, name: x.name, count: fieldCounts.get(x.field_id) ?? 0 })),
   };
+}
+
+// SV-03: đường dẫn ký 60 giây tới PDF gốc (bucket riêng tư `papers`). Chỉ tài nguyên Published; thiếu thì 404.
+const FILE_PATH = /^\d+\/[0-9a-f-]{36}\.pdf$/;
+export async function getResourceFileUrl(resourceId) {
+  const rows = check(await supabase.from('academic_resource').select('file_url')
+    .eq('resource_id', resourceId).eq('status', 'Published').limit(1));
+  if (!rows.length) throw new AppError(404, 'RESOURCE_NOT_FOUND', 'Không tìm thấy tài nguyên.');
+  if (!FILE_PATH.test(rows[0].file_url ?? '')) throw new AppError(404, 'FILE_NOT_FOUND', 'Tài nguyên này chưa có tệp PDF.');
+  const { data, error } = await supabase.storage.from('papers').createSignedUrl(rows[0].file_url, 60);
+  if (error) throw error;
+  return data.signedUrl;
 }

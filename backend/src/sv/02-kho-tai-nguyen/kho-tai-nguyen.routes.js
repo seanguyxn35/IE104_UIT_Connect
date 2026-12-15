@@ -4,10 +4,11 @@
 //   keywords: danh sách từ khóa công nghệ cách nhau bằng dấu phẩy (tối đa 10, mỗi từ ≤ 50 ký tự; chọn nhiều = VÀ).
 //   trlMin, trlMax: 1–9, trlMin ≤ trlMax. sort: newest (mặc định) | trl | score | interest. page ≥ 1; pageSize 1–24 (mặc định 9).
 //   -> 200 { total, totalAll, page, pageSize, totalPages, items, filters, types, faculties, fields, keywords } | 400 INVALID_INPUT
+//   GET /api/student-resources/:id/file (SV-03) -> 200 { url } đường dẫn ký 60 giây tới PDF gốc | 400 | 404 RESOURCE_NOT_FOUND / FILE_NOT_FOUND
 //   Chỉ trả tài nguyên Published. Trang vượt quá số trang thì trả trang cuối.
 import { Router } from 'express';
 import { AppError } from '../../shared/errors.js';
-import { listResources, RESOURCE_TYPES, SORT_KEYS } from './kho-tai-nguyen.service.js';
+import { getResourceFileUrl, listResources, RESOURCE_TYPES, SORT_KEYS } from './kho-tai-nguyen.service.js';
 
 export const studentResourcesRouter = Router();
 
@@ -65,4 +66,11 @@ studentResourcesRouter.get('/', async (req, res) => {
   const filters = docBoLoc(req.query);
   res.set('Cache-Control', 'no-store');
   res.json(await listResources(filters));
+});
+
+studentResourcesRouter.get('/:id/file', async (req, res) => {
+  const id = /^\d+$/.test(req.params.id) ? Number(req.params.id) : 0;
+  if (id <= 0 || id > MAX_INT) throw invalid('Mã tài nguyên không hợp lệ.');
+  res.set('Cache-Control', 'no-store');
+  res.json({ url: await getResourceFileUrl(id) });
 });
