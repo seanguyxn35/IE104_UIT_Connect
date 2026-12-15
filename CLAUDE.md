@@ -280,7 +280,6 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 ## 9. Việc đang mở / lưu ý
 
 - `main` = tag `v1.0` (đã có backend); việc mới ghép trên `develop`.
-- Nhánh `thuc-hanh/ung-tuyen-de-tai` (commit `bea23cb`) là bản nộp bài cá nhân: không sửa, không gộp.
 - `schema.sql` (SQL Server) đã lệch `schema.postgres.sql` (ví dụ thiếu các cột của migration 001).
 - CSDL chung đã có các cột / bảng chính của migration 001, 003 – 016 (theo ghi chép của nhóm). **Chưa chạy `019`** (bỏ SSO): báo nhóm rồi chạy một lần.
 - Đã có đăng nhập + phân quyền theo vai trò ở backend (mục 5); chưa có policy RLS, chưa có API đăng ký tài khoản, chưa có dịch vụ gửi email.
@@ -298,11 +297,13 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
   - Bài DN tạo / sửa và thao tác Từ chối / Hẹn / Chấp nhận proposal chỉ lưu tạm trong `localStorage`; trang báo "chưa lưu lên máy chủ".
   - Chỉ bài toán đã công khai (Đang mở, Đang thực hiện) mới có proposal; tệp đính kèm là PDF minh họa tạo trên trình duyệt.
   - Sửa / xóa bài đăng theo quy tắc ở mục 3. Proposal và phòng đàm phán của bài đã xóa bị ẩn.
+
 - Bài toán R&D phía SV (sv/09, sv/13) đã có API (mục 5). Khi không có máy chủ:
   - Dữ liệu mẫu: bài DN (`dn-bai-toan-data.js`) ở trạng thái Đang mở / Đang thực hiện cộng 15 bài của DN/Lab khác (`sv-bai-toan-rd-data.js`).
   - Lưu bài và proposal lưu tạm trong `localStorage` (`uitc.sv.baiToanDaLuu.v1`, `uitc.sv.proposal.v1`), hiện trong Hộp thư DN-08 cùng trình duyệt.
   - Bài DN gửi duyệt ở DN-05 đã lên CSDL nhưng cần Admin duyệt (chưa có màn Admin) mới hiện cho SV.
   - Chỉ trưởng nhóm nộp proposal thay nhóm (403 `NOT_TEAM_LEADER`).
+
 - `schema.postgres.sql` đã gộp đến 003, cột `external_url` của 008, bảng `login_session` (007) và 009–019; **chưa gộp** bảng / chỉ mục của `004_dn`, `005`, `006`, chỉ mục `ix_login_session_account` (007) và view `v_giang_vien_so_lieu` (015).
 - Code gọi `/api/student-skills` đang viết thẳng trong HTML của SV-04, trái quy ước ở mục 6. Cần tách ra `assets/js/`.
 - Popup "Xem trước CV" ở SV-04 đã lấy dữ liệu thật (`/api/student-cv`); chưa có API thêm học vấn, kinh nghiệm nên các mục đó còn trống.
@@ -312,13 +313,15 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
   - View `vw_lecturer_pending_task.pending_advisor_requests` chỉ đếm `Pending`, backend coi `Pending` + `Meeting_Scheduled` là đang chờ. Chưa code nào dùng view. Hướng sửa: khi làm trang chủ GV / GV-05, viết migration `CREATE OR REPLACE VIEW` đếm `status IN ('Pending','Meeting_Scheduled')`.
   - `AUTH_MODE` mặc định `test` (`config.js`): thiếu biến thì API SV/DN chạy không cần đăng nhập. Hướng sửa (file dùng chung, báo nhóm trước): mặc định `session`, `.env.example` ghi `AUTH_MODE=session`; từ chối khởi động khi `NODE_ENV=production` mà `AUTH_MODE=test`. `tests/` đã tự đặt `session`; `test:public`, `test:sv-rd` vẫn cần máy chủ chạy `AUTH_MODE=test`.
   - SV-06: lý do từ chối có emoji qua route nhưng vi phạm CHECK (xem "Bài học kỹ thuật" ở mục 5); từ chối bị 409 thì giao diện không tải lại danh sách. Thiếu test `APPLICANT_INACTIVE`.
+
 - Chủ sở hữu thư mục, dải ID riêng từng thành viên: `TBD`.
 
-## Tính năng AI cho luồng Doanh nghiệp (đang làm, nhánh feature/ai-*)
+## Tính năng AI cho luồng Doanh nghiệp (đang làm, nhánh feature/ai-\*)
 
 Thiết kế đầy đủ: `docs/ai/thiet-ke-ai.md`. Đọc trước khi sửa code liên quan, và làm từng bước nhỏ theo mục 4.5 của file đó.
 
 Quyết định đã chốt:
+
 - Chỉ doanh nghiệp `verified_status = Verified` dùng được hai chức năng AI (sinh mô tả, nhập hàng loạt): route trả 403 `BUSINESS_NOT_VERIFIED`. Chỉ hai chức năng này bị chặn; các màn DN khác vẫn theo quyết định 26/11/2026 (không chặn DN chưa duyệt).
 - Request gửi AI phải có `ndaConfirmed: true`, thiếu thì 400 `NDA_CONFIRM_REQUIRED`.
 - Hạn mức: sinh mô tả 10 lần/giờ và 30 lần/ngày; preview nhập hàng loạt 5 lần/ngày; tối đa 20 dòng và 5 MB mỗi file; xử lý từng file một.
