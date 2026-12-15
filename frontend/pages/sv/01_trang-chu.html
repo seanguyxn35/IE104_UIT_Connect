@@ -165,6 +165,7 @@ tailwind.config = {
 <div class="relative w-full rounded-b-2xl bg-[#1E3A5F] p-8 shadow-sm overflow-hidden text-white">
 <div class="relative z-10 flex flex-col space-y-5">
 <!-- Large White Search Bar (56px tall, fully rounded) -->
+<div class="relative">
 <div class="w-full h-14 bg-white rounded-full shadow-lg p-1.5 flex items-center gap-2 text-slate-700">
 <!-- Sector dropdown (danh sách sinh từ SEARCH_FILTERS ở cuối trang) -->
 <div class="relative h-full shrink-0" data-dropdown="linh-vuc">
@@ -184,7 +185,7 @@ tailwind.config = {
 <div class="w-px h-6 bg-slate-200 shrink-0"></div>
 <!-- Search input -->
 <div class="flex-1 min-w-0 flex items-center px-2">
-<input class="w-full bg-transparent border-0 ring-0 focus:outline-none focus:ring-0 text-[14px] text-[#1A1A1A] placeholder:text-slate-400 px-1 py-1" placeholder="Tìm tài liệu, đề tài, giảng viên, doanh nghiệp..." type="text">
+<input class="w-full bg-transparent border-0 ring-0 focus:outline-none focus:ring-0 text-[14px] text-[#1A1A1A] placeholder:text-slate-400 px-1 py-1" id="home-search-input" autocomplete="off" maxlength="100" placeholder="Tìm tài liệu, đề tài, giảng viên, doanh nghiệp..." type="text">
 </div>
 <div class="w-px h-6 bg-slate-200 shrink-0 hidden sm:block"></div>
 <!-- Department / Lab dropdown (danh sách sinh từ SEARCH_FILTERS ở cuối trang) -->
@@ -206,10 +207,12 @@ tailwind.config = {
 </div>
 </div>
 <!-- Primary Search Button -->
-<button class="h-full px-6 rounded-full bg-[#1F4E78] hover:bg-[#163A59] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors shrink-0 cursor-pointer" type="button" data-href="02_kho-tai-nguyen-hoc-thuat.html">
+<button class="h-full px-6 rounded-full bg-[#1F4E78] hover:bg-[#163A59] text-white text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors shrink-0 cursor-pointer" type="button" id="home-search-button">
 <span class="material-symbols-outlined text-[18px]">search</span>
 <span class="hidden xs:inline">Tìm kiếm</span>
 </button>
+</div>
+<div id="home-search-results" class="hidden absolute left-0 right-0 top-full mt-2 max-h-[420px] overflow-y-auto bg-white rounded-2xl border border-slate-200 shadow-lg z-40 divide-y divide-slate-100 text-[#1A1A1A]" aria-live="polite"></div>
 </div>
 <!-- Xu hướng hashtag chips in glassmorphism style -->
 <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -977,6 +980,7 @@ tailwind.config = {
 </div>
 <script src="../../assets/js/app-shell.js"></script>
 <script src="../../assets/js/dem-don-nhom.js"></script>
+<script src="../../assets/js/tim-kiem-trang-chu.js" defer></script>
 <script src="../../assets/js/ux-effects.js"></script>
 <script>
 (function () {
@@ -1188,6 +1192,17 @@ var SEARCH_FILTERS = {
 
     root.querySelector('.dropdown-panel').addEventListener('click', function (e) { e.stopPropagation(); });
   });
+
+  // Cho tim-kiem-trang-chu.js thay danh sách mẫu bằng khoa / lĩnh vực thật
+  window.UitSearchFilters = {
+    replace: function (name, groups) {
+      var root = document.querySelector('[data-dropdown="' + name + '"]');
+      if (!root || !SEARCH_FILTERS[name]) return;
+      SEARCH_FILTERS[name].groups = groups;
+      renderList(root, SEARCH_FILTERS[name]);
+      select(root, SEARCH_FILTERS[name], root.querySelector('.dropdown-item'));
+    }
+  };
 
   document.addEventListener('click', function () { closeAll(null); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });

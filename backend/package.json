@@ -17,6 +17,7 @@
     "test:team-invite": "node --env-file=.env scripts/test-team-invite-api.js",
     "test:team-manage": "node --env-file=.env scripts/test-team-manage-api.js",
     "test:lab-topics": "node --env-file=.env scripts/test-lab-topics-api.js",
+    "test:student-search": "node --env-file=.env scripts/test-student-search-api.js",
     "test:advisors": "node --env-file=.env scripts/test-advisors-api.js",
     "test:dn-bai-toan": "node --env-file=.env scripts/test-dn-bai-toan-api.js",
     "test:db-setup": "node --env-file=.env.test scripts/setup-test-db.js",
