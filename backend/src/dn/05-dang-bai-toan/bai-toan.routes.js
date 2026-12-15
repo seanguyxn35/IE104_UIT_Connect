@@ -8,6 +8,12 @@
 //         | 403 BUSINESS_NOT_VERIFIED | 413 | 429 AI_RATE_LIMIT
 //   POST /api/business-problems/import/confirm { batchKey (UUID), items, confirmed: true }
 //        -> 201 { created: [{ problemId, code }] } | 400 | 403 | 409 BATCH_DUPLICATE
+//   GET  /api/business-problems -> 200 { problems: [...] }: mọi bài của DN đang đăng nhập (kèm số proposal, lời mời, mốc, tệp)
+//   GET  /api/business-problems/:code -> 200 {...} | 404 PROBLEM_NOT_FOUND (kể cả bài của DN khác)
+//   PUT  /api/business-problems/:code (cùng thân với POST) -> 200 { code, status: 'Pending_Approval' }
+//        | 404 PROBLEM_NOT_FOUND | 409 INVALID_STATE (chỉ sửa bài Open / Rejected) | 400 INVALID_INPUT / FIELD_NOT_FOUND
+//   DELETE /api/business-problems/:code { reason? } -> 200 { code, declinedProposals }
+//        | 400 REASON_REQUIRED (bài đã duyệt cần lý do ≥ 10 ký tự) | 404 | 409 IN_PROGRESS
 //   POST /api/business-problems
 //   { title, problemType, fieldId, requirement (HTML), skills: [tên], acceptedPartners, teamSizeMin, teamSizeMax,
 //     trlLevel?, deliverables, selectionCriteria?, ndaRequired?, budgetNegotiable? | budgetMin + budgetMax (triệu VNĐ),
@@ -21,12 +27,22 @@ import { docBaiToan } from './kiem-tra.js';
 import { goiYMoTa } from './ai-mo-ta.service.js';
 import { xemTruoc, xacNhan } from './nhap-hang-loat.service.js';
 import { TOI_DA_BYTE, TOI_DA_BAI } from './doc-excel.js';
-import { createProblem, listOptions } from './bai-toan.service.js';
+import { createProblem, updateProblem, deleteProblem, listOptions } from './bai-toan.service.js';
+import { listOwnProblems, getOwnProblem } from './danh-sach.service.js';
 
 export const businessProblemsRouter = Router();
 
 businessProblemsRouter.get('/options', async (req, res) => {
   res.json(await listOptions());
+});
+
+// DN-04: bài toán của chính doanh nghiệp (mọi trạng thái); DN-15: chi tiết một bài theo mã
+businessProblemsRouter.get('/', async (req, res) => {
+  res.json(await listOwnProblems(req.user.accountId));
+});
+
+businessProblemsRouter.get('/:code', async (req, res) => {
+  res.json(await getOwnProblem(req.user.accountId, req.params.code));
 });
 
 businessProblemsRouter.post('/ai-description', async (req, res) => {
@@ -66,4 +82,23 @@ businessProblemsRouter.post('/', async (req, res) => {
   // Ô cam kết ở bước 4 của form
   if (req.body.confirmed !== true) throw new AppError(400, 'INVALID_INPUT', 'Cần xác nhận trước khi gửi duyệt.');
   res.status(201).json(await createProblem(req.user.accountId, input));
+});
+
+const MA_BAI = /^RD-\d{4}-\d{1,9}$/;
+function docMa(req) {
+  if (!MA_BAI.test(req.params.code)) throw new AppError(404, 'PROBLEM_NOT_FOUND', 'Không tìm thấy bài toán.');
+  return req.params.code;
+}
+
+businessProblemsRouter.put('/:code', async (req, res) => {
+  const code = docMa(req);
+  const input = docBaiToan(req.body);
+  if (req.body.confirmed !== true) throw new AppError(400, 'INVALID_INPUT', 'Cần xác nhận trước khi gửi duyệt.');
+  res.json(await updateProblem(req.user.accountId, code, input));
+});
+
+businessProblemsRouter.delete('/:code', async (req, res) => {
+  const code = docMa(req);
+  const reason = chuoiTuyChon(req.body?.reason, 'Lý do', 500);
+  res.json(await deleteProblem(req.user.accountId, code, reason));
 });

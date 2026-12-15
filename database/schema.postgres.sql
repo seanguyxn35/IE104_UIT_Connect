@@ -172,6 +172,8 @@ CREATE TABLE business_profile (
     description        TEXT NULL,
     license_file_url     VARCHAR(255)  NULL,    -- (+) bản scan giấy phép ĐKKD để Admin xác minh
     verified_status     VARCHAR(20) NOT NULL DEFAULT 'Pending',
+    verification_submitted_at TIMESTAMPTZ NULL,   -- (+) migration 021: lúc DN nộp giấy phép (vào hàng chờ Admin)
+    reviewed_at         TIMESTAMPTZ NULL,         -- (+) migration 021: lúc Admin quyết định gần nhất
     is_featured_partner  BOOLEAN NOT NULL DEFAULT false,   -- "Doanh nghiệp đối tác nổi bật"
     CONSTRAINT ck_business_profile_status CHECK (verified_status IN ('Pending','Verified','Rejected'))
 );
@@ -487,6 +489,9 @@ CREATE TABLE business_problem (
     CONSTRAINT ck_business_problem_funding CHECK (funding >= 0)
 );
 CREATE INDEX ix_business_problem_list ON business_problem (status, problem_type, deadline);
+-- (+) migration 021: business_problem.reviewed_at (lúc Admin duyệt / từ chối), ix_business_problem_status_created, ix_business_profile_status;
+--     hàm admin_duyet_bai_toan, admin_duyet_doanh_nghiep (khóa dòng, ghi moderation_log, báo cho DN), xem migrations/021_admin_duyet.sql
+-- (+) migration 024: business_problem.deleted_at, delete_reason (xóa mềm); hàm sua_bai_toan_rd, xoa_bai_toan_rd, xem migrations/024_dn_sua_xoa_bai_toan.sql
 -- (+) migration 016: DN đăng bài bằng hàm tao_bai_toan_rd, xem migrations/016_dn_dang_bai_toan.sql
 -- (+) migration 017: bảng ai_usage_log và hàm giu_luot_ai (hạn mức Trợ lý AI), xem migrations/017_dn_ai_luot_dung.sql
 -- (+) migration 018: đăng hàng loạt (problem_import_batch, tao_lo_bai_toan_rd), xem migrations/018_dn_nhap_hang_loat.sql
@@ -640,17 +645,19 @@ CREATE TABLE scholarship_program (
     deadline             DATE NOT NULL,
     is_featured           BOOLEAN NOT NULL DEFAULT false,
     status               VARCHAR(20) NOT NULL DEFAULT 'Open',
+    reviewed_at           TIMESTAMPTZ NULL,       -- (+) migration 022: lúc Admin duyệt / từ chối
     created_at            TIMESTAMPTZ(0) NOT NULL DEFAULT now(),
     CONSTRAINT ck_scholarship_program_type     CHECK (program_type IN ('Scholarship','Research_Fund')),
     CONSTRAINT ck_scholarship_program_provider CHECK (provider_type IN ('Business','University','International')),
     CONSTRAINT ck_scholarship_program_biz      CHECK (provider_type <> 'Business' OR provider_business_id IS NOT NULL),
     CONSTRAINT ck_scholarship_program_unit     CHECK (amount_unit IN ('Per_Slot','Per_Year','Max_Per_Project','Total')),
-    CONSTRAINT ck_scholarship_program_status   CHECK (status IN ('Draft','Open','Closed')),
+    CONSTRAINT ck_scholarship_program_status   CHECK (status IN ('Draft','Pending_Approval','Open','Rejected','Closed')),  -- migration 022
     CONSTRAINT ck_scholarship_program_amount   CHECK (amount > 0),
     CONSTRAINT ck_scholarship_program_gpa      CHECK (min_gpa BETWEEN 0 AND 10),
     CONSTRAINT ck_scholarship_program_years    CHECK (min_study_year IS NULL OR max_study_year IS NULL OR min_study_year <= max_study_year)
 );
 CREATE UNIQUE INDEX ux_scholarship_program_code ON scholarship_program (program_code) WHERE program_code IS NOT NULL;
+-- (+) migration 022: hàm admin_duyet_hoc_bong (Pending_Approval → Open | Rejected), xem migrations/022_admin_duyet_hoc_bong.sql
 
 -- [MỚI] Khoa được nhận học bổng ('KHMT & KTPM')
 CREATE TABLE scholarship_eligible_faculty (
@@ -1007,6 +1014,9 @@ CREATE TABLE notification (
     CONSTRAINT ck_notification_category CHECK (category IN ('Connection','Review','Team','System'))
 );
 CREATE INDEX ix_notification_unread ON notification (account_id, is_read, created_at DESC);
+
+-- (+) migration 023: hàm gui_thong_bao (chỉ tạo thông báo khi người nhận không tắt loại đó); ba hàm duyệt của Admin dùng nó,
+--     xem migrations/023_thong_bao_ton_trong_cai_dat.sql
 
 -- Công tắc bật/tắt từng loại thông báo
 CREATE TABLE notification_setting (

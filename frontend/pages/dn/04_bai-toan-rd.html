@@ -201,7 +201,7 @@
 <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
 <div>
 <div class="font-label-sm text-label-sm text-text-muted">Proposal tiếp nhận</div>
-<div class="font-headline-sm text-headline-sm text-on-surface">13 <span class="font-label-sm text-label-sm text-status-error font-medium">(+4 mới)</span></div>
+<div class="font-headline-sm text-headline-sm text-on-surface"><span id="so-proposal">13</span> <span class="font-label-sm text-label-sm text-status-error font-medium">(+<span id="so-proposal-moi">4</span> mới)</span></div>
 </div>
 </div>
 <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
@@ -213,7 +213,7 @@
 <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
 <div>
 <div class="font-label-sm text-label-sm text-text-muted">Tổng quỹ cam kết</div>
-<div class="font-headline-sm text-headline-sm text-on-surface">1,35 <span class="font-body-sm text-body-sm font-normal text-text-muted">tỷ VNĐ</span></div>
+<div class="font-headline-sm text-headline-sm text-on-surface"><span id="so-quy-cam-ket">1,35</span> <span id="don-vi-quy" class="font-body-sm text-body-sm font-normal text-text-muted">tỷ VNĐ</span></div>
 </div>
 </div>
 </div>
@@ -243,6 +243,10 @@
 </button>
 <button class="h-10 px-space-md rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body-md text-body-md flex items-center gap-space-xs transition-colors" type="button" data-tab="da-dong" aria-pressed="false">
 <span>Đã đóng</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high font-label-sm text-label-sm text-text-muted" data-dem>0</span>
+</button>
+<button class="h-10 px-space-md rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-body-md text-body-md flex items-center gap-space-xs transition-colors" type="button" data-tab="tu-choi" aria-pressed="false">
+<span>Bị từ chối</span>
 <span class="px-2 py-0.5 rounded-full bg-surface-container-high font-label-sm text-label-sm text-text-muted" data-dem>0</span>
 </button>
 </div>
@@ -522,11 +526,12 @@
 </div>
 </div>
 <script src="../../assets/js/dn-bai-toan-data.js"></script>
-<script src="../../assets/js/dn-bai-toan-list.js"></script>
 <script src="../../assets/js/dn-api.js"></script>
+<script src="../../assets/js/dn-bai-toan-list.js"></script>
 <script src="../../assets/js/tai-tep-lon.js"></script>
 <script src="../../assets/js/dn-nhap-excel.js"></script>
 <script src="../../assets/js/app-shell.js"></script>
+<script src="../../assets/js/dn-menu-so-lieu.js"></script>
 <script src="../../assets/js/ux-effects.js"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 // DN-05 Đăng / sửa bài toán R&D: trình soạn 4 bước trên một trang.
-//   ?ma=<mã>  soạn tiếp bản nháp (trạng thái "nhap") hoặc sửa bài toán đang mở ("dang-mo")
+//   ?ma=<mã>  soạn tiếp bản nháp (trạng thái "nhap"), sửa bài đang mở ("dang-mo") hoặc sửa & gửi lại bài bị từ chối ("tu-choi")
+//             Bài đã nằm trong CSDL (có máy chủ) thì lưu qua PUT /api/business-problems/:code; DnApi.napBaiToan() tải bài trước.
 //   ?mau=1    điền sẵn khung mô tả theo Hướng dẫn viết đề bài (DN-14)
 // Có máy chủ: "Gửi duyệt" bài mới / bản nháp lưu vào CSDL (dn-dang-bai-toan-api.js).
 // Chưa có API cho bản nháp, sửa bài và tệp đính kèm: các phần đó lưu tạm bằng DnBaiToan.luu() (localStorage).
@@ -7,6 +8,7 @@
 // Cần dn-bai-toan-data.js, dn-api.js, dn-dang-bai-toan-api.js nạp trước.
 (function () {
   'use strict';
+  function khoiDong() {
   var D = window.DnBaiToan;
   var form = document.getElementById('form-bai-toan');
   if (!D || !form) return;
@@ -64,7 +66,7 @@
       '04_bai-toan-rd.html', 'Về danh sách bài toán');
     return;
   }
-  if (goc && goc.trangThai !== 'nhap' && goc.trangThai !== 'dang-mo') {
+  if (goc && goc.trangThai !== 'nhap' && goc.trangThai !== 'dang-mo' && goc.trangThai !== 'tu-choi') {
     var lyDo = goc.trangThai === 'cho-duyet' ? 'đang chờ Admin duyệt' : (goc.trangThai === 'dang-thuc-hien' ? 'đang thực hiện' : 'đã đóng');
     khoaTrang('Bài toán <strong>' + esc(goc.ma) + '</strong> ' + lyDo + ' nên không sửa được nội dung.',
       '15_chi-tiet-bai-toan.html?ma=' + encodeURIComponent(goc.ma), 'Xem chi tiết bài toán');
@@ -104,12 +106,13 @@
     $('bc-cuoi').textContent = cheDo === 'sua' ? 'Chỉnh sửa ' + bt.ma : (cheDo === 'nhap' ? 'Soạn tiếp ' + bt.ma : 'Đăng bài toán mới');
     document.title = tieuDe + ' | UIT Connect';
     var noiDung = $('thong-bao-che-do').querySelector('[data-noi-dung]');
-    var guiThat = coMayChu && cheDo !== 'sua';
+    var guiThat = coMayChu && (cheDo !== 'sua' || !!bt.tuMayChu);
     var luuY = guiThat
       ? '<strong>Gửi duyệt</strong> lưu bài lên máy chủ. Bản nháp và tệp đính kèm mới chỉ nằm trên trình duyệt này.'
       : 'Thay đổi chỉ được lưu tạm trên trình duyệt này, <strong>chưa lưu lên máy chủ</strong>.';
     if (guiThat) $('thong-bao-che-do').querySelector('[data-icon]').textContent = 'cloud_upload';
-    if (cheDo === 'sua') noiDung.innerHTML = 'Bạn đang sửa bài toán đang mở <strong>' + esc(bt.ma) + '</strong>. Sau khi lưu, bài toán quay về <strong>Chờ Admin duyệt</strong> (gắn nhãn "Đã sửa") và tạm ẩn với sinh viên cho tới khi được duyệt lại. ' + luuY;
+    if (cheDo === 'sua' && bt.trangThai === 'tu-choi') noiDung.innerHTML = 'Bài toán <strong>' + esc(bt.ma) + '</strong> bị từ chối' + (bt.lyDoTuChoi ? ' với lý do: ' + esc(bt.lyDoTuChoi) : '') + '. Sửa lại rồi <strong>Gửi duyệt</strong> để Admin xem xét lần nữa. ' + luuY;
+    else if (cheDo === 'sua') noiDung.innerHTML = 'Bạn đang sửa bài toán đang mở <strong>' + esc(bt.ma) + '</strong>. Sau khi lưu, bài toán quay về <strong>Chờ Admin duyệt</strong> (gắn nhãn "Đã sửa") và tạm ẩn với sinh viên cho tới khi được duyệt lại. ' + luuY;
     else if (cheDo === 'nhap') noiDung.innerHTML = 'Đang soạn tiếp bản nháp <strong>' + esc(bt.ma) + '</strong>. ' + luuY;
     else noiDung.innerHTML = luuY;
     if (cheDo === 'sua') { $('nut-luu-nhap').classList.add('hidden'); $('nut-luu-nhap').classList.remove('flex'); }
@@ -950,7 +953,8 @@
         return;
       }
     }
-    if (coMayChu && cheDo !== 'sua') guiLenMayChu();
+    if (bt.tuMayChu) guiSuaLenMayChu();
+    else if (coMayChu && cheDo !== 'sua') guiLenMayChu();
     else guiCucBo();
   });
 
@@ -1013,6 +1017,21 @@
     });
   }
 
+  // Bài đã nằm trong CSDL: sửa rồi gửi duyệt lại (bài đang mở / bị từ chối → chờ Admin duyệt)
+  function guiSuaLenMayChu() {
+    if (dangGui) return;
+    khoaNutGui(true);
+    Api.sua(bt).then(function (kq) {
+      hienKetQua('Đã gửi duyệt lại',
+        'Bài toán <strong>' + esc(kq.code) + '</strong> đã cập nhật trên máy chủ, gắn nhãn <strong>Đã sửa</strong> và đang chờ Admin duyệt. Sinh viên chỉ thấy lại sau khi được duyệt.',
+        kq.code, 'Đã gửi lúc ' + gioPhut());
+    }, function (err) {
+      khoaNutGui(false);
+      D.thongBao(err.status === 401 ? 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại ở tab khác rồi gửi lại.'
+        : 'Chưa gửi được: ' + err.message, 'loi');
+    });
+  }
+
   $('nut-huy').addEventListener('click', function () {
     if (daSua && !window.confirm('Bỏ các thay đổi chưa lưu?')) return;
     daSua = false;
@@ -1044,4 +1063,10 @@
     while (dich < buocUrl && !Object.keys(kiemTra(dich)).length) dich++;
     if (dich > 1) denBuoc(dich, true);
   }
+  }
+
+  // Sửa bài đã có: cần danh sách bài toán từ máy chủ trước khi dựng form (bài mới / bản nháp không cần)
+  var A = window.DnApi;
+  if (/[?&]ma=/.test(window.location.search) && A && A.napBaiToan) A.napBaiToan().then(khoiDong, khoiDong);
+  else khoiDong();
 })();

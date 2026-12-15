@@ -16,6 +16,14 @@ function check({ data, error }) {
   return data;
 }
 
+// Số thông báo chưa đọc của tài khoản (chuông ở header)
+export async function demChuaDoc(accountId) {
+  const { count, error } = await supabase.from('notification').select('notification_id', { count: 'exact', head: true })
+    .eq('account_id', accountId).eq('is_read', false);
+  if (error) throw error;
+  return { unread: count ?? 0 };
+}
+
 export async function layCaiDat(accountId, role) {
   const [tk, cai] = await Promise.all([
     supabase.from('account').select('email, role, created_at, last_login_at').eq('account_id', accountId).maybeSingle().then(check),

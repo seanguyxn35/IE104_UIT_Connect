@@ -133,11 +133,13 @@
     var tatCa = dsProposal();
     var cho = tatCa.filter(function (p) { return p.trangThai === 'cho-phan-hoi'; }).length;
     var daPhanHoi = tatCa.length - cho;
-    var pt = Math.round(daPhanHoi / tatCa.length * 100);
+    var pt = tatCa.length ? Math.round(daPhanHoi / tatCa.length * 100) : 0;
     $('ht-da-phan-hoi').textContent = 'Proposal đã phản hồi: ' + daPhanHoi + '/' + tatCa.length;
     $('ht-phan-tram').textContent = pt + '%';
     $('ht-thanh').style.width = pt + '%';
     $('ht-con-cho').textContent = 'Còn ' + cho + ' proposal chờ phản hồi';
+    var dangMo = tatCaBaiToan.filter(function (b) { return b.trangThai === 'dang-mo'; }).length;
+    $('ht-dang-nhan').textContent = dangMo ? 'BẬT (' + dangMo + ' bài toán đang mở)' : 'Chưa có bài toán đang mở';
   }
 
   function veTab() {

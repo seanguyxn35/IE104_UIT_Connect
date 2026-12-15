@@ -10,7 +10,8 @@ export async function getDashboard(businessId) {
   const { data: problems, error } = await supabase
     .from('business_problem')
     .select('problem_id, problem_code, title, status, deadline, created_at')
-    .eq('business_id', businessId);
+    .eq('business_id', businessId)
+    .is('deleted_at', null);
   if (error) throw error;
 
   const requests = inbox.requests;
