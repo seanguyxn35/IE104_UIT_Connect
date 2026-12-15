@@ -1,7 +1,7 @@
 // Kiểm thử tin tuyển quân ở Chợ ghép nhóm (SV-07): GET /api/team-recruitments, POST .../:id/applications.
 // Điều kiện: seed.sql, seed_auth.sql; máy chủ đang chạy. Chạy: cd backend && npm run test:team-recruitments
 // Ca 401 chỉ kiểm khi máy chủ và script cùng đặt AUTH_MODE=session.
-// Tạo nhóm tạm 9540 (SV 9101 trưởng nhóm) và tin 9541–9545 rồi tự xóa.
+// Tạo nhóm tạm 9540 (SV 9101 trưởng nhóm) và tin 9541–9545 rồi tự xóa. Cần migration 025 (hàm nop_don_tin_tuyen).
 import { supabase } from '../src/db.js';
 import { config } from '../src/config.js';
 
@@ -45,6 +45,7 @@ async function donDuLieu() {
   const cu = ok(await supabase.from('student_team').select('team_id, team_name').eq('team_id', TEAM));
   if (cu.some((t) => !t.team_name.startsWith(MARK))) throw new Error('Nhóm 9540 không phải dữ liệu của script này, dừng lại.');
   ok(await supabase.from('recruitment_application').delete().in('recruit_id', IDS));
+  ok(await supabase.from('notification').delete().like('content', `%${MARK} Nhóm tuyển quân%`)); // thông báo "đơn được chấp nhận"
   ok(await supabase.from('team_recruitment').delete().in('recruit_id', IDS));
   ok(await supabase.from('team_member').delete().eq('team_id', TEAM));
   ok(await supabase.from('student_team').delete().eq('team_id', TEAM).like('team_name', `${MARK}%`));
@@ -112,6 +113,23 @@ async function chay() {
   kiem('đơn đã rút cũng không nộp lại được → 409', la(await nop(sv2, 9541), 409, 'ALREADY_APPLIED'));
   r = await tim(sv2);
   kiem('danh sách phản ánh myApplication', r.data.items?.find((i) => i.recruitId === 9541)?.myApplication === 'Withdrawn' && r.data.items.find((i) => i.recruitId === 9545)?.myApplication === null);
+  console.log('4. Đơn của tôi, nộp song song, hai tin cùng nhóm');
+  r = await goi(`${URL_}/mine`, sv2);
+  const mine = r.data.items?.find((i) => i.post?.recruitId === 9541);
+  kiem('/mine có đơn đã rút ở tin 9541, kèm tên nhóm và trạng thái tin', r.status === 200 && mine?.status === 'Withdrawn' && mine.post.state === 'Open' && mine.team.name.includes('Nhóm tuyển quân'), r.data);
+  kiem('/mine của người chưa nộp → rỗng', (await goi(`${URL_}/mine`, sv)).data.items?.length === 0);
+  const sv3 = await dangNhap(9607);
+  const song = await Promise.all([nop(sv3, 9541), nop(sv3, 9541)]);
+  kiem('hai lần nộp song song cùng tin → đúng một 201, một 409 ALREADY_APPLIED',
+    song.filter((x) => x.status === 201).length === 1 && song.filter((x) => la(x, 409, 'ALREADY_APPLIED')).length === 1, song.map((x) => x.status));
+  kiem('cùng SV nộp thêm tin thứ hai của nhóm → 201', la(await nop(sv3, 9545), 201));
+  const don9541 = ok(await supabase.from('recruitment_application').select('apply_id').eq('recruit_id', 9541).eq('student_id', 9607)).at(0);
+  r = await goi(`${BASE}/student-teams/${TEAM}/applications/${don9541.apply_id}/accept`, sv, {});
+  kiem('Leader chấp nhận đơn tin 9541 → 200', r.status === 200, r.data);
+  const don9545 = ok(await supabase.from('recruitment_application').select('status').eq('recruit_id', 9545).eq('student_id', 9607));
+  kiem('đơn chờ còn lại của người đó ở tin 9545 tự Withdrawn (không treo Pending)', don9545[0]?.status === 'Withdrawn', don9545);
+  kiem('đã là thành viên → nộp tiếp tin khác → 409 ALREADY_MEMBER', la(await nop(sv3, 9545), 409, 'ALREADY_MEMBER'));
+
   ok(await supabase.from('student_team').update({ status: 'Inactive' }).eq('team_id', TEAM));
   kiem('nhóm ngừng hoạt động: tin biến mất khỏi danh sách', (await tim(sv2)).data.total === 0);
   kiem('nhóm ngừng hoạt động: không nộp được → 409', la(await nop(sv2, 9545), 409, 'POST_CLOSED'));

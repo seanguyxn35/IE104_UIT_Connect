@@ -1,5 +1,6 @@
 // SV-07: mục "Nhóm đang tuyển thành viên" = tin tuyển quân do trưởng nhóm đăng ở SV-06.
 // - GET /api/team-recruitments?q=  (hợp đồng ở đầu backend/src/sv/07-cho-ghep-nhom/tin-tuyen-nhom.routes.js)
+// - Đơn của tôi: GET /api/team-recruitments/mine (đơn ở mọi tin, kể cả tin đã đủ / đóng, không còn thẻ ở trên).
 // - Nộp đơn: POST /api/team-recruitments/:recruitId/applications { message, shareGpa }; trưởng nhóm duyệt ở SV-06.
 // - Dùng chung ô tìm #market-search với danh sách đề tài Lab. Không có máy chủ thì ẩn cả mục (không có dữ liệu mẫu).
 // Mọi nội dung lấy từ dữ liệu đều gán bằng textContent.
@@ -14,6 +15,8 @@
   var input = document.getElementById('market-search');
   var statCount = document.getElementById('team-open-count');
   var statNote = document.getElementById('team-open-note');
+  var myBox = document.getElementById('team-my-apps');
+  var myList = document.getElementById('team-my-apps-list');
 
   var CHIP = 'text-[11px] px-2.5 py-1 rounded-md bg-[#F5F7FA] text-[#1F4E78] border border-slate-200 font-medium shrink-0';
   var BTN = 'h-9 px-4 rounded-lg bg-[#1F4E78] text-white font-semibold text-xs hover:bg-[#163A59] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
@@ -56,7 +59,7 @@
         body: JSON.stringify({ message: msg.value, shareGpa: gpa.checked })
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; }); })
         .then(function (r) {
-          if (r.status === 201) { item.myApplication = 'Pending'; slot.replaceWith(footer(item)); return; }
+          if (r.status === 201) { item.myApplication = 'Pending'; slot.replaceWith(footer(item)); loadMine(); return; }
           msgLine.textContent = ERR[r.data.code] || r.data.message || 'Không gửi được đơn.';
           msgLine.classList.remove('hidden'); send.disabled = false;
         })
@@ -67,7 +70,7 @@
 
   function footer(item) {
     var wrap = h('div', 'mt-auto pt-3');
-    var status = { Pending: 'Đã nộp đơn, chờ phản hồi', Accepted: 'Đã được nhận vào nhóm', Rejected: 'Đơn đã bị từ chối', Withdrawn: 'Đơn đã rút' }[item.myApplication];
+    var status = { Pending: 'Đã nộp đơn, chờ phản hồi', Accepted: 'Bạn từng được nhận vào nhóm này (nộp lại không được)', Rejected: 'Đơn đã bị từ chối', Withdrawn: 'Đơn đã rút hoặc không còn hiệu lực' }[item.myApplication];
     if (item.isMyTeam) wrap.appendChild(h('p', 'text-xs font-medium text-slate-500', ['Nhóm của bạn']));
     else if (status) wrap.appendChild(h('p', 'text-xs font-semibold text-emerald-700', [status]));
     else {
@@ -92,6 +95,25 @@
     ]);
   }
 
+  var APP_STATUS = { Pending: 'Chờ phản hồi', Accepted: 'Đã được nhận', Rejected: 'Bị từ chối', Withdrawn: 'Đã rút / hết hiệu lực' };
+  var POST_STATE = { Open: 'tin đang mở', Filled: 'tin đã đủ chỉ tiêu', Closed: 'tin đã đóng', Expired: 'tin đã hết hạn' };
+  function loadMine() {
+    if (!myBox) return;
+    fetch('/api/team-recruitments/mine', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (d) {
+        myList.textContent = '';
+        d.items.forEach(function (a) {
+          myList.appendChild(h('li', 'bg-white border border-slate-200 rounded-lg px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2', [
+            h('span', 'min-w-0 text-slate-700', [a.team.name + ' · ' + a.post.title + ' (' + POST_STATE[a.post.state] + ')']),
+            h('span', 'font-semibold text-[#1F4E78]', [APP_STATUS[a.status] + (a.responseNote ? ': ' + a.responseNote : '')])
+          ]));
+        });
+        myBox.classList.toggle('hidden', !d.items.length);
+      })
+      .catch(function () { myBox.classList.add('hidden'); });
+  }
+
   function load() {
     var mine = ++seq;
     var q = input ? input.value.trim().slice(0, 100) : '';
@@ -111,4 +133,5 @@
 
   if (input) input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(load, 350); });
   load();
+  loadMine();
 })();
