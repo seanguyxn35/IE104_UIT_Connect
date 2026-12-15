@@ -566,7 +566,7 @@ function openDetail(p, opener) {
   var actions = [];
   if (p.status === 'Published') {
     var view = h('a', 'h-9 px-space-md bg-primary hover:bg-[#1F4E78] text-on-primary rounded-lg font-label-md text-label-md shadow-xs transition-colors inline-flex items-center gap-1.5', [icon('visibility'), h('span', null, ['Xem trên Kho tài liệu'])]);
-    view.href = '03_chi-tiet-tai-nguyen.html';
+    view.href = '03_chi-tiet-tai-nguyen.html?id=' + encodeURIComponent(p.resourceId);
     actions.push(view);
   }
   if (p.canDelete) actions.push(deleteButton(p));

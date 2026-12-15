@@ -93,5 +93,6 @@ SELECT resource_id, type, status, trl_level, keywords FROM academic_resource WHE
 /* ---------------------------------------------------------------------
    DỌN DỮ LIỆU (bỏ comment rồi chạy khi không cần nữa)
    DELETE FROM academic_review_log WHERE log_id BETWEEN 9351 AND 9362;
+   DELETE FROM saved_resource      WHERE resource_id BETWEEN 9351 AND 9362;
    DELETE FROM academic_resource   WHERE resource_id BETWEEN 9351 AND 9362 AND title LIKE '[TEST]%';
    --------------------------------------------------------------------- */

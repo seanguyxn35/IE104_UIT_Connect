@@ -17,7 +17,7 @@ const TYPE_LABELS = {
 };
 const MAX_SUGGESTED_KEYWORDS = 8;
 
-const COLUMNS = `resource_id, resource_code, type, title, abstract, authors, keywords, venue, trl_level, review_score,
+export const COLUMNS = `resource_id, resource_code, type, title, abstract, authors, keywords, venue, trl_level, review_score,
   interest_count, published_at, field_id, faculty_id,
   field:field!fk_academic_resource_field(name),
   team:student_team!fk_academic_resource_team(team_name),
@@ -38,7 +38,7 @@ export function splitKeywords(text) {
   });
 }
 
-function toItem(r, facultyNames) {
+export function toItem(r, facultyNames) {
   return {
     resourceId: r.resource_id,
     code: r.resource_code,
@@ -60,7 +60,7 @@ function toItem(r, facultyNames) {
   };
 }
 
-const haystack = (i) => normalize([i.title, i.abstract, i.authors, i.keywords.join(' '), i.venue, i.code, i.field?.name,
+export const haystack = (i) => normalize([i.title, i.abstract, i.authors, i.keywords.join(' '), i.venue, i.code, i.field?.name,
   i.teamName, i.lecturer].filter(Boolean).join(' '));
 
 // `skip`: bộ lọc bỏ qua khi đếm số cho chính nút đó ('type' | 'faculty' | 'field' | 'keywords')
@@ -90,11 +90,12 @@ function countBy(entries, pick) {
 }
 
 // Hàm thuần (dễ test): entries = [{ item, text }], f = bộ lọc đã kiểm tra ở route
-export function filterResources(entries, f) {
+// sorters: SV-12 truyền cách sắp xếp riêng của kho đã lưu
+export function filterResources(entries, f, sorters = SORTERS) {
   const words = normalize(f.q).split(/\s+/).filter(Boolean);
   const keys = f.keywords.map(normalize);
   const pass = (skip) => entries.filter((e) => passes(e, f, words, keys, skip));
-  const matched = pass(null).map((e) => e.item).sort(SORTERS[f.sort]);
+  const matched = pass(null).map((e) => e.item).sort(sorters[f.sort]);
 
   const totalPages = Math.max(1, Math.ceil(matched.length / f.pageSize));
   const current = Math.min(f.page, totalPages);
@@ -148,8 +149,28 @@ export async function listResources(f) {
   };
 }
 
+// SV-03: chi tiết một tài nguyên Published, kèm việc SV đang xem đã lưu chưa (SV-12). Không trả đường dẫn tệp.
+export async function getResource(studentId, resourceId) {
+  const [rows, saved] = await Promise.all([
+    supabase.from('academic_resource')
+      .select(`${COLUMNS}, doi, page_count, file_url, faculty:faculty!fk_academic_resource_faculty(name)`)
+      .eq('resource_id', resourceId).eq('status', 'Published').limit(1).then(check),
+    supabase.from('saved_resource').select('resource_id')
+      .eq('account_id', studentId).eq('resource_id', resourceId).limit(1).then(check),
+  ]);
+  if (!rows.length) throw new AppError(404, 'RESOURCE_NOT_FOUND', 'Không tìm thấy tài nguyên.');
+  const r = rows[0];
+  return {
+    ...toItem(r, new Map([[r.faculty_id, r.faculty?.name]])),
+    doi: r.doi,
+    pageCount: r.page_count,
+    hasFile: FILE_PATH.test(r.file_url ?? ''),
+    saved: saved.length > 0,
+  };
+}
+
 // SV-03: đường dẫn ký 60 giây tới PDF gốc (bucket riêng tư `papers`). Chỉ tài nguyên Published; thiếu thì 404.
-const FILE_PATH = /^\d+\/[0-9a-f-]{36}\.pdf$/;
+export const FILE_PATH = /^\d+\/[0-9a-f-]{36}\.pdf$/;
 export async function getResourceFileUrl(resourceId) {
   const rows = check(await supabase.from('academic_resource').select('file_url')
     .eq('resource_id', resourceId).eq('status', 'Published').limit(1));

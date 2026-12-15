@@ -27,6 +27,7 @@
     "test:team-recruitments": "node --env-file=.env scripts/test-team-recruitments-api.js",
     "test:student-search": "node --env-file=.env scripts/test-student-search-api.js",
     "test:student-resources": "node --env-file=.env scripts/test-student-resources-api.js",
+    "test:student-saved": "node --env-file=.env scripts/test-student-saved-api.js",
     "test:advisors": "node --env-file=.env scripts/test-advisors-api.js",
     "test:dn-bai-toan": "node --env-file=.env scripts/test-dn-bai-toan-api.js",
     "test:db-setup": "node --env-file=.env.test scripts/setup-test-db.js",
