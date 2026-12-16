@@ -55,17 +55,36 @@
   }
   function loiMk(nd) { var o = $('tk-loi'); o.textContent = nd || ''; o.hidden = !nd; }
 
+  // Bắt gõ tay: giá trị do tự điền (Google), dán, kéo thả, hoàn tác bị xóa, để nút mắt không lộ mật khẩu đã lưu.
+  // Chỉ là rào ở giao diện. Phải đăng ký trước capNhatDoManh.
+  var O_MK = ['tk-cu', 'tk-moi', 'tk-nhap-lai'], daGo = {};
+  var GO_TAY = /^(insertText|insertCompositionText|delete)/;
+  function chiGoTay(id) { if ($(id).value !== (daGo[id] || '')) $(id).value = daGo[id] = ''; }
+  function xoaForm() { $('tk-doi-mk').reset(); daGo = {}; capNhatDoManh(); }
+  O_MK.forEach(function (id) {
+    $(id).addEventListener('beforeinput', function (e) {
+      if (e.inputType === 'insertLineBreak') return; // Enter gửi form
+      if (!GO_TAY.test(e.inputType)) return e.preventDefault();
+      chiGoTay(id);
+    });
+    $(id).addEventListener('input', function (e) {
+      if (GO_TAY.test(e.inputType || '')) daGo[id] = this.value; else this.value = daGo[id] = '';
+    });
+  });
   $('tk-moi').addEventListener('input', capNhatDoManh);
   $('tk-nhap-lai').addEventListener('input', capNhatDoManh);
   Array.prototype.forEach.call(document.querySelectorAll('[data-hien]'), function (n) {
     n.addEventListener('click', function () {
-      var o = $(n.getAttribute('data-hien')), an = o.type === 'password';
-      o.type = an ? 'text' : 'password'; n.setAttribute('aria-pressed', an); n.firstElementChild.textContent = an ? 'visibility_off' : 'visibility';
+      var id = n.getAttribute('data-hien'), o = $(id), an = o.type === 'password';
+      chiGoTay(id); capNhatDoManh();
+      // Không dùng firstElementChild: ux-effects.js chèn span ripple vào đầu nút.
+      o.type = an ? 'text' : 'password'; n.setAttribute('aria-pressed', an); n.querySelector('.material-symbols-outlined').textContent = an ? 'visibility_off' : 'visibility';
     });
   });
-  $('tk-huy').addEventListener('click', function () { $('tk-doi-mk').reset(); loiMk(''); capNhatDoManh(); });
+  $('tk-huy').addEventListener('click', function () { xoaForm(); loiMk(''); });
   $('tk-doi-mk').addEventListener('submit', function (e) {
     e.preventDefault(); loiMk('');
+    O_MK.forEach(chiGoTay); capNhatDoManh();
     var cu = $('tk-cu').value, moi = $('tk-moi').value;
     if (!cu) return loiMk('Hãy nhập mật khẩu hiện tại.');
     if (!Object.keys(YEU_CAU).every(function (k) { return YEU_CAU[k](moi); })) return loiMk('Mật khẩu mới cần ít nhất 8 ký tự, có chữ hoa, chữ thường, chữ số và ký tự đặc biệt.');
@@ -73,7 +92,7 @@
     if (moi === cu) return loiMk('Mật khẩu mới phải khác mật khẩu hiện tại.');
     var nut = $('tk-gui'); nut.disabled = true;
     goi(API + '/password', { method: 'POST', json: { currentPassword: cu, newPassword: moi } }).then(function () {
-      $('tk-doi-mk').reset(); capNhatDoManh(); thongBao('Đã đổi mật khẩu. Các thiết bị khác đã bị đăng xuất.');
+      xoaForm(); thongBao('Đã đổi mật khẩu. Các thiết bị khác đã bị đăng xuất.');
     }).catch(function (er) { loiMk(er.message); }).then(function () { nut.disabled = false; });
   });
 
