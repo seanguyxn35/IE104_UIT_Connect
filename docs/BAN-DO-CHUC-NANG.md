@@ -372,8 +372,8 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Trang: frontend/pages/dn/08_hop-thu-ket-noi.html
 - JS: frontend/assets/js/dn-hop-thu.js, dn-api.js, dn-bai-toan-data.js
 - Backend: backend/src/dn/08-hop-thu-ket-noi/hop-thu.routes.js, hop-thu.service.js; backend/src/shared/rdFiles.js
-- Bảng: connection_request, rd_attachment (004), business_problem, business_profile, bucket `rd-files` (migration 025 đã xóa connection_meeting, connection_step, connection_message)
-- Test: backend/scripts/test-sv-rd-api.js (chỉ phần proposal của SV hiện ở hộp thư)
+- Bảng: connection_request, rd_attachment (004), business_problem, business_profile, bucket `rd-files` (migration 026 đã xóa connection_meeting, connection_step, connection_message)
+- Test: backend/scripts/test-dn-hop-thu-api.js (xem, từ chối, hoàn tác, chấp nhận), test-sv-rd-api.js (proposal của SV hiện ở hộp thư)
 - Quy tắc: CLAUDE.md mục 3 "Kết nối DN" (chỉ Chấp nhận / Từ chối, không hẹn trao đổi, không phòng đàm phán; email liên hệ chỉ hiện sau khi chấp nhận), mục 5 (DN-08), mục 9
 
 ## DN-10 Học bổng & tài trợ

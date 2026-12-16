@@ -53,7 +53,7 @@ Với `AUTH_MODE=test` (mặc định), gọi API không kèm phiên thì máy c
 │   ├── src/                   # theo vai trò → màn hình → chức năng: sv/, dn/, admin/, auth/, public/, shared/
 │   ├── scripts/               # kiểm thử API (test-*.js) và nạp tệp minh họa
 │   └── tests/                 # unit, integration, e2e (CSDL test riêng)
-├── database/                  # schema.postgres.sql, migrations/ (001–026), seed*.sql
+├── database/                  # schema.postgres.sql, migrations/ (001–027), seed*.sql
 ├── docs/                      # thiết kế, kiểm thử, yêu cầu dữ liệu (datab.pdf), docs/ai/
 ├── design/                    # export Google Stitch và ảnh chụp màn (tham khảo)
 ├── archive/                   # bản cũ, chỉ tham khảo – không sửa

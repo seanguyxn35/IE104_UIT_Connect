@@ -50,7 +50,7 @@ backend/
 │       ├── 01-ban-lam-viec/           # ban-lam-viec.* – /api/business-dashboard
 │       ├── 05-dang-bai-toan/          # bai-toan.*, kiem-tra.js – /api/business-problems
 │       └── 08-hop-thu-ket-noi/        # hop-thu.* – /api/business-inbox
-├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:team-recruitments, test:student-search, test:advisors, test:hoc-bong, test:hoc-bong-dn, test:admin, seed:dn-files
+├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:team-recruitments, test:student-search, test:advisors, test:hoc-bong, test:hoc-bong-dn, test:dn-hop-thu, test:admin, seed:dn-files
 ├── .env.example                   # mẫu biến môi trường (file .env thật không commit)
 └── package.json
 ```
