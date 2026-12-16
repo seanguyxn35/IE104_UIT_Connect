@@ -4,14 +4,14 @@
 //   - Tài nguyên cá nhân (không thuộc nhóm): chỉ người tạo.
 import { supabase } from '../db.js';
 
-// Các nhóm SV đang là thành viên: [{ teamId, role, name, status }]
+// Các nhóm SV đang là thành viên: [{ teamId, role, name, status, joinedAt }]
 export async function getTeams(studentId) {
   const { data, error } = await supabase
     .from('team_member')
-    .select('team_id, role_in_team, student_team(team_name, status)')
+    .select('team_id, role_in_team, joined_at, student_team(team_name, status)')
     .eq('student_id', studentId);
   if (error) throw error;
-  return data.map((r) => ({ teamId: r.team_id, role: r.role_in_team, name: r.student_team?.team_name, status: r.student_team?.status }));
+  return data.map((r) => ({ teamId: r.team_id, role: r.role_in_team, name: r.student_team?.team_name, status: r.student_team?.status, joinedAt: r.joined_at }));
 }
 
 export function belongsToStudent(resource, studentId, teams) {

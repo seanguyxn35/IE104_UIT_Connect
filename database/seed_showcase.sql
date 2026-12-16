@@ -64,6 +64,7 @@ END $$;
 /* ---------- DỌN DỮ LIỆU (bỏ dấu chú thích rồi chạy riêng khi cần) ----------
 BEGIN;
 DELETE FROM cv_showcase_item    WHERE resource_id BETWEEN 9301 AND 9306;
+DELETE FROM saved_resource      WHERE resource_id BETWEEN 9301 AND 9306;
 DELETE FROM academic_review_log WHERE resource_id BETWEEN 9301 AND 9306;
 DELETE FROM academic_resource   WHERE resource_id BETWEEN 9301 AND 9306;
 DELETE FROM team_member         WHERE team_id = 9301;

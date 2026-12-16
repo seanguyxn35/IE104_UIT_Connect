@@ -18,7 +18,7 @@ var STATUSES = {
   Draft: { tab: 'draft', label: 'Bản nháp', chip: 'bg-surface-container-high text-on-surface-variant', icon: 'edit' },
   Pending_Review: { tab: 'pending', label: 'Chờ thẩm định', chip: 'bg-secondary-fixed text-on-secondary-fixed', icon: 'hourglass_top' },
   Revision_Needed: { tab: 'changes_requested', label: 'Cần bổ sung', chip: 'bg-status-warning/15 text-status-warning', icon: 'warning' },
-  Approved: { tab: 'approved', label: 'Đã thẩm định', chip: 'bg-tertiary-fixed text-on-tertiary-fixed', icon: 'check_circle' },
+  Approved: { tab: 'approved', label: 'Đạt, chưa cho công bố', chip: 'bg-tertiary-fixed text-on-tertiary-fixed', icon: 'check_circle' },
   Published: { tab: 'approved', label: 'Đã công bố', chip: 'bg-tertiary-fixed text-on-tertiary-fixed', icon: 'public' },
   Rejected: { tab: 'rejected', label: 'Bị từ chối', chip: 'bg-error-container text-error', icon: 'cancel' },
   Hidden: { tab: 'hidden', label: 'Đang ẩn', chip: 'bg-surface-container-high text-on-surface-variant', icon: 'visibility_off' }
@@ -39,7 +39,7 @@ var SAMPLE = [
   { resourceId: 's1', type: 'Product', status: 'Approved', title: 'Hệ thống AI Edge giám sát an toàn giao thông (EdgeVision-Traffic)', image: '../../assets/img/img-10.jpg',
     abstract: 'Hệ thống camera AI chạy trên thiết bị biên, phát hiện vi phạm và tình huống nguy hiểm theo thời gian thực.', keywords: 'Edge AI, YOLOv8, Jetson',
     field: 'Thị giác máy tính', team: { name: 'VisionLab UIT' }, lecturer: 'TS. Nguyễn Văn A', role: 'Leader', trlLevel: 6, venue: 'Lab CV&PR',
-    createdAt: '2026-08-20', updatedAt: '2026-10-12', latestReview: { decision: 'Approved', comment: 'Kết quả thực nghiệm đầy đủ, đạt yêu cầu công bố.', score: 88, date: '2026-10-12', reviewer: 'TS. Nguyễn Văn A' } },
+    createdAt: '2026-08-20', updatedAt: '2026-10-12', latestReview: { decision: 'Approved', comment: 'Kết quả thực nghiệm đầy đủ, đạt yêu cầu nhưng chưa cho công bố.', score: 88, date: '2026-10-12', reviewer: 'TS. Nguyễn Văn A' } },
   { resourceId: 's2', type: 'Paper', status: 'Revision_Needed', title: 'Federated Learning bảo mật dữ liệu y tế đa trung tâm', image: '../../assets/img/img-15.jpg',
     abstract: 'Huấn luyện mô hình chẩn đoán trên dữ liệu của nhiều bệnh viện mà không chia sẻ dữ liệu gốc.', keywords: 'Federated Learning, Y tế số, Bảo mật',
     field: 'Y tế số & Tin sinh học', team: null, lecturer: 'TS. Nguyễn Văn A', role: 'Member',
@@ -118,7 +118,7 @@ function request(method, path, body) {
 
 // ---------- Dạng xem: danh sách / ô (lưới) ----------
 var VIEW_KEY = 'uitc_sv05_view'; // chỉ là tùy chọn hiển thị, lưu trên trình duyệt này
-var CARD_BASE = 'project-item bg-surface-container-lowest rounded-lg shadow-xs hover:shadow-md transition-all p-space-md gap-space-md cursor-pointer ';
+var CARD_BASE = 'project-item bg-surface-container-lowest rounded-lg shadow-xs hover:shadow-md transition p-space-md gap-space-md cursor-pointer ';
 // Dạng danh sách co theo bề rộng thật của danh sách (container query), không theo cửa sổ vì còn sidebar:
 // hẹp: xếp dọc; vừa: ảnh + nội dung, nút ở hàng dưới; rộng: ảnh, nội dung, nút trên một hàng
 var TITLE_CLASS = 'font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors mt-1.5 line-clamp-2 break-words text-left max-w-full';
@@ -164,7 +164,7 @@ function applyView() {
   listEl.querySelectorAll('.project-item').forEach(styleCard);
   document.querySelectorAll('#view-switcher [data-view]').forEach(function (b) {
     var on = b.dataset.view === viewMode;
-    b.className = 'w-8 h-8 rounded flex items-center justify-center transition-all ' +
+    b.className = 'w-8 h-8 rounded flex items-center justify-center transition ' +
       (on ? 'bg-surface-container-lowest text-primary shadow-xs' : 'text-outline hover:text-on-surface');
     b.setAttribute('aria-pressed', String(on));
   });
@@ -566,7 +566,7 @@ function openDetail(p, opener) {
   var actions = [];
   if (p.status === 'Published') {
     var view = h('a', 'h-9 px-space-md bg-primary hover:bg-[#1F4E78] text-on-primary rounded-lg font-label-md text-label-md shadow-xs transition-colors inline-flex items-center gap-1.5', [icon('visibility'), h('span', null, ['Xem trên Kho tài liệu'])]);
-    view.href = '03_chi-tiet-tai-nguyen.html';
+    view.href = '03_chi-tiet-tai-nguyen.html?id=' + encodeURIComponent(p.resourceId);
     actions.push(view);
   }
   if (p.canDelete) actions.push(deleteButton(p));
@@ -613,7 +613,7 @@ function checkPdf(file) {
 }
 
 function uploadFile(resourceId, file) {
-  return fetch(API_URL + '/' + encodeURIComponent(resourceId) + '/file', {
+  return TaiTepLon.fetch(API_URL + '/' + encodeURIComponent(resourceId) + '/file', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/pdf' },
     body: file,

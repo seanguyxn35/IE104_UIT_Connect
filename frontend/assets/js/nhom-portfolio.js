@@ -61,12 +61,12 @@
       tools,
       h('div', 'w-9 h-9 rounded-lg flex items-center justify-center border ' + c.tone, [icon(c.icon, 'text-[22px]')]),
       h('span', 'text-[11px] font-semibold text-slate-500 uppercase tracking-wider mt-1', [c.label]),
-      h('h3', 'text-xs font-bold text-[#1A1A1A] break-words' + (tools ? ' pr-12' : ''), [a.title]),
+      h('h3', 'text-xs font-semibold text-[#1A1A1A] break-words' + (tools ? ' pr-12' : ''), [a.title]),
       meta && h('p', 'text-xs text-slate-500', [meta]),
       a.detail && h('p', 'text-xs text-slate-600 leading-relaxed whitespace-pre-line break-words', [a.detail]),
       h('div', 'mt-auto pt-2 flex flex-wrap items-center justify-between gap-2 text-xs', [
         h('div', 'flex flex-wrap items-center gap-2', [
-          a.certificateCode && h('span', 'font-mono px-2 py-0.5 rounded-sm bg-slate-100 text-slate-700 font-bold border border-slate-200', [a.certificateCode]),
+          a.certificateCode && h('span', 'font-mono px-2 py-0.5 rounded-sm bg-slate-100 text-slate-700 font-semibold border border-slate-200', [a.certificateCode]),
           doiUrl && externalLink(doiUrl, 'DOI: ' + a.doi),
           externalLink(a.externalUrl, 'Liên kết')
         ]),
@@ -79,7 +79,7 @@
     var meta = [TYPE_LABEL[w.type] || w.type, w.trlLevel && 'TRL ' + w.trlLevel, w.venue].filter(Boolean).join(' · ');
     return h('article', 'p-5 rounded-lg bg-white border border-slate-200 shadow-xs flex flex-col gap-1.5', [
       h('span', 'text-[11px] font-semibold text-slate-500 uppercase tracking-wider', [meta]),
-      h('h3', 'text-sm font-bold text-[#1A1A1A] break-words', [w.title]),
+      h('h3', 'text-sm font-semibold text-[#1A1A1A] break-words', [w.title]),
       w.reviewerName && h('p', 'text-xs text-emerald-800 flex items-center gap-1', [icon('verified', 'text-[16px]'), 'Đã thẩm định bởi ' + w.reviewerName]),
       h('div', 'flex flex-wrap items-center gap-3 text-xs text-slate-500', [
         w.code && h('span', 'font-mono', [w.code]),

@@ -28,7 +28,6 @@
 }
 #sidebar.collapsed .sidebar-label,
 #sidebar.collapsed .sidebar-text,
-#sidebar.collapsed .sidebar-badge,
 #sidebar.collapsed .user-info {
   display: none !important;
 }
@@ -53,18 +52,6 @@
   position: relative;
 }
 #sidebar.collapsed .nav-item .material-symbols-outlined { margin: 0 !important; }
-/* Chấm báo hiệu thay cho số badge khi thu gọn */
-#sidebar.collapsed .has-badge::after {
-  content: '';
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 8px;
-  height: 8px;
-  background-color: #1F4E78;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-}
 
 /* Nút "Tạo mới" của Doanh nghiệp (<details> trong sidebar) */
 .create-menu > summary::-webkit-details-marker { display: none; }
@@ -119,3 +106,33 @@
   .site-footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .site-footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
 }
+
+/* ---------- Bảng việc cần xử lý dưới chuông (app-shell.js) ---------- */
+.chuong-bang {
+  position: fixed;
+  z-index: 50;
+  width: 300px;
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #E1E5EA;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.12);
+}
+.chuong-bang[hidden] { display: none; }
+.chuong-bang h2 { margin: 0; padding: 8px 10px 6px; font-size: 12px; font-weight: 600; color: #5F6368; }
+.chuong-bang p { margin: 0; padding: 6px 10px 12px; font-size: 13px; color: #5F6368; }
+.chuong-bang a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1A1A1A;
+  text-decoration: none;
+}
+.chuong-bang a:hover, .chuong-bang a:focus-visible { background: #E6F0F7; color: #1F4E78; outline: none; }
+.chuong-bang .material-symbols-outlined { font-size: 18px; }

@@ -22,8 +22,8 @@ export const PHIEN_DAI_MS = 30 * 24 * 60 * 60 * 1000;   // "Ghi nhớ đăng nh�
 export const EMAIL_ADMIN = 'admin.uitconnect@uit.edu.vn';
 export const PORTALS = ['uit', 'business'];
 
-const SAI_TOI_DA = 5;
-const KHOA_SAI_MS = 15 * 60 * 1000;
+// Nhập sai mật khẩu thì phải chờ chừng này mới được nhập lại (DANG_NHAP_CHO_MS chỉ để rút ngắn khi chạy test)
+const CHO_SAU_KHI_SAI_MS = Number(process.env.DANG_NHAP_CHO_MS) || 30_000;
 const GUI_LAI_SAU_S = 60;
 const MA_HET_HAN_MS = 10 * 60 * 1000;
 const MA_SAI_TOI_DA = 5;
@@ -65,7 +65,7 @@ export async function bamMatKhau(matKhau) {
   return ['scrypt', THAM_SO.N, THAM_SO.r, THAM_SO.p, salt.toString('base64'), h.toString('base64')].join('$');
 }
 
-async function dungMatKhau(matKhau, daLuu) {
+export async function dungMatKhau(matKhau, daLuu) {
   const p = String(daLuu ?? '').split('$');
   if (p.length !== 6 || p[0] !== 'scrypt') return false;
   const goc = Buffer.from(p[5], 'base64');
@@ -86,21 +86,23 @@ export function matKhauDuManh(mk) {
     /[a-z]/.test(mk) && /[A-Z]/.test(mk) && /\d/.test(mk) && /[^A-Za-z0-9]/.test(mk);
 }
 
-const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
+export const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const taoToken = () => crypto.randomBytes(32).toString('base64url');
 
-// ---------- Đếm sai (trong bộ nhớ máy chủ; khởi động lại thì xóa) ----------
-const saiDangNhap = new Map(); // email → { lan, tu }
-function daBiKhoa(email) {
-  const s = saiDangNhap.get(email);
-  if (!s) return false;
-  if (Date.now() - s.tu > KHOA_SAI_MS) { saiDangNhap.delete(email); return false; }
-  return s.lan >= SAI_TOI_DA;
+// ---------- Chờ sau khi nhập sai (trong bộ nhớ máy chủ; khởi động lại thì xóa) ----------
+const saiDangNhap = new Map(); // email → lúc nhập sai gần nhất
+// Số giây còn phải chờ trước khi được nhập lại; 0 là được nhập
+export function giayConPhaiCho(email) {
+  const luc = saiDangNhap.get(email);
+  if (luc === undefined) return 0;
+  const con = CHO_SAU_KHI_SAI_MS - (Date.now() - luc);
+  if (con <= 0) { saiDangNhap.delete(email); return 0; }
+  return Math.ceil(con / 1000);
 }
-function ghiSai(email) {
-  const s = saiDangNhap.get(email);
-  if (!s || Date.now() - s.tu > KHOA_SAI_MS) saiDangNhap.set(email, { lan: 1, tu: Date.now() });
-  else s.lan++;
+export function ghiSai(email) {
+  // Dọn các email đã hết thời gian chờ để bảng không phình mãi
+  if (saiDangNhap.size > 5000) for (const [e, luc] of saiDangNhap) if (Date.now() - luc >= CHO_SAU_KHI_SAI_MS) saiDangNhap.delete(e);
+  saiDangNhap.set(email, Date.now());
 }
 
 // ---------- Tài khoản ----------
@@ -137,7 +139,8 @@ async function nguoiDung(tk) {
 // ---------- Đăng nhập / phiên ----------
 export async function dangNhap({ email, password, remember, portal, deviceInfo }) {
   kiemTraEmailCong(email, portal);
-  if (daBiKhoa(email)) throw new AppError(429, 'TOO_MANY_ATTEMPTS', 'Bạn đã nhập sai quá nhiều lần. Hãy thử lại sau 15 phút.');
+  const cho = giayConPhaiCho(email);
+  if (cho) throw new AppError(429, 'TOO_MANY_ATTEMPTS', `Bạn vừa nhập sai mật khẩu. Hãy chờ ${cho} giây rồi thử lại.`);
 
   const tk = await timTaiKhoan(email);
   const dung = tk?.password_hash ? await dungMatKhau(password, tk.password_hash) : (await soVoiBamGia(password), false);
@@ -193,8 +196,13 @@ export async function dangXuat(token) {
 // ---------- Quên mật khẩu ----------
 const guiGanNhat = new Map(); // email → lúc gửi (cả email không có tài khoản, để trả lời giống nhau)
 
-// "Gửi" mã: chưa có dịch vụ email (TBD) nên ghi ra log máy chủ
+// "Gửi" mã: chưa có dịch vụ email (TBD) nên ghi ra log máy chủ.
+// shortcut: NODE_ENV=production thì không in mã (ai đọc log cũng đặt lại được mật khẩu), nên quên mật khẩu không dùng được; nối dịch vụ email trước khi triển khai thật.
 function guiEmailMa(email, ma) {
+  if (process.env.NODE_ENV === 'production') {
+    console.warn('[Quên mật khẩu] Chưa có dịch vụ email: không gửi được mã xác thực (production không in mã ra log).');
+    return;
+  }
   console.log(`[Quên mật khẩu] Mã xác thực cho ${email}: ${ma} (hiệu lực 10 phút; chưa có dịch vụ email nên in ra log)`);
 }
 

@@ -55,7 +55,7 @@
   function icon(name, className) { return h('span', 'material-symbols-outlined ' + (className || 'text-[18px]'), [name]); }
   function text(id, value) { $(id).textContent = String(value); }
   function toggle(el, show) { el.classList.toggle('hidden', !show); }
-  function bar(id, ratio) { $(id).style.width = Math.max(0, Math.min(1, ratio || 0)) * 100 + '%'; }
+  function bar(id, ratio) { if (!$(id)) return; $(id).style.width = Math.max(0, Math.min(1, ratio || 0)) * 100 + '%'; }
   function tidy(value) { return value.replace(/\s+/g, ' ').trim(); }
 
   var toastEl = null, toastTimer = null;
@@ -120,7 +120,7 @@
     var active = p.status === 'Active';
     $('team-status').className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-semibold border ' +
       (active ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-700 border-slate-300');
-    $('team-status-dot').className = 'w-2.5 h-2.5 shrink-0 rounded-xl ' + (active ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400');
+    $('team-status-dot').className = 'w-2.5 h-2.5 shrink-0 rounded-xl ' + (active ? 'bg-emerald-500' : 'bg-slate-400');
     text('team-status-text', (STATUS_LABELS[p.status] || p.status) + (p.semester ? ' (' + p.semester + ')' : ''));
   }
 
@@ -213,7 +213,7 @@
     close.type = 'button';
     close.setAttribute('aria-label', 'Đóng');
     close.addEventListener('click', closeModal);
-    var title = h('h2', 'text-base font-bold text-[#1A1A1A]', [titleText]);
+    var title = h('h2', 'text-base font-semibold text-[#1A1A1A]', [titleText]);
     title.id = id;
     var body = h('div', 'p-5 overflow-y-auto flex flex-col gap-4');
     var footer = h('div', 'flex flex-wrap items-center justify-end gap-2 p-4 border-t border-slate-200');
@@ -329,7 +329,7 @@
       box.type = 'checkbox';
       box.value = String(f.fieldId);
       box.checked = chosen.indexOf(f.fieldId) !== -1;
-      var main = h('span', 'hidden ml-auto px-1.5 rounded text-[10px] font-bold bg-[#1F4E78] text-white', ['Chính']);
+      var main = h('span', 'hidden ml-auto px-1.5 rounded text-[11px] font-semibold bg-[#1F4E78] text-white', ['Chính']);
       box.addEventListener('change', function () {
         if (box.checked) chosen.push(f.fieldId);
         else chosen.splice(chosen.indexOf(f.fieldId), 1);
@@ -529,7 +529,7 @@
     var p = profile;
     var picked = null, previewUrl = null, busy = false;
     var modal = buildModal('Đổi ảnh nhóm', 'max-w-md');
-    var preview = h('div', 'w-32 h-32 mx-auto rounded-lg overflow-hidden bg-[#1F4E78] text-white flex items-center justify-center text-2xl font-bold tracking-wider shadow-sm');
+    var preview = h('div', 'w-32 h-32 mx-auto rounded-lg overflow-hidden bg-[#1F4E78] text-white flex items-center justify-center text-2xl font-semibold tracking-wider shadow-sm');
     preview.id = 'avatar-preview';
     logoContent(preview, p, p.avatarUrl);
 

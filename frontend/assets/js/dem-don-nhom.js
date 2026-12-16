@@ -1,6 +1,6 @@
 // Dùng chung cho MỌI trang pages/sv:
-//   1. Huy hiệu ở menu trái, mục "Nhóm nghiên cứu & Lab": số đơn xin vào nhóm đang chờ ở các nhóm mình làm Leader
-//      cộng số lời mời vào nhóm đang chờ mình trả lời (GET /api/student-teams/pending-count); chú thích tách rõ.
+//   1. Số trên chuông ở header: đơn xin vào nhóm đang chờ ở các nhóm mình làm Leader và lời mời vào nhóm đang chờ
+//      mình trả lời (GET /api/student-teams/pending-count), vẽ bằng UitChuong của app-shell.js.
 //   2. window.UitLive: hỏi lại máy chủ định kỳ để số liệu tự cập nhật (SV-06 dùng cho thẻ thống kê và thanh tab).
 // Cập nhật gần thời gian thực bằng cách hỏi lại ~10 giây một lần (không phải đẩy tức thời):
 //   - tạm dừng khi tab bị ẩn, hỏi ngay khi quay lại; mất mạng thì giãn dần (tối đa 60 giây);
@@ -64,39 +64,15 @@
 
   window.UitLive = { INTERVAL: INTERVAL, poll: poll, getJson: getJson };
 
-  // ---------- Huy hiệu trên menu trái ----------
-  var link = document.querySelector('#sidebar a[href="06_quan-tri-nhom-portfolio.html"]');
-  if (!link || location.protocol === 'file:') return;
-
-  function describe(data) {
-    return [
-      data.applications && data.applications + ' đơn xin vào nhóm chờ bạn duyệt',
-      data.invitations && data.invitations + ' lời mời vào nhóm chờ bạn trả lời'
-    ].filter(Boolean).join(', ');
-  }
+  // ---------- Số trên chuông ----------
+  if (!window.UitChuong || location.protocol === 'file:') return;
 
   function render(data) {
-    var count = data ? data.pending : 0;
-    var badge = link.querySelector('[data-team-pending]');
-    if (!count) {
-      if (badge) badge.remove();
-      link.classList.remove('has-badge'); // has-badge: chấm báo hiệu khi menu thu gọn
-      return;
-    }
-    if (!badge) {
-      badge = document.createElement('span');
-      badge.className = 'sidebar-badge ml-auto shrink-0 min-w-[20px] h-5 px-1.5 rounded-full bg-[#DC2626] text-white text-[11px] font-bold inline-flex items-center justify-center';
-      badge.setAttribute('data-team-pending', '');
-      var number = document.createElement('span');
-      var hidden = document.createElement('span');
-      hidden.className = 'sr-only';
-      badge.append(number, hidden);
-      link.appendChild(badge);
-    }
-    badge.firstChild.textContent = count > 99 ? '99+' : String(count);
-    badge.title = describe(data);
-    badge.lastChild.textContent = ': ' + describe(data); // trình đọc màn hình đọc cả số lẫn loại
-    link.classList.add('has-badge');
+    var nhom = '06_quan-tri-nhom-portfolio.html';
+    window.UitChuong.dat(data && [
+      { so: data.applications, chu: 'đơn xin vào nhóm chờ bạn duyệt', href: nhom },
+      { so: data.invitations, chu: 'lời mời vào nhóm chờ bạn trả lời', href: nhom }
+    ]);
   }
 
   var badgePoll = poll(function () {
@@ -107,7 +83,7 @@
       throw err;
     });
   });
-  // Trang đang mở vừa thấy số liệu nhóm thay đổi: cập nhật huy hiệu ngay
+  // Trang đang mở vừa thấy số liệu nhóm thay đổi: cập nhật chuông ngay
   window.addEventListener('uit:team-data-changed', badgePoll.now);
   badgePoll.now();
 })();

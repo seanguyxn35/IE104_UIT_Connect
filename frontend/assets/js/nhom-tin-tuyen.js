@@ -53,14 +53,14 @@
       h('div', 'flex flex-col gap-1', [
         h('div', 'flex flex-wrap items-center justify-between gap-2', [
           h('span', 'px-2.5 py-0.5 rounded-xl text-xs font-semibold border flex items-center gap-1 ' + s.badge, [
-            p.state === 'Open' && h('span', 'w-1.5 h-1.5 rounded-xl bg-emerald-600 animate-pulse'), stateLabel(p)
+            p.state === 'Open' && h('span', 'w-1.5 h-1.5 rounded-xl bg-emerald-600'), stateLabel(p)
           ]),
           h('span', 'text-xs text-slate-500', ['Đăng ngày ' + T.viDate(p.createdAt) + (p.deadline ? ' · Hạn nộp ' + T.viDate(p.deadline) : '')])
         ]),
-        h('h3', 'text-sm font-bold text-[#1A1A1A] mt-2 break-words', [p.title]),
+        h('h3', 'text-sm font-semibold text-[#1A1A1A] mt-2 break-words', [p.title]),
         p.relatedResource && h('div', 'flex flex-wrap items-center gap-x-2 mt-1', [
           h('span', 'text-xs text-slate-500', ['Gắn với đề tài:']),
-          h('span', 'text-xs font-bold text-[#1F4E78]', [p.relatedResource.title + (p.relatedResource.trlLevel ? ' (TRL ' + p.relatedResource.trlLevel + ')' : '')])
+          h('span', 'text-xs font-semibold text-[#1F4E78]', [p.relatedResource.title + (p.relatedResource.trlLevel ? ' (TRL ' + p.relatedResource.trlLevel + ')' : '')])
         ]),
         (p.field || p.isInterdisciplinary) && h('div', 'flex flex-wrap gap-1.5 mt-1', [
           p.field && h('span', 'px-2 py-0.5 rounded-xl text-[11px] font-semibold bg-[#E6F0F7] text-[#1F4E78]', [p.field.name]),
@@ -75,7 +75,7 @@
       ]),
       h('div', 'pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3', [
         h('div', 'flex flex-col gap-0.5 text-xs', [
-          h('span', 'flex items-center gap-1 font-bold ' + (pending ? 'text-[#DC2626]' : 'text-slate-500'), [icon('group'), pending ? pending + ' hồ sơ chờ duyệt' : 'Không có hồ sơ chờ duyệt']),
+          h('span', 'flex items-center gap-1 font-semibold ' + (pending ? 'text-[#DC2626]' : 'text-slate-500'), [icon('group'), pending ? pending + ' hồ sơ chờ duyệt' : 'Không có hồ sơ chờ duyệt']),
           h('span', 'text-slate-500', ['Đã nhận ' + p.applications.accepted + '/' + p.slots])
         ]),
         actions

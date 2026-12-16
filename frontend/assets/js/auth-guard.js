@@ -1,4 +1,4 @@
-// Bảo vệ các trang theo vai trò (pages/sv, pages/gv, pages/dn). Nạp trong <head>, ngay sau auth.js.
+// Bảo vệ các trang theo vai trò (pages/sv, pages/gv, pages/dn, pages/admin). Nạp trong <head>, ngay sau auth.js.
 //   - Có máy chủ đăng nhập: ẩn trang cho tới khi kiểm tra xong phiên
 //       chưa đăng nhập      → về màn đăng nhập, kèm ?next= để quay lại đúng trang
 //       sai vai trò          → về trang chủ của vai trò đang đăng nhập (SV không mở được trang DN, ...)
@@ -9,7 +9,7 @@
   'use strict';
 
   var A = window.UitAuth;
-  var m = /\/pages\/(sv|gv|dn)\/([\w-]+\.html)/.exec(window.location.pathname);
+  var m = /\/pages\/(sv|gv|dn|admin)\/([\w-]+\.html)/.exec(window.location.pathname);
   if (!A || !m) return;
   var MA = m[1];
   var CAN = A.VAI_TRO_THEO_MA[MA];

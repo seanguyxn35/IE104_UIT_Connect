@@ -10,12 +10,12 @@ BEGIN;
 
 -- 1. Tài khoản + hồ sơ 6 GV mẫu
 INSERT INTO account (account_id, email, password_hash, role, is_active, email_verified_at)
-VALUES (9704, 'pham.thi.e.mau@uit.edu.vn', NULL, 'Lecturer', true, now()),
-       (9705, 'do.minh.f.mau@uit.edu.vn', NULL, 'Lecturer', true, now()),
-       (9706, 'hoang.van.d.mau@uit.edu.vn', NULL, 'Lecturer', true, now()),
-       (9707, 'vu.thanh.g.mau@uit.edu.vn', NULL, 'Lecturer', true, now()),
-       (9708, 'ngo.bao.h.mau@uit.edu.vn', NULL, 'Lecturer', true, now()),
-       (9709, 'dinh.quang.k.mau@uit.edu.vn', NULL, 'Lecturer', true, now())
+VALUES (9704, 'pham.thi.e.mau@uit.edu.vn', '!', 'Lecturer', true, now()),
+       (9705, 'do.minh.f.mau@uit.edu.vn', '!', 'Lecturer', true, now()),
+       (9706, 'hoang.van.d.mau@uit.edu.vn', '!', 'Lecturer', true, now()),
+       (9707, 'vu.thanh.g.mau@uit.edu.vn', '!', 'Lecturer', true, now()),
+       (9708, 'ngo.bao.h.mau@uit.edu.vn', '!', 'Lecturer', true, now()),
+       (9709, 'dinh.quang.k.mau@uit.edu.vn', '!', 'Lecturer', true, now())
 ON CONFLICT (account_id) DO UPDATE SET email = EXCLUDED.email, role = 'Lecturer', is_active = true;
 
 INSERT INTO lecturer_profile (lecturer_id, full_name, lecturer_code, academic_title, faculty_id, lab_id, position_title,

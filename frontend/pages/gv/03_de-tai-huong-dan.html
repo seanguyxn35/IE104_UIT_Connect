@@ -270,7 +270,7 @@ main > :last-child { margin-bottom: 0 !important; }
 <div class="flex-1 max-w-[720px] mx-auto">
 </div>
 <!-- Right: Bell badge & avatar only -->
-<div class="flex items-center gap-3 shrink-0"><button aria-label="Thông báo" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-4 h-4 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">3</span></button><div class="flex items-center gap-2.5 cursor-pointer pl-1 pr-2 rounded-lg" onclick="openLogoutModal()"><div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-bold text-xs shadow-xs hover:ring-2 hover:ring-[#1F4E78]/30 transition-all">NA</div><div class="hidden md:flex flex-col text-left"><span class="text-xs font-bold text-[#1A1A1A] leading-tight">TS. Nguyễn Văn A</span><span class="text-[11px] text-[#5F6368] leading-tight mt-0.5">Khoa MMT &amp; TT · GV01024</span></div></div></div>
+<div class="flex items-center gap-3 shrink-0"><button aria-label="Thông báo" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span data-chuong-so hidden class="absolute top-1.5 right-1 min-w-[16px] h-4 px-1 bg-red-600 text-white text-[11px] leading-4 text-center font-semibold rounded-full shadow-xs"></span></button><div class="flex items-center gap-2.5 cursor-pointer pl-1 pr-2 rounded-lg" onclick="openLogoutModal()"><div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-bold text-xs shadow-xs hover:ring-2 hover:ring-[#1F4E78]/30 transition-all">NA</div><div class="hidden md:flex flex-col text-left"><span class="text-xs font-bold text-[#1A1A1A] leading-tight">TS. Nguyễn Văn A</span><span class="text-[11px] text-[#5F6368] leading-tight mt-0.5">Khoa MMT &amp; TT · GV01024</span></div></div></div>
 </header>
 <!-- MAIN APP BODY: Sidebar + Content -->
 <div class="app-body flex-1 flex w-full relative">
@@ -291,12 +291,11 @@ main > :last-child { margin-bottom: 0 !important; }
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">badge</span>
 <span class="sidebar-text truncate">Hồ sơ khoa học</span>
 </a>
-<a class="nav-item has-badge group flex items-center justify-between h-9 px-4 rounded-full bg-[#d3e3fd] text-[#001d35] font-semibold text-[14px] transition-colors" href="03_de-tai-huong-dan.html" title="Đề tài &amp; Hướng dẫn" aria-current="page">
+<a class="nav-item group flex items-center justify-between h-9 px-4 rounded-full bg-[#d3e3fd] text-[#001d35] font-semibold text-[14px] transition-colors" href="03_de-tai-huong-dan.html" title="Đề tài &amp; Hướng dẫn" aria-current="page">
 <div class="flex items-center gap-3 min-w-0">
 <span class="material-symbols-outlined text-[20px] text-[#001d35] shrink-0">science</span>
 <span class="sidebar-text truncate">Đề tài &amp; Hướng dẫn</span>
 </div>
-<span class="sidebar-badge text-[12px] font-bold text-[#001d35]">3</span>
 </a>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="11_nhom-nghien-cuu-lab.html" title="Nhóm nghiên cứu &amp; Lab">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">groups</span>
@@ -307,12 +306,11 @@ main > :last-child { margin-bottom: 0 !important; }
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">person_search</span>
 <span class="sidebar-text truncate">Tuyển sinh viên</span>
 </a>
-<a class="nav-item has-badge group flex items-center justify-between h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors" href="05_yeu-cau-huong-dan.html" title="Yêu cầu hướng dẫn">
+<a class="nav-item group flex items-center justify-between h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors" href="05_yeu-cau-huong-dan.html" title="Yêu cầu hướng dẫn">
 <div class="flex items-center gap-3 min-w-0">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">assignment_ind</span>
 <span class="sidebar-text truncate">Yêu cầu hướng dẫn</span>
 </div>
-<span class="sidebar-badge text-[12px] font-bold text-slate-800">5</span>
 </a>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="12_bai-toan-doanh-nghiep-rd.html" title="Bài toán DN &amp; R&amp;D">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">corporate_fare</span>
@@ -323,12 +321,11 @@ main > :last-child { margin-bottom: 0 !important; }
 <span class="sidebar-text truncate">Học bổng &amp; Tài trợ</span>
 </a>
 <div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition-all duration-200">Thẩm định</div>
-<a class="nav-item has-badge group flex items-center justify-between h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors" href="06_hang-cho-tham-dinh.html" title="Hàng chờ thẩm định">
+<a class="nav-item group flex items-center justify-between h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors" href="06_hang-cho-tham-dinh.html" title="Hàng chờ thẩm định">
 <div class="flex items-center gap-3 min-w-0">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">fact_check</span>
 <span class="sidebar-text truncate">Hàng chờ thẩm định</span>
 </div>
-<span class="sidebar-badge text-[12px] font-bold text-slate-800">4</span>
 </a>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="08_lich-su-tham-dinh.html" title="Lịch sử thẩm định">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">history</span>
@@ -347,7 +344,7 @@ main > :last-child { margin-bottom: 0 !important; }
 </div>
 <!-- Bottom Anchored Options -->
 <div class="pt-3 mt-4 border-t border-slate-100 flex flex-col space-y-1">
-<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="#" title="Trợ giúp &amp; Hỗ trợ">
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="../khach/02_tro-giup-ho-tro.html" title="Trợ giúp &amp; Hỗ trợ">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">help</span>
 <span class="sidebar-text truncate">Trợ giúp &amp; Hỗ trợ</span>
 </a>
@@ -1031,11 +1028,10 @@ main > :last-child { margin-bottom: 0 !important; }
 <div>
 <h4 class="text-white font-semibold mb-4 text-base">Hỗ trợ</h4>
 <ul class="space-y-2.5 text-sm text-slate-300">
-<li class=""><a class="hover:text-white transition-colors" href="#">Quy trình công bố tài nguyên</a></li>
-<li class=""><a class="hover:text-white transition-colors" href="#">Thang đo mức sẵn sàng TRL</a></li>
-<li class=""><a class="hover:text-white transition-colors" href="#">Chính sách bảo hộ sở hữu trí tuệ</a></li>
-<li class=""><a class="hover:text-white transition-colors" href="#">Câu hỏi thường gặp (FAQ)</a></li>
-<li class=""><a class="hover:text-white transition-colors" href="#">Hướng dẫn sử dụng API</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="../khach/02_tro-giup-ho-tro.html#quy-trinh-cong-bo">Quy trình công bố tài nguyên</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="../khach/02_tro-giup-ho-tro.html#trl">Thang đo mức sẵn sàng TRL</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="../khach/02_tro-giup-ho-tro.html#so-huu-tri-tue">Chính sách bảo hộ sở hữu trí tuệ</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="../khach/02_tro-giup-ho-tro.html#cau-hoi-thuong-gap">Câu hỏi thường gặp (FAQ)</a></li>
 </ul>
 </div>
 <!-- Column 4: Liên hệ -->

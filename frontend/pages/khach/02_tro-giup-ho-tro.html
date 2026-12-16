@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trợ giúp &amp; Hỗ trợ | UIT Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  "darkMode": "class",
+  "theme": {
+    "extend": {
+      "colors": {
+        "on-secondary": "#ffffff",
+        "on-error": "#ffffff",
+        "badge-red": "#DC2626",
+        "primary-container": "#1f4e78",
+        "on-tertiary-container": "#5cd19f",
+        "outline": "#72777f",
+        "on-secondary-fixed-variant": "#004d67",
+        "secondary-container": "#87d6fe",
+        "primary-fixed": "#d0e4ff",
+        "error-container": "#ffdad6",
+        "brand-blue-hover": "#163A59",
+        "surface-container-lowest": "#ffffff",
+        "brand-light": "#E6F0F7",
+        "text-main": "#1A1A1A",
+        "surface-container-highest": "#dfe3e8",
+        "text-secondary": "#5F6368",
+        "outline-variant": "#c2c7cf",
+        "nav-active-bg": "#D3E3FD",
+        "surface-container-low": "#f1f4fa",
+        "secondary": "#006687",
+        "surface-dim": "#d7dae0",
+        "on-tertiary": "#ffffff",
+        "secondary-fixed": "#c1e8ff",
+        "on-tertiary-fixed-variant": "#005137",
+        "on-primary-fixed-variant": "#194973",
+        "secondary-fixed-dim": "#81d0f8",
+        "on-surface-variant": "#42474e",
+        "tertiary": "#003d29",
+        "primary-fixed-dim": "#a0cafb",
+        "on-background": "#181c20",
+        "error": "#ba1a1a",
+        "surface-container": "#ebeef4",
+        "nav-active-text": "#001D35",
+        "surface-bright": "#f7f9ff",
+        "on-primary-fixed": "#001d35",
+        "border-color": "#E1E5EA",
+        "on-primary-container": "#95bff0",
+        "inverse-on-surface": "#eef1f7",
+        "surface-container-high": "#e5e8ee",
+        "on-surface": "#181c20",
+        "primary": "#00375e",
+        "tertiary-fixed": "#85f8c4",
+        "surface-tint": "#35618c",
+        "surface": "#f7f9ff",
+        "tertiary-fixed-dim": "#68dba9",
+        "brand-bg": "#F5F7FA",
+        "on-secondary-container": "#005d7c",
+        "inverse-primary": "#a0cafb",
+        "inverse-surface": "#2d3135",
+        "on-error-container": "#93000a",
+        "surface-variant": "#dfe3e8",
+        "on-secondary-fixed": "#001e2b",
+        "background": "#f7f9ff",
+        "on-tertiary-fixed": "#002114",
+        "on-primary": "#ffffff",
+        "tertiary-container": "#00573b",
+        "brand-blue": "#1F4E78",
+        "brand-cyan": "#2E86AB"
+      },
+      "fontFamily": {
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ],
+        "mono": [
+          "JetBrains Mono",
+          "monospace"
+        ]
+      }
+    }
+  }
+};
+</script>
+<!-- Khung dùng chung (header, sidebar, footer) theo trang chủ -->
+<link rel="stylesheet" href="../../assets/css/app-shell.css">
+<link rel="stylesheet" href="../../assets/css/ux-effects.css">
+<style>
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+</style>
+<script src="../../assets/js/auth.js"></script>
+</head>
+<body class="bg-[#F5F7FA] font-sans text-[#1A1A1A] antialiased selection:bg-[#E6F0F7] selection:text-[#1F4E78]">
+<!-- MOBILE BACKDROP OVERLAY -->
+<div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden transition-opacity md:hidden" id="sidebar-backdrop"></div>
+<div class="min-h-screen flex flex-col w-full bg-[#F5F7FA]">
+<!-- TOP BAR -->
+<header class="sticky top-0 z-40 w-full h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3 w-[240px] shrink-0">
+<button aria-label="Thu gọn hoặc mở menu" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-700 transition-colors cursor-pointer" id="hamburger-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<a class="flex items-center gap-2.5 group" data-ve-trang href="../../index.html">
+<div class="w-9 h-9 rounded-lg bg-[#1F4E78] flex items-center justify-center text-white font-semibold text-base tracking-tight shadow-xs transition-transform">
+          UIT
+        </div>
+<div class="hidden sm:flex flex-col">
+<span class="font-semibold text-[18px] text-[#1F4E78] leading-none tracking-tight">UIT CONNECT</span>
+<span class="text-[11px] text-[#5F6368] font-medium leading-none mt-1">Cổng Kết Nối Tri Thức UIT</span>
+</div>
+</a>
+</div>
+<!-- Center: Global Search Bar (Pill style Gmail) -->
+<div class="flex-1 max-w-[720px] mx-auto">
+
+</div>
+<a class="h-10 px-4 rounded-lg bg-[#1F4E78] hover:bg-[#163A59] text-white text-xs font-semibold hidden sm:flex items-center gap-1.5 shrink-0" data-ve-trang href="../../index.html"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>Về trang chủ</a>
+</header>
+<!-- MAIN APP BODY: Sidebar + Content -->
+<div class="app-body flex-1 flex w-full relative">
+<!-- SIDEBAR -->
+<aside class="w-[260px] bg-white border-r border-slate-200 flex flex-col justify-between py-4 px-3 shrink-0 transition duration-300 ease-in-out overflow-y-auto" id="sidebar">
+<nav class="flex flex-col space-y-1" aria-label="Mục trợ giúp">
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Hỏi đáp</div>
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="#cau-hoi-thuong-gap" title="Câu hỏi thường gặp"><span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">quiz</span><span class="sidebar-text truncate">Câu hỏi thường gặp</span></a>
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="#sinh-vien" title="Sinh viên"><span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">school</span><span class="sidebar-text truncate">Sinh viên</span></a>
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="#giang-vien" title="Giảng viên"><span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">history_edu</span><span class="sidebar-text truncate">Giảng viên</span></a>
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="#doanh-nghiep" title="Doanh nghiệp"><span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">corporate_fare</span><span class="sidebar-text truncate">Doanh nghiệp</span></a>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Học thuật &amp; Chính sách</div>
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="#quy-trinh-cong-bo" title="Quy trình công bố"><span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">publish</span><span class="sidebar-text truncate">Quy trình công bố</span></a>
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="#trl" title="Thang đo TRL"><span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">speed</span><span class="sidebar-text truncate">Thang đo TRL</span></a>
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="#so-huu-tri-tue" title="Sở hữu trí tuệ"><span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">copyright</span><span class="sidebar-text truncate">Sở hữu trí tuệ</span></a>
+</nav>
+<div class="pt-3 mt-4 border-t border-slate-100 flex flex-col space-y-1">
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" data-ve-trang href="../../index.html" title="Về trang chủ"><span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">arrow_back</span><span class="sidebar-text truncate">Về trang chủ</span></a>
+</div>
+</aside>
+<!-- CONTENT AREA WRAPPER -->
+<div class="flex-1 flex flex-col min-w-0 bg-[#F5F7FA]" id="main-wrapper">
+<main class="w-full bg-[#F5F7FA] p-4 sm:p-6 lg:p-8"><div class="max-w-5xl mx-auto space-y-6">
+<nav aria-label="Đường dẫn" class="flex items-center gap-2 text-xs md:text-sm text-[#5F6368]"><a class="hover:text-[#1F4E78]" data-ve-trang href="../../index.html">Trang chủ</a><span>/</span><span class="text-[#101519] font-medium">Trợ giúp &amp; Hỗ trợ</span></nav>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2"><div><h1 class="text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight">Trợ giúp &amp; Hỗ trợ</h1><p class="text-sm text-slate-500 mt-1">Hướng dẫn sử dụng UIT Connect cho sinh viên, giảng viên và doanh nghiệp</p></div>
+<a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200 hover:bg-slate-200" href="mailto:support@uit.edu.vn"><span class="material-symbols-outlined text-base text-slate-500" aria-hidden="true">mail</span>support@uit.edu.vn</a></div>
+<div class="max-w-[760px] space-y-6">
+<label class="relative flex items-center"><span class="sr-only">Tìm trong trang trợ giúp</span><span class="material-symbols-outlined absolute left-3.5 text-slate-400" aria-hidden="true">search</span><input id="tg-tim" type="search" placeholder="Tìm câu hỏi, ví dụ: mật khẩu, proposal, TRL" class="w-full bg-white text-slate-800 text-sm font-medium pl-11 pr-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#1F4E78] focus:ring-2 focus:ring-[#D3E3FD] outline-none"></label>
+<p id="tg-trong" hidden role="status" class="text-sm text-slate-500">Không tìm thấy câu hỏi phù hợp. Gửi câu hỏi của bạn đến <a class="text-[#1F4E78] underline" href="mailto:support@uit.edu.vn">support@uit.edu.vn</a>.</p>
+<section id="cau-hoi-thuong-gap" aria-labelledby="cau-hoi-thuong-gap-h" class="tg-nhom bg-white rounded-lg p-6 shadow-sm border border-slate-200 scroll-mt-20"><div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 mb-1"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">quiz</span></div><h2 id="cau-hoi-thuong-gap-h" class="text-lg font-semibold text-slate-900">Câu hỏi thường gặp (FAQ)</h2></div><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Tôi đăng nhập ở đâu?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Sinh viên, giảng viên và quản trị viên đăng nhập ở cổng <b>UIT SSO</b> bằng email trường: sinh viên dùng <code>MSSV@gm.uit.edu.vn</code>, giảng viên dùng email <code>@uit.edu.vn</code>. Doanh nghiệp đăng nhập ở cổng <b>Email và mật khẩu</b>.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Mật khẩu có phải mật khẩu tài khoản trường không?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Không. Kể cả ở cổng UIT SSO, mật khẩu là mật khẩu riêng bạn đặt cho UIT Connect.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Vì sao tôi nhập đúng mật khẩu mà vẫn bị chặn?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Sau một lần nhập sai mật khẩu, bạn phải chờ 30 giây mới được thử lại, kể cả khi lần sau nhập đúng.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Tôi không nhận được mã xác thực hoặc mã đặt lại mật khẩu?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Việc gửi mã qua email đang được hoàn thiện. Vui lòng liên hệ <a class="text-[#1F4E78] underline" href="mailto:support@uit.edu.vn">support@uit.edu.vn</a> để được hỗ trợ. Lưu ý: nhập sai mã 5 lần thì mã bị khóa.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Đổi mật khẩu và tắt thông báo ở đâu?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Trong mục <b>Cài đặt tài khoản</b> ở menu trái (sinh viên và doanh nghiệp). Đổi mật khẩu xong, các thiết bị khác sẽ bị đăng xuất.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Chưa đăng nhập thì xem được gì?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Bạn xem được trang tổng quan và các bài toán R&amp;D đã công khai. Tệp đính kèm, hồ sơ sinh viên và việc ứng tuyển cần đăng nhập.</div></details></section>
+<section id="sinh-vien" aria-labelledby="sinh-vien-h" class="tg-nhom bg-white rounded-lg p-6 shadow-sm border border-slate-200 scroll-mt-20"><div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 mb-1"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">school</span></div><h2 id="sinh-vien-h" class="text-lg font-semibold text-slate-900">Dành cho sinh viên</h2></div><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Làm sao ẩn GPA hoặc điểm rèn luyện?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Vào <b>Hồ sơ năng lực &amp; CV</b> và tắt công khai ở từng mục. Phần đang ẩn không được đưa lên CV.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Ai được duyệt đơn và mời người vào nhóm?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Chỉ trưởng nhóm (Leader). Trưởng nhóm muốn rời nhóm phải chuyển quyền trưởng nhóm cho người khác trước.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Lời mời vào nhóm có hạn bao lâu?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">7 ngày. Bạn chỉ vào nhóm khi tự bấm đồng ý.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Tôi rút đơn ứng tuyển vào tin tuyển của nhóm thì nộp lại được không?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Không. Mỗi sinh viên chỉ có một đơn cho mỗi tin tuyển, kể cả khi đơn đã rút hoặc bị từ chối.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Tôi gửi được bao nhiêu yêu cầu cố vấn?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Tối đa 3 yêu cầu đang chờ cùng lúc, và 1 yêu cầu chờ cho mỗi giảng viên. Yêu cầu theo nhóm do trưởng nhóm gửi.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Nộp proposal cho bài toán doanh nghiệp cần gì?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Từ 1 đến 6 tệp PDF, mỗi tệp tối đa 5 MB, tổng tối đa 20 MB. Nộp thay nhóm thì phải là trưởng nhóm.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Proposal được chấp nhận rồi làm gì tiếp?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Doanh nghiệp sẽ liên hệ bạn qua email trường. Trao đổi, NDA và hợp đồng được thực hiện ngoài UIT Connect.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Ứng tuyển học bổng có lộ điểm của tôi không?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">GPA và điểm rèn luyện chỉ được gửi khi bạn tích đồng ý trên chính đơn đó. Chương trình có điều kiện về điểm thì bắt buộc đồng ý mới nộp được.</div></details></section>
+<section id="giang-vien" aria-labelledby="giang-vien-h" class="tg-nhom bg-white rounded-lg p-6 shadow-sm border border-slate-200 scroll-mt-20"><div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 mb-1"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">history_edu</span></div><h2 id="giang-vien-h" class="text-lg font-semibold text-slate-900">Dành cho giảng viên</h2></div><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Giảng viên dùng được những gì?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Bạn đăng ký và đăng nhập bằng email <code>@uit.edu.vn</code>. Các chức năng nghiệp vụ của giảng viên (thẩm định, trả lời yêu cầu cố vấn, đăng đề tài) đang được hoàn thiện.</div></details></section>
+<section id="doanh-nghiep" aria-labelledby="doanh-nghiep-h" class="tg-nhom bg-white rounded-lg p-6 shadow-sm border border-slate-200 scroll-mt-20"><div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 mb-1"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">corporate_fare</span></div><h2 id="doanh-nghiep-h" class="text-lg font-semibold text-slate-900">Dành cho doanh nghiệp</h2></div><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Xác minh doanh nghiệp ở đâu?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Sau khi đăng nhập, tải giấy phép kinh doanh ở trang <b>Hồ sơ giấy tờ xác minh</b>. Quản trị viên sẽ xem xét và duyệt.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Chưa xác minh thì dùng được gì?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Phần lớn chức năng vẫn dùng được, kể cả đăng bài toán R&amp;D. Cần xác minh để gửi đăng học bổng và dùng các chức năng AI.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Sửa bài toán đã được duyệt thì sao?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Bài quay về trạng thái chờ quản trị viên duyệt lại và được gắn nhãn "Đã sửa".</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Xóa bài toán được không?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Bài chưa từng được duyệt chỉ cần xác nhận. Bài đã được duyệt phải nêu lý do từ 10 ký tự. Bài đang thực hiện thì không xóa được.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Chấp nhận một proposal rồi làm gì tiếp?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Hộp thư kết nối sẽ hiện email liên hệ của sinh viên. Bạn chủ động gửi email để trao đổi; NDA và hợp đồng ký ngoài UIT Connect.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Chương trình học bổng đã có người nộp đơn thì sửa được không?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Không đổi được loại, mức hỗ trợ và điều kiện xét, không xóa được. Bạn vẫn có thể đóng chương trình.</div></details></section>
+<section id="quy-trinh-cong-bo" aria-labelledby="quy-trinh-cong-bo-h" class="tg-nhom bg-white rounded-lg p-6 shadow-sm border border-slate-200 scroll-mt-20"><div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 mb-1"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">publish</span></div><h2 id="quy-trinh-cong-bo-h" class="text-lg font-semibold text-slate-900">Quy trình công bố tài nguyên</h2></div><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Một bài báo đi qua những bước nào?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2"><ol class="list-decimal pl-5 space-y-1"><li><b>Bản nháp</b>: nhóm soạn và tải tệp PDF.</li><li><b>Chờ thẩm định</b>: trưởng nhóm gửi cho giảng viên đã chọn.</li><li><b>Kết quả</b>: được công bố, cần chỉnh sửa (sửa rồi nộp lại), đạt nhưng chưa cho công bố, hoặc bị từ chối.</li></ol><p>Bước gửi thẩm định trên hệ thống đang được hoàn thiện.</p></div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Ai quyết định cho công bố?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Chỉ giảng viên thẩm định. Sinh viên không tự chuyển bài sang trạng thái công khai.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Tài nguyên nào hiện trong kho và trên CV?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Chỉ tài nguyên đã được công bố.</div></details></section>
+<section id="trl" aria-labelledby="trl-h" class="tg-nhom bg-white rounded-lg p-6 shadow-sm border border-slate-200 scroll-mt-20"><div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 mb-1"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">speed</span></div><h2 id="trl-h" class="text-lg font-semibold text-slate-900">Thang đo mức sẵn sàng TRL</h2></div><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>TRL là gì?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">TRL (Technology Readiness Level) đo mức độ trưởng thành của một công nghệ, từ 1 (ý tưởng nền tảng) đến 9 (đã vận hành thực tế).</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Chín mức TRL</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2"><ol class="list-decimal pl-5 space-y-1"><li>Quan sát và ghi nhận nguyên lý cơ bản</li><li>Hình thành khái niệm công nghệ</li><li>Chứng minh khái niệm bằng thực nghiệm</li><li>Kiểm chứng trong phòng thí nghiệm</li><li>Kiểm chứng trong môi trường liên quan</li><li>Trình diễn trong môi trường liên quan</li><li>Trình diễn nguyên mẫu trong môi trường vận hành</li><li>Hệ thống hoàn chỉnh, đã kiểm định</li><li>Hệ thống đã vận hành thành công trong thực tế</li></ol></div></details></section>
+<section id="so-huu-tri-tue" aria-labelledby="so-huu-tri-tue-h" class="tg-nhom bg-white rounded-lg p-6 shadow-sm border border-slate-200 scroll-mt-20"><div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 mb-1"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">copyright</span></div><h2 id="so-huu-tri-tue-h" class="text-lg font-semibold text-slate-900">Bảo hộ sở hữu trí tuệ</h2></div><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Đăng tài liệu lên UIT Connect có phải là chuyển giao quyền không?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Không. UIT Connect chỉ là nơi giới thiệu và kết nối; việc công bố trên hệ thống không tự chuyển quyền sở hữu trí tuệ cho ai và không thay cho thủ tục đăng ký bảo hộ.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>NDA và quyền sở hữu kết quả hợp tác được thỏa thuận ở đâu?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Do các bên tự thỏa thuận và ký ngoài hệ thống. UIT Connect không ký hợp đồng điện tử.</div></details><details class="tg-muc group border-b border-slate-100 last:border-0"><summary class="flex items-center justify-between gap-3 py-3.5 cursor-pointer list-none text-sm font-semibold text-slate-900 hover:text-[#1F4E78]"><span>Nên lưu ý gì trước khi công bố?</span><span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary><div class="pb-4 text-sm text-slate-600 leading-relaxed space-y-2">Sáng chế đã bộc lộ công khai có thể mất tính mới. Nếu định đăng ký bảo hộ, hãy trao đổi với giảng viên hướng dẫn trước khi công bố, và không đưa thông tin thuộc NDA vào mô tả công khai.</div></details></section>
+</div></div></main>
+<!-- FOOTER -->
+<footer class="site-footer w-full bg-[#163A59] text-white py-12 px-8 md:px-12 mt-12 border-t border-[#1F4E78]">
+<div class="max-w-[1280px] mx-auto">
+  <div class="site-footer-grid">
+    <!-- Column 1: Brand & Overview -->
+    <div class="flex flex-col">
+      <div class="flex items-center gap-2 font-semibold text-white text-xl">
+        <div class="w-8 h-8 rounded-lg bg-white text-[#163A59] flex items-center justify-center font-extrabold text-sm shadow-xs">
+          UIT
+        </div>
+        <span class="">UIT Connect</span>
+      </div>
+      <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+        Nền tảng kết nối năng lực nghiên cứu, chuyển giao công nghệ và hợp tác doanh nghiệp của Trường Đại học Công nghệ Thông tin – ĐHQG-HCM.
+      </p>
+      <div class="flex items-center gap-2 text-xs text-emerald-400 mt-4 font-medium">
+        <span class="material-symbols-outlined text-[18px] text-emerald-400">verified</span>
+        <span class="">Hệ thống quản lý nghiên cứu chính thức</span>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold mb-4 text-base">Hỗ trợ</h4>
+      <ul class="space-y-2.5 text-sm text-slate-300">
+        <li><a href="#quy-trinh-cong-bo" class="hover:text-white transition-colors">Quy trình công bố tài nguyên</a></li>
+        <li><a href="#trl" class="hover:text-white transition-colors">Thang đo mức sẵn sàng TRL</a></li>
+        <li><a href="#so-huu-tri-tue" class="hover:text-white transition-colors">Chính sách bảo hộ sở hữu trí tuệ</a></li>
+        <li><a href="#cau-hoi-thuong-gap" class="hover:text-white transition-colors">Câu hỏi thường gặp (FAQ)</a></li>
+      </ul>
+    </div>
+    <!-- Column 4: Liên hệ -->
+    <div>
+      <h4 class="text-white font-semibold mb-4 text-base">Liên hệ</h4>
+      <ul class="space-y-3 text-sm text-slate-300">
+        <li class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-slate-400 shrink-0 mt-0.5">location_on</span>
+          <span class="">Khu phố 6, Phường Linh Trung, TP. Thủ Đức, TP. Hồ Chí Minh</span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-slate-400 shrink-0">mail</span>
+          <a href="mailto:support@uit.edu.vn" class="hover:text-white transition-colors">support@uit.edu.vn</a>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-slate-400 shrink-0">call</span>
+          <a href="tel:02837252002" class="hover:text-white transition-colors">(028) 372 52002</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom divider and row -->
+  <div class="site-footer-bottom border-t border-slate-700/60 mt-10 pt-6 text-xs text-slate-400">
+    <div class="">
+      © 2026 Trường Đại học Công nghệ Thông tin – ĐHQG-HCM
+    </div>
+    <div class="flex items-center gap-4 flex-wrap">
+      <a href="#" class="hover:text-white transition-colors">Điều khoản dịch vụ</a>
+      <span class="">·</span>
+      <a href="#" class="hover:text-white transition-colors">Chính sách bảo mật</a>
+      <span class="">·</span>
+      <a href="#" class="hover:text-white transition-colors">Quy chế hoạt động</a>
+    </div>
+  </div>
+</div>
+</footer>
+</div>
+</div>
+</div>
+<script src="../../assets/js/app-shell.js"></script>
+<script src="../../assets/js/ux-effects.js"></script>
+<script src="../../assets/js/tro-giup.js"></script>
+</body>
+</html>

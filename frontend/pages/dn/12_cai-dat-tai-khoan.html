@@ -121,26 +121,26 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[22px]">menu</span>
 </button>
 <a class="flex items-center gap-2.5 group" href="01_ban-lam-viec.html">
-<div class="w-9 h-9 rounded-lg bg-[#1F4E78] flex items-center justify-center text-white font-bold text-base tracking-tight shadow-xs transition-transform group-hover:scale-105">
+<div class="w-9 h-9 rounded-lg bg-[#1F4E78] flex items-center justify-center text-white font-semibold text-base tracking-tight shadow-xs transition-transform">
           UIT
         </div>
 <div class="hidden sm:flex flex-col">
-<span class="font-bold text-[17px] text-[#1F4E78] leading-none tracking-tight">UIT CONNECT</span>
+<span class="font-semibold text-[18px] text-[#1F4E78] leading-none tracking-tight">UIT CONNECT</span>
 <span class="text-[11px] text-[#5F6368] font-medium leading-none mt-1 whitespace-nowrap">Cổng Kết Nối Tri Thức UIT</span>
 </div>
 </a>
-<span class="hidden md:inline-flex whitespace-nowrap px-2 py-0.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[10px] font-bold tracking-[0.04em] uppercase">Doanh nghiệp</span>
+<span class="hidden md:inline-flex whitespace-nowrap px-2 py-0.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-semibold tracking-[0.04em] uppercase">Doanh nghiệp</span>
 </div>
 <!-- Center: Global Search Bar (Pill style Gmail) -->
 <div class="flex-1 max-w-[720px] mx-auto">
 </div>
 <!-- Right: Bell badge & avatar only -->
-<div class="flex items-center gap-3 shrink-0"><button aria-label="Thông báo" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-4 h-4 bg-red-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">3</span></button><div class="flex items-center gap-2.5 cursor-pointer pl-1 pr-2 rounded-lg" onclick="openLogoutModal()"><div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-bold text-xs shadow-xs hover:ring-2 hover:ring-[#1F4E78]/30 transition-all">VT</div><div class="hidden md:flex flex-col text-left"><span class="text-xs font-bold text-[#1A1A1A] leading-tight">V-Tech Global</span><span class="text-[11px] text-amber-600 font-medium leading-tight mt-0.5 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Đang chờ xác minh</span></div></div></div>
+<div class="flex items-center gap-3 shrink-0"><button aria-label="Thông báo" class="relative w-10 h-10 rounded-full hover:bg-slate-100 text-slate-700 flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span data-chuong-so hidden class="absolute top-1.5 right-1 min-w-[16px] h-4 px-1 bg-red-600 text-white text-[11px] leading-4 text-center font-semibold rounded-full shadow-xs"></span></button><div class="flex items-center gap-2.5 cursor-pointer pl-1 pr-2 rounded-lg" onclick="openLogoutModal()"><div class="w-9 h-9 rounded-full bg-[#1F4E78] text-white flex items-center justify-center font-semibold text-xs shadow-xs hover:ring-2 hover:ring-[#1F4E78]/30 transition">VT</div><div class="hidden md:flex flex-col text-left"><span class="text-xs font-semibold text-[#1A1A1A] leading-tight">V-Tech Global</span><span class="text-[11px] text-amber-600 font-medium leading-tight mt-0.5 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Đang chờ xác minh</span></div></div></div>
 </header>
 <!-- MAIN APP BODY: Sidebar + Content -->
 <div class="app-body flex-1 flex w-full relative">
 <!-- SIDEBAR -->
-<aside class="w-[260px] bg-white border-r border-slate-200 flex flex-col justify-between py-4 px-3 shrink-0 transition-all duration-300 ease-in-out overflow-y-auto" id="sidebar">
+<aside class="w-[260px] bg-white border-r border-slate-200 flex flex-col justify-between py-4 px-3 shrink-0 transition duration-300 ease-in-out overflow-y-auto" id="sidebar">
 <div class="flex flex-col">
 <!-- Nút "Tạo mới" của Doanh nghiệp -->
 <details class="create-menu relative mb-3">
@@ -150,12 +150,12 @@ tailwind.config = {
 <span class="sidebar-text material-symbols-outlined text-[18px] ml-auto">expand_more</span>
 </summary>
 <div class="create-menu-panel absolute left-0 right-0 top-full mt-2 z-30 bg-white rounded-xl border border-slate-200 shadow-md p-1.5">
-<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] text-slate-700 hover:bg-slate-100" href="05_dang-bai-toan-moi.html"><span class="material-symbols-outlined text-[20px] text-[#1F4E78]">science</span><span>Đăng bài toán R&amp;D</span></a>
-<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] text-slate-700 hover:bg-slate-100" href="10_hoc-bong-tai-tro.html#tao-hoc-bong"><span class="material-symbols-outlined text-[20px] text-[#1F4E78]">school</span><span>Tạo học bổng</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[14px] text-slate-700 hover:bg-slate-100" href="05_dang-bai-toan-moi.html"><span class="material-symbols-outlined text-[20px] text-[#1F4E78]">science</span><span>Đăng bài toán R&amp;D</span></a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[14px] text-slate-700 hover:bg-slate-100" href="10_hoc-bong-tai-tro.html#tao-hoc-bong"><span class="material-symbols-outlined text-[20px] text-[#1F4E78]">school</span><span>Tạo học bổng</span></a>
 </div>
 </details>
 <nav class="flex flex-col space-y-1" aria-label="Điều hướng chính">
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-1 pb-1 transition-all duration-200">Tổng quan</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-1 pb-1 transition duration-200">Tổng quan</div>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="01_ban-lam-viec.html" title="Bàn làm việc">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">dashboard</span>
 <span class="sidebar-text truncate">Bàn làm việc</span>
@@ -164,7 +164,7 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">domain</span>
 <span class="sidebar-text truncate">Hồ sơ doanh nghiệp</span>
 </a>
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition-all duration-200">Kết nối R&amp;D</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Kết nối R&amp;D</div>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="04_bai-toan-rd.html" title="Bài toán R&amp;D">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">science</span>
 <span class="sidebar-text truncate">Bài toán R&amp;D</span>
@@ -173,26 +173,18 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">person_search</span>
 <span class="sidebar-text truncate">Săn nhân tài</span>
 </a>
-<a class="nav-item has-badge group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors justify-between" href="08_hop-thu-ket-noi.html" title="Hộp thư kết nối">
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors justify-between" href="08_hop-thu-ket-noi.html" title="Hộp thư kết nối">
 <div class="flex items-center gap-3 min-w-0">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">mark_email_unread</span>
 <span class="sidebar-text truncate">Hộp thư kết nối</span>
 </div>
-<span class="sidebar-badge min-w-[20px] h-5 px-1.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-bold flex items-center justify-center">5</span>
 </a>
-<a class="nav-item has-badge group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors justify-between" href="09_khong-gian-dam-phan.html" title="Không gian đàm phán">
-<div class="flex items-center gap-3 min-w-0">
-<span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">handshake</span>
-<span class="sidebar-text truncate">Không gian đàm phán</span>
-</div>
-<span class="sidebar-badge min-w-[20px] h-5 px-1.5 rounded-full bg-[#E6F0F7] text-[#1F4E78] text-[11px] font-bold flex items-center justify-center">2</span>
-</a>
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition-all duration-200">Tài trợ</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Tài trợ</div>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="10_hoc-bong-tai-tro.html" title="Học bổng &amp; Tài trợ">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">workspace_premium</span>
 <span class="sidebar-text truncate">Học bổng &amp; Tài trợ</span>
 </a>
-<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition-all duration-200">Cài đặt</div>
+<div class="sidebar-group-title text-[11px] font-semibold text-[#8A8F98] uppercase tracking-[0.04em] px-3 pt-4 pb-1 transition duration-200">Cài đặt</div>
 <a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="11_kho-da-luu.html" title="Kho đã lưu">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">bookmark</span>
 <span class="sidebar-text truncate">Kho đã lưu</span>
@@ -205,7 +197,7 @@ tailwind.config = {
 </div>
 <!-- Bottom Anchored Options -->
 <div class="pt-3 mt-4 border-t border-slate-100 flex flex-col space-y-1">
-<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="#" title="Trợ giúp &amp; Hỗ trợ">
+<a class="nav-item group flex items-center h-9 px-4 rounded-full text-slate-700 hover:bg-slate-100 font-medium text-[14px] transition-colors gap-3" href="../khach/02_tro-giup-ho-tro.html" title="Trợ giúp &amp; Hỗ trợ">
 <span class="material-symbols-outlined text-[20px] text-slate-500 group-hover:text-slate-800 transition-colors shrink-0">help</span>
 <span class="sidebar-text truncate">Trợ giúp &amp; Hỗ trợ</span>
 </a>
@@ -217,229 +209,33 @@ tailwind.config = {
 </aside>
 <!-- CONTENT AREA WRAPPER -->
 <div class="flex-1 flex flex-col min-w-0 bg-[#F5F7FA]" id="main-wrapper">
-<main class="w-full bg-[#F5F7FA] p-4 sm:p-6 lg:p-8">
-<!-- ===== NỘI DUNG TRANG: Cài đặt tài khoản ===== -->
-<div class="max-w-[1280px] mx-auto w-full">
-
-<div class="max-w-5xl mx-auto space-y-6"><!-- Breadcrumb -->
-<div class="flex items-center gap-2 text-xs md:text-sm text-[#5F6368]">
-  <a class="hover:text-[#1F4E78] transition-colors" href="01_ban-lam-viec.html">Trang chủ</a>
-  <span class="">/</span>
-  <span class="text-[#101519] font-medium">Cài đặt tài khoản</span>
-</div>
-
-<!-- Header Section -->
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
-  <div>
-    <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Cài đặt tài khoản</h1>
-    <p class="text-sm text-slate-500 mt-1">Quản lý mật khẩu và tùy chọn thông báo</p>
-  </div>
-  <div>
-    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200 shadow-sm">
-      <span class="material-symbols-outlined text-base text-slate-500">mail</span>
-      Đăng nhập bằng: Email
-    </span>
-  </div>
-</div>
-
-<!-- Layout container: max-w-[760px] single-column -->
+<main id="tk-goc" class="w-full bg-[#F5F7FA] p-4 sm:p-6 lg:p-8"><div class="max-w-5xl mx-auto space-y-6">
+<nav aria-label="Đường dẫn" class="flex items-center gap-2 text-xs md:text-sm text-[#5F6368]"><a class="hover:text-[#1F4E78]" href="01_ban-lam-viec.html">Bàn làm việc</a><span>/</span><span class="text-[#101519] font-medium">Cài đặt tài khoản</span></nav>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2"><div><h1 class="text-2xl md:text-3xl font-semibold text-slate-900 tracking-tight">Cài đặt tài khoản</h1><p class="text-sm text-slate-500 mt-1">Quản lý mật khẩu và tùy chọn thông báo</p></div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200"><span class="material-symbols-outlined text-base text-slate-500" aria-hidden="true">mail</span>Đăng nhập bằng: <b id="tk-email" class="font-semibold">Email</b></span></div>
 <div class="max-w-[760px] space-y-6">
-  <!-- CARD 1: Đổi mật khẩu -->
-  <section class="bg-white rounded-lg p-6 shadow-sm border border-slate-200">
-    <div class="flex items-center gap-2.5 pb-4 border-b border-slate-100 mb-5">
-      <div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center">
-        <span class="material-symbols-outlined text-xl">lock</span>
-      </div>
-      <h2 class="text-lg font-bold text-slate-900">Đổi mật khẩu</h2>
-    </div>
-
-    <form class="space-y-4" onsubmit="return false;">
-      <!-- Mật khẩu hiện tại -->
-      <div class="space-y-1.5">
-        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Mật khẩu hiện tại</label>
-        <div class="relative flex items-center">
-          <input class="w-full bg-white text-slate-800 text-sm font-medium px-3.5 py-2.5 rounded border border-slate-300 focus:border-[#1F4E78] focus:ring-2 focus:ring-[#D3E3FD] outline-none transition-all pr-10" placeholder="••••••••••••" type="password" value="currentpassword123">
-          <button type="button" class="absolute right-3 text-slate-400 hover:text-slate-600 transition-colors" aria-label="Hiện/ẩn mật khẩu">
-            <span class="material-symbols-outlined text-lg">visibility</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mật khẩu mới -->
-      <div class="space-y-1.5">
-        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Mật khẩu mới</label>
-        <div class="relative flex items-center">
-          <input class="w-full bg-white text-slate-800 text-sm font-medium px-3.5 py-2.5 rounded border border-slate-300 focus:border-[#1F4E78] focus:ring-2 focus:ring-[#D3E3FD] outline-none transition-all pr-10" placeholder="Nhập mật khẩu mới" type="password" value="UITsecure2026">
-          <button type="button" class="absolute right-3 text-slate-400 hover:text-slate-600 transition-colors" aria-label="Hiện/ẩn mật khẩu">
-            <span class="material-symbols-outlined text-lg">visibility</span>
-          </button>
-        </div>
-
-        <!-- Strength meter: 4 segments -->
-        <div class="pt-2 space-y-1.5">
-          <div class="flex items-center justify-between text-xs">
-            <span class="text-slate-500 font-medium">Độ mạnh mật khẩu</span>
-            <span class="font-semibold text-emerald-600">Mạnh</span>
-          </div>
-          <div class="grid grid-cols-4 gap-1.5 h-1.5 w-full">
-            <div class="h-full rounded-xl bg-emerald-500"></div>
-            <div class="h-full rounded-xl bg-emerald-500"></div>
-            <div class="h-full rounded-xl bg-emerald-500"></div>
-            <div class="h-full rounded-xl bg-slate-200"></div>
-          </div>
-        </div>
-
-        <!-- Requirement checklist -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-          <div class="flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
-            <span class="material-symbols-outlined text-sm">check_circle</span>
-            <span class="">Ít nhất 8 ký tự</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
-            <span class="material-symbols-outlined text-sm">check_circle</span>
-            <span class="">Chữ hoa &amp; chữ thường</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
-            <span class="material-symbols-outlined text-sm">check_circle</span>
-            <span class="">Có số</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
-            <span class="material-symbols-outlined text-sm">radio_button_unchecked</span>
-            <span class="">Có ký tự đặc biệt</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Xác nhận mật khẩu mới -->
-      <div class="space-y-1.5">
-        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Xác nhận mật khẩu mới</label>
-        <div class="relative flex items-center">
-          <input class="w-full bg-white text-slate-800 text-sm font-medium px-3.5 py-2.5 rounded border border-slate-300 focus:border-[#1F4E78] focus:ring-2 focus:ring-[#D3E3FD] outline-none transition-all pr-10" placeholder="Xác nhận lại mật khẩu" type="password" value="UITsecure2026">
-          <button type="button" class="absolute right-3 text-slate-400 hover:text-slate-600 transition-colors" aria-label="Hiện/ẩn mật khẩu">
-            <span class="material-symbols-outlined text-lg">visibility</span>
-          </button>
-        </div>
-        <p class="flex items-center gap-1 text-xs font-medium text-emerald-600 pt-0.5">
-          <span class="material-symbols-outlined text-sm">check</span>
-          Mật khẩu khớp
-        </p>
-      </div>
-
-      <!-- Card Footer Actions -->
-      <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
-        <button type="button" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors">
-          Hủy
-        </button>
-        <button type="submit" class="bg-[#1F4E78] hover:bg-[#163A59] text-white px-5 py-2.5 rounded text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
-          <span class="material-symbols-outlined text-base">key</span>
-          Cập nhật mật khẩu
-        </button>
-      </div>
-    </form>
-  </section>
-
-  <!-- CARD 2: Thông báo -->
-  <section class="bg-white rounded-lg p-6 shadow-sm border border-slate-200">
-    <div class="flex items-center gap-2.5 pb-2 border-b border-slate-100 mb-4">
-      <div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center">
-        <span class="material-symbols-outlined text-xl">notifications</span>
-      </div>
-      <div>
-        <h2 class="text-lg font-bold text-slate-900">Thông báo</h2>
-        <p class="text-xs text-slate-500">Chọn loại thông báo bạn muốn nhận</p>
-      </div>
-    </div>
-
-    <!-- 4 Notification Rows -->
-    <div class="divide-y divide-slate-100">
-      <!-- Row 1: Kết nối -->
-      <div class="py-3.5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="size-9 rounded bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-xl">handshake</span>
-          </div>
-          <div>
-            <h3 class="text-sm font-semibold text-slate-800">Kết nối</h3>
-            <p class="text-xs text-slate-500">Lời mời, proposal, trạng thái đàm phán</p>
-          </div>
-        </div>
-        <!-- Toggle switch ON -->
-        <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-xl border-2 border-transparent bg-[#1F4E78] transition-colors duration-200 ease-in-out focus:outline-none">
-          <span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-xl bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
-        </button>
-      </div>
-
-      <!-- Row 2: Thẩm định -->
-      <div class="py-3.5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="size-9 rounded bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-xl">verified</span>
-          </div>
-          <div>
-            <h3 class="text-sm font-semibold text-slate-800">Bài toán R&amp;D</h3>
-            <p class="text-xs text-slate-500">Kết quả duyệt bài toán, proposal mới, hạn nhận hồ sơ</p>
-          </div>
-        </div>
-        <!-- Toggle switch ON -->
-        <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-xl border-2 border-transparent bg-[#1F4E78] transition-colors duration-200 ease-in-out focus:outline-none">
-          <span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-xl bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
-        </button>
-      </div>
-
-      <!-- Row 3: Nhóm -->
-      <div class="py-3.5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="size-9 rounded bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-xl">groups</span>
-          </div>
-          <div>
-            <h3 class="text-sm font-semibold text-slate-800">Xác minh &amp; Hợp đồng</h3>
-            <p class="text-xs text-slate-500">Tiến trình xác minh hồ sơ, ký NDA &amp; hợp đồng R&amp;D</p>
-          </div>
-        </div>
-        <!-- Toggle switch ON -->
-        <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-xl border-2 border-transparent bg-[#1F4E78] transition-colors duration-200 ease-in-out focus:outline-none">
-          <span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-xl bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
-        </button>
-      </div>
-
-      <!-- Row 4: Hệ thống -->
-      <div class="py-3.5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="size-9 rounded bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-xl">shield</span>
-          </div>
-          <div>
-            <h3 class="text-sm font-semibold text-slate-800">Hệ thống</h3>
-            <p class="text-xs text-slate-500">Kiểm duyệt từ Admin, thông báo chung</p>
-          </div>
-        </div>
-        <!-- Toggle switch OFF -->
-        <button type="button" role="switch" aria-checked="false" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-xl border-2 border-transparent bg-slate-300 transition-colors duration-200 ease-in-out focus:outline-none">
-          <span class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-xl bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Bottom automatic save note -->
-    <div class="flex items-center gap-1.5 text-xs text-slate-400 mt-4 pt-3 border-t border-slate-100">
-      <span class="material-symbols-outlined text-sm">sync</span>
-      <span class="">Thay đổi được lưu tự động</span>
-    </div>
-  </section>
-</div></div>
-
-</div>
-<!-- ===== HẾT NỘI DUNG TRANG ===== -->
-</main>
+<section aria-labelledby="tk-h-mk" class="bg-white rounded-lg p-6 shadow-sm border border-slate-200"><div class="flex items-center gap-2.5 pb-4 border-b border-slate-100 mb-5"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">lock</span></div><h2 id="tk-h-mk" class="text-lg font-semibold text-slate-900">Đổi mật khẩu</h2></div>
+<form id="tk-doi-mk" class="space-y-4" novalidate>
+<div class="space-y-1.5"><label for="tk-cu" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Mật khẩu hiện tại</label><div class="relative flex items-center"><input id="tk-cu" type="password" autocomplete="current-password" maxlength="200" class="w-full bg-white text-slate-800 text-sm font-medium px-3.5 py-2.5 pr-11 rounded border border-slate-300 focus:border-[#1F4E78] focus:ring-2 focus:ring-[#D3E3FD] outline-none"><button type="button" data-hien="tk-cu" aria-pressed="false" class="absolute right-3 text-slate-400 hover:text-slate-600" aria-label="Hiện hoặc ẩn mật khẩu"><span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span></button></div></div>
+<div><div class="space-y-1.5"><label for="tk-moi" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Mật khẩu mới</label><div class="relative flex items-center"><input id="tk-moi" type="password" autocomplete="new-password" maxlength="200" class="w-full bg-white text-slate-800 text-sm font-medium px-3.5 py-2.5 pr-11 rounded border border-slate-300 focus:border-[#1F4E78] focus:ring-2 focus:ring-[#D3E3FD] outline-none"><button type="button" data-hien="tk-moi" aria-pressed="false" class="absolute right-3 text-slate-400 hover:text-slate-600" aria-label="Hiện hoặc ẩn mật khẩu"><span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span></button></div></div>
+<div class="pt-2 space-y-1.5"><div class="flex items-center justify-between text-xs"><span class="text-slate-500 font-medium">Độ mạnh mật khẩu</span><span id="tk-do-manh-nhan" class="font-semibold"></span></div><div id="tk-thanh-manh" class="grid grid-cols-4 gap-1.5 h-1.5 w-full"><div class="h-full rounded-xl bg-slate-200"></div><div class="h-full rounded-xl bg-slate-200"></div><div class="h-full rounded-xl bg-slate-200"></div><div class="h-full rounded-xl bg-slate-200"></div></div></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2"><div data-yc="len" class="flex items-center gap-1.5 text-xs font-medium text-slate-400"><span class="material-symbols-outlined text-sm" aria-hidden="true">radio_button_unchecked</span><span>Ít nhất 8 ký tự</span></div><div data-yc="case" class="flex items-center gap-1.5 text-xs font-medium text-slate-400"><span class="material-symbols-outlined text-sm" aria-hidden="true">radio_button_unchecked</span><span>Chữ hoa &amp; chữ thường</span></div><div data-yc="num" class="flex items-center gap-1.5 text-xs font-medium text-slate-400"><span class="material-symbols-outlined text-sm" aria-hidden="true">radio_button_unchecked</span><span>Có số</span></div><div data-yc="sym" class="flex items-center gap-1.5 text-xs font-medium text-slate-400"><span class="material-symbols-outlined text-sm" aria-hidden="true">radio_button_unchecked</span><span>Có ký tự đặc biệt</span></div></div></div>
+<div><div class="space-y-1.5"><label for="tk-nhap-lai" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Xác nhận mật khẩu mới</label><div class="relative flex items-center"><input id="tk-nhap-lai" type="password" autocomplete="new-password" maxlength="200" class="w-full bg-white text-slate-800 text-sm font-medium px-3.5 py-2.5 pr-11 rounded border border-slate-300 focus:border-[#1F4E78] focus:ring-2 focus:ring-[#D3E3FD] outline-none"><button type="button" data-hien="tk-nhap-lai" aria-pressed="false" class="absolute right-3 text-slate-400 hover:text-slate-600" aria-label="Hiện hoặc ẩn mật khẩu"><span class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span></button></div></div><p id="tk-khop" hidden class="mt-1.5 flex items-center gap-1.5 text-xs font-medium"><span class="material-symbols-outlined text-sm" aria-hidden="true">check</span><span></span></p></div>
+<p id="tk-loi" role="alert" hidden class="text-sm text-red-700 bg-red-50 rounded-lg p-3"></p>
+<p class="text-xs text-slate-500">Đổi mật khẩu xong, các thiết bị khác đang đăng nhập sẽ bị đăng xuất.</p>
+<div class="flex justify-end gap-3 pt-1"><button type="button" id="tk-huy" class="h-10 px-5 rounded-lg text-slate-700 hover:bg-slate-100 text-sm font-medium">Hủy</button><button type="submit" id="tk-gui" class="h-10 px-5 rounded-lg bg-[#1F4E78] hover:bg-[#163A59] text-white text-sm font-semibold inline-flex items-center gap-2 disabled:opacity-60"><span class="material-symbols-outlined text-lg" aria-hidden="true">key</span>Cập nhật mật khẩu</button></div></form></section>
+<section aria-labelledby="tk-h-tb" class="bg-white rounded-lg p-6 shadow-sm border border-slate-200"><div class="flex items-center gap-2.5 pb-4 border-b border-slate-100 mb-2"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center"><span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span></div><div><h2 id="tk-h-tb" class="text-lg font-semibold text-slate-900">Thông báo</h2><p class="text-xs text-slate-500">Chọn loại thông báo bạn muốn nhận</p></div></div>
+<div class="flex items-center justify-between gap-4 py-3.5 border-b border-slate-100 last:border-0"><div class="flex items-center gap-3 min-w-0"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-xl" aria-hidden="true">handshake</span></div><div class="min-w-0"><p class="text-sm font-semibold text-slate-900">Kết nối</p><p class="text-xs text-slate-500">Lời mời, proposal, trạng thái kết nối</p></div></div><label class="relative inline-flex items-center cursor-pointer shrink-0"><input type="checkbox" role="switch" data-loai="Connection" aria-label="Nhận thông báo Kết nối" class="sr-only peer" checked disabled><span class="w-11 h-6 rounded-full bg-slate-300 peer-checked:bg-[#1F4E78] peer-focus-visible:ring-2 peer-focus-visible:ring-[#1F4E78] peer-focus-visible:ring-offset-2 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span></label></div><div class="flex items-center justify-between gap-4 py-3.5 border-b border-slate-100 last:border-0"><div class="flex items-center gap-3 min-w-0"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-xl" aria-hidden="true">verified</span></div><div class="min-w-0"><p class="text-sm font-semibold text-slate-900">Duyệt & xác minh</p><p class="text-xs text-slate-500">Kết quả duyệt bài toán R&D, học bổng và xác minh hồ sơ doanh nghiệp</p></div></div><label class="relative inline-flex items-center cursor-pointer shrink-0"><input type="checkbox" role="switch" data-loai="Review" aria-label="Nhận thông báo Duyệt & xác minh" class="sr-only peer" checked disabled><span class="w-11 h-6 rounded-full bg-slate-300 peer-checked:bg-[#1F4E78] peer-focus-visible:ring-2 peer-focus-visible:ring-[#1F4E78] peer-focus-visible:ring-offset-2 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span></label></div><div class="flex items-center justify-between gap-4 py-3.5 border-b border-slate-100 last:border-0"><div class="flex items-center gap-3 min-w-0"><div class="size-9 rounded bg-[#E6F0F7] text-[#1F4E78] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-xl" aria-hidden="true">shield</span></div><div class="min-w-0"><p class="text-sm font-semibold text-slate-900">Hệ thống</p><p class="text-xs text-slate-500">Kiểm duyệt từ Admin, thông báo chung</p></div></div><label class="relative inline-flex items-center cursor-pointer shrink-0"><input type="checkbox" role="switch" data-loai="System" aria-label="Nhận thông báo Hệ thống" class="sr-only peer" checked disabled><span class="w-11 h-6 rounded-full bg-slate-300 peer-checked:bg-[#1F4E78] peer-focus-visible:ring-2 peer-focus-visible:ring-[#1F4E78] peer-focus-visible:ring-offset-2 transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span></label></div>
+<p class="pt-3 flex items-center gap-1.5 text-xs text-slate-500"><span class="material-symbols-outlined text-sm" aria-hidden="true">sync</span><span id="tk-luu" role="status">Đang tải...</span></p></section>
+</div></div></main>
 <!-- FOOTER -->
 <footer class="site-footer w-full bg-[#163A59] text-white py-12 px-8 md:px-12 mt-12 border-t border-[#1F4E78]">
 <div class="max-w-[1280px] mx-auto">
 <div class="site-footer-grid">
 <!-- Column 1: Brand & Overview -->
 <div class="flex flex-col">
-<div class="flex items-center gap-2 font-bold text-white text-xl">
-<div class="w-8 h-8 rounded-lg bg-white text-[#163A59] flex items-center justify-center font-extrabold text-sm shadow-xs">
+<div class="flex items-center gap-2 font-semibold text-white text-xl">
+<div class="w-8 h-8 rounded-lg bg-white text-[#163A59] flex items-center justify-center font-semibold text-sm shadow-xs">
           UIT
         </div>
 <span class="">UIT Connect</span>
@@ -467,11 +263,10 @@ tailwind.config = {
 <div>
 <h4 class="text-white font-semibold mb-4 text-base">Hỗ trợ doanh nghiệp</h4>
 <ul class="space-y-2.5 text-sm text-slate-300">
-<li class=""><a class="hover:text-white transition-colors" href="#">Quy chế sở hữu trí tuệ (IP)</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="../khach/02_tro-giup-ho-tro.html#so-huu-tri-tue">Quy chế sở hữu trí tuệ (IP)</a></li>
 <li class=""><a class="hover:text-white transition-colors" href="#">Biểu mẫu bảo mật NDA chuẩn UIT</a></li>
 <li class=""><a class="hover:text-white transition-colors" href="#">Quy trình giải ngân theo mốc</a></li>
-<li class=""><a class="hover:text-white transition-colors" href="#">Câu hỏi thường gặp (FAQ)</a></li>
-<li class=""><a class="hover:text-white transition-colors" href="#">Hướng dẫn sử dụng API</a></li>
+<li class=""><a class="hover:text-white transition-colors" href="../khach/02_tro-giup-ho-tro.html#cau-hoi-thuong-gap">Câu hỏi thường gặp (FAQ)</a></li>
 </ul>
 </div>
 <!-- Column 4: Liên hệ -->
@@ -514,7 +309,7 @@ tailwind.config = {
 <!-- LOGOUT CONFIRMATION MODAL -->
 <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs transition-opacity duration-300 opacity-0 pointer-events-none" id="logout-modal">
 <div class="fixed inset-0" id="logout-modal-backdrop" onclick="closeLogoutModal()"></div>
-<div class="relative w-full max-w-md bg-white rounded-xl shadow-md border border-[#E1E5EA] p-6 z-10 transform transition-all duration-300 scale-95" id="logout-modal-card">
+<div class="relative w-full max-w-md bg-white rounded-xl shadow-md border border-[#E1E5EA] p-6 z-10 transform transition duration-300 scale-95" id="logout-modal-card">
 <!-- Header -->
 <div class="flex items-start justify-between pb-3 border-b border-[#E1E5EA]">
 <div class="flex items-center gap-3">
@@ -522,7 +317,7 @@ tailwind.config = {
 <span class="material-symbols-outlined text-[24px]">logout</span>
 </div>
 <div>
-<h3 class="text-base font-bold text-[#1A1A1A] leading-tight">Xác nhận đăng xuất</h3>
+<h3 class="text-base font-semibold text-[#1A1A1A] leading-tight">Xác nhận đăng xuất</h3>
 <p class="text-xs text-[#5F6368] mt-0.5">Phiên làm việc: V-Tech Global (contact@vtech-global.vn)</p>
 </div>
 </div>
@@ -551,6 +346,8 @@ tailwind.config = {
 </div>
 </div>
 <script src="../../assets/js/app-shell.js"></script>
+<script src="../../assets/js/dn-menu-so-lieu.js"></script>
 <script src="../../assets/js/ux-effects.js"></script>
+<script src="../../assets/js/tai-khoan.js"></script>
 </body>
 </html>

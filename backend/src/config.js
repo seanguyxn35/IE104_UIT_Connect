@@ -40,4 +40,7 @@ export const config = {
   // Tài khoản thử chỉ dùng khi AUTH_MODE=test và lời gọi API không kèm phiên.
   testStudentId,
   testBusinessId,
+  // Trợ lý AI (tùy chọn): thiếu khóa thì chỉ tắt tính năng AI, máy chủ vẫn chạy
+  geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite',
 };

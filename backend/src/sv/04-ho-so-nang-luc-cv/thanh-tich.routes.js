@@ -10,6 +10,7 @@
 //                                                             -> 200 mục | 404 | 409 ACHIEVEMENT_LOCKED | 413 | 415
 //   GET    /api/student-achievements/:id/evidence             -> 302 liên kết tạm | 404 EVIDENCE_NOT_FOUND
 //   POST   /api/student-achievements/:id/verification-request -> 200 mục | 404 | 409 EVIDENCE_REQUIRED / INVALID_STATUS
+import { tepDaTai } from '../../shared/taiTepLon.js';
 import express, { Router } from 'express';
 import { AppError } from '../../shared/errors.js';
 import { PROFILE_MODES } from './che-do-hien-thi.service.js';
@@ -124,6 +125,7 @@ studentAchievementsRouter.delete('/:id', async (req, res) => {
 studentAchievementsRouter.put(
   '/:id/evidence',
   express.raw({ type: EVIDENCE_TYPES, limit: MAX_EVIDENCE_BYTES }),
+  tepDaTai(MAX_EVIDENCE_BYTES),
   async (req, res) => {
     const id = parseId(req.params.id);
     if (!Buffer.isBuffer(req.body)) {

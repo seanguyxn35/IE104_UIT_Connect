@@ -29,7 +29,8 @@ npm start                # http://localhost:3000   (npm run dev: tự chạy l�
   `TEST_STUDENT_ID` / `TEST_BUSINESS_ID`; `AUTH_MODE=session` bắt buộc đăng nhập.
 - Tài khoản thử (mật khẩu chung `MatKhau@123`):
   - SV `23529101@gm.uit.edu.vn`, `23529102@gm.uit.edu.vn`: đăng nhập ở `pages/auth/02_dang-nhap-sso-microsoft365.html`.
-  - DN `test.dn@vtech-global.example`: đăng nhập ở `pages/auth/01_dang-nhap-email.html`.
+  - DN `test.dn@vtech-global.example` (đã xác minh): đăng nhập ở `pages/auth/01_dang-nhap-email.html`.
+  - Nhập sai mật khẩu thì phải chờ 30 giây mới nhập lại được. Danh sách đầy đủ tài khoản thử: [README.md](README.md).
 
 Danh sách API: [backend/README.md](backend/README.md).
 
@@ -137,7 +138,7 @@ Thư mục chia theo **vai trò → màn hình → chức năng** (sơ đồ đ�
 | `public/` | API cho khách, không cần đăng nhập |
 | `shared/` | Code dùng chung nhiều vai trò |
 
-- Nhiều màn dùng chung một API thì gộp một thư mục, ví dụ `sv/09-13-bai-toan-rd/`, `dn/09-16-dam-phan/`.
+- Nhiều màn dùng chung một API thì gộp một thư mục, ví dụ `sv/09-13-bai-toan-rd/`.
 - Chỉ tạo thư mục khi đã có code (Git không lưu thư mục rỗng). Hiện chưa có `gv/` và `admin/`.
 - Mỗi chức năng thường gồm `<chức-năng>.routes.js` (chỉ kiểm tra đầu vào) và `<chức-năng>.service.js` (nghiệp vụ, truy vấn CSDL).
 - Được import service của màn khác; không import file `*.routes.js` của màn khác.
@@ -160,6 +161,7 @@ Khởi động lại máy chủ trước mỗi lần chạy. `test:public` chỉ
 | `npm run test:public` | API công khai |
 | `npm run test:sv-rd` | Bài toán R&D phía SV (cần `TEST_STUDENT_ID=9101`) |
 | `npm run test:auth` | Đăng nhập và phân quyền; **tạm đổi mật khẩu SV 9102**, báo nhóm trước khi chạy |
+| `npm run test:dn-bai-toan` | Đăng bài toán DN-05 (cần migration 016, `seed_auth.sql`); tạo bài tạm của DN 9501 tiêu đề `[TEST-AUTO] DN05…` |
 | `npm run test:team-join` | Duyệt đơn xin vào nhóm (cần migration 009, `seed_auth.sql`); tạo nhóm tạm `9490`, sửa tạm hồ sơ SV 9601 |
 | `npm run test:advisors` | Danh bạ GV và yêu cầu cố vấn SV-08 (cần migration 014, `seed_auth.sql`); tạo GV tạm `9441`–`9446`, nhóm `9450`–`9452`, tài nguyên `9450` |
 | `npm run test:lab-topics` | Tìm kiếm / lọc đề tài Lab SV-07 (`seed_auth.sql`); tạo đề tài tạm `9031`–`9038` |

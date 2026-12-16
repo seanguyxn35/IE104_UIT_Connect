@@ -35,7 +35,7 @@
 }
 .dn-toast.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 
-/* Bản in của biểu mẫu đề bài (DN-14) */
+/* Bản in của hướng dẫn viết đề bài (DN-14) */
 @media print {
   header, #sidebar, #sidebar-backdrop, footer, .khong-in { display: none !important; }
   body, main, #main-wrapper, .app-body { background: #ffffff !important; }

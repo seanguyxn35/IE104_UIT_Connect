@@ -62,11 +62,11 @@
 
   function card(inv) {
     var team = inv.team;
-    var logo = h('div', 'w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-[#1F4E78] text-white flex items-center justify-center text-sm font-bold');
+    var logo = h('div', 'w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-[#1F4E78] text-white flex items-center justify-center text-sm font-semibold');
     T.logoContent(logo, team, team.avatarUrl);
 
     var info = h('div', 'min-w-0 flex-1 flex flex-col gap-1', [
-      h('p', 'text-sm font-bold text-[#1A1A1A] break-words', [team.name]),
+      h('p', 'text-sm font-semibold text-[#1A1A1A] break-words', [team.name]),
       h('p', 'text-xs text-slate-500', [[inv.invitedBy && inv.invitedBy + ' mời bạn', team.memberCount + '/' + team.maxMembers + ' thành viên', team.field, 'Hết hạn ' + viDate(inv.expiresAt)].filter(Boolean).join(' · ')]),
       team.description && h('p', 'text-xs text-slate-600 line-clamp-2 break-words', [team.description]),
       inv.message && h('p', 'mt-1 pl-3 border-l-4 border-[#1F4E78]/25 text-sm text-slate-700 whitespace-pre-line break-words', [inv.message]),
@@ -249,7 +249,7 @@
     function showFound(query, data) {
       var s = data.student;
       var person = h('div', 'p-3 rounded-lg border border-slate-200 bg-slate-50', [
-        h('p', 'text-sm font-bold text-[#1A1A1A] break-words', [s.fullName]),
+        h('p', 'text-sm font-semibold text-[#1A1A1A] break-words', [s.fullName]),
         h('p', 'text-xs text-slate-500', [[s.studentCode, s.major].filter(Boolean).join(' · ')])
       ]);
       if (!data.canInvite) { result.replaceChildren(person, message(data.blockedMessage, 'warn')); return; }

@@ -9,6 +9,7 @@
 //   GET    /api/student-projects/:id/file -> 302 đường dẫn ký 60 giây | 404 PROJECT_NOT_FOUND / FILE_NOT_FOUND
 //   DELETE /api/student-projects/:id      -> 204 | 403 NOT_TEAM_LEADER | 404 | 409 NOT_DRAFT
 // Không có API nào cho SV đổi trạng thái: gửi thẩm định và công bố đi theo luồng riêng.
+import { tepDaTai } from '../../shared/taiTepLon.js';
 import express, { Router } from 'express';
 import { AppError } from '../../shared/errors.js';
 import {
@@ -111,6 +112,7 @@ studentProjectsRouter.patch('/:id', async (req, res) => {
 studentProjectsRouter.put(
   '/:id/file',
   express.raw({ type: 'application/pdf', limit: MAX_FILE_BYTES }),
+  tepDaTai(MAX_FILE_BYTES),
   async (req, res) => {
     const id = parseParamId(req.params.id);
     if (!Buffer.isBuffer(req.body)) throw new AppError(415, 'UNSUPPORTED_TYPE', 'Chỉ nhận tệp PDF.');

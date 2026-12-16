@@ -92,8 +92,8 @@ async function chay() {
   console.log('3. Tải tệp proposal');
   r = await goi('POST', `${SV}/proposal-files`, { body: Buffer.from('khong phai pdf'), headers: { 'Content-Type': 'application/pdf' } });
   kiem('tệp không phải PDF → 415', ma(r, 415, 'UNSUPPORTED_TYPE'), r);
-  r = await goi('POST', `${SV}/proposal-files`, { body: Buffer.alloc(10 * 1024 * 1024 + 1, 0x25), headers: { 'Content-Type': 'application/pdf' } });
-  kiem('tệp > 10 MB → 413', ma(r, 413, 'FILE_TOO_LARGE'), r);
+  r = await goi('POST', `${SV}/proposal-files`, { body: Buffer.alloc(5 * 1024 * 1024 + 1, 0x25), headers: { 'Content-Type': 'application/pdf' } });
+  kiem('tệp > 5 MB → 413', ma(r, 413, 'FILE_TOO_LARGE'), r);
   r = await taiTep();
   kiem('tệp PDF → 201 có uploadId', r.status === 201 && !!r.data.uploadId, r);
   const tep1 = r.data.uploadId;

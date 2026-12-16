@@ -8,7 +8,7 @@
     githubUrl: { name: 'GitHub', host: /^(www\.)?github\.com$/, placeholder: 'https://github.com/ten-cua-ban' },
     linkedinUrl: { name: 'LinkedIn', host: /^((www|[a-z]{2})\.)?linkedin\.com$/, placeholder: 'https://linkedin.com/in/ten-cua-ban' }
   };
-  var EMPTY_CLASSES = ['italic', 'text-slate-400'];
+  var EMPTY_CLASSES = ['text-slate-400'];
 
   function toast(msg) { if (typeof triggerToast === 'function') triggerToast(msg); }
 
@@ -89,7 +89,7 @@
     var form = createElement('form', 'hidden w-full max-w-md tracking-normal');
     form.noValidate = true;
     var line = createElement('div', 'flex items-center gap-1.5');
-    var input = createElement('input', 'flex-1 min-w-0 h-8 px-2.5 rounded border border-[#E1E5EA] bg-white text-[13px] text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#1F4E78]');
+    var input = createElement('input', 'flex-1 min-w-0 h-8 px-2.5 rounded border border-[#E1E5EA] bg-white text-[14px] text-[#1A1A1A] focus:outline-none focus:ring-2 focus:ring-[#1F4E78]');
     input.type = 'text';
     input.inputMode = 'url';
     input.maxLength = 255;

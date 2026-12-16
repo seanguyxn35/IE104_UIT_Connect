@@ -31,7 +31,7 @@
   }
 
   function avatar(m, i) {
-    var box = h('div', 'w-8 h-8 shrink-0 rounded-xl overflow-hidden text-white font-bold flex items-center justify-center text-xs ' + AVATAR_COLORS[i % AVATAR_COLORS.length], [initials(m.fullName)]);
+    var box = h('div', 'w-8 h-8 shrink-0 rounded-xl overflow-hidden text-white font-semibold flex items-center justify-center text-xs ' + AVATAR_COLORS[i % AVATAR_COLORS.length], [initials(m.fullName)]);
     if (m.avatarUrl) {
       var img = h('img', 'w-full h-full object-cover');
       img.alt = '';
@@ -79,7 +79,7 @@
         name, h('span', 'text-[11px] text-slate-500 whitespace-nowrap', [m.email || ''])
       ])])]),
       h('td', 'py-3.5 px-4', [h('div', 'flex flex-col', [
-        h('span', 'font-mono font-bold text-slate-800', [m.studentCode]),
+        h('span', 'font-mono font-semibold text-slate-800', [m.studentCode]),
         h('span', 'text-[11px] text-slate-500', [[m.major, m.cohort].filter(Boolean).join(' · ') || '—'])
       ])]),
       h('td', 'py-3.5 px-4', [h('div', 'flex flex-col items-start gap-1', [

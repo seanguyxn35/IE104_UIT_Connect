@@ -1,23 +1,26 @@
 // API "Bài toán DN & R&D" phía Sinh viên (SV-09, SV-13). Danh tính SV lấy từ phiên đăng nhập ở máy chủ (authMiddleware), không nhận từ client.
 //   GET    /api/student-rd-problems                         -> 200 { problems, saved }
-//   POST   /api/student-rd-problems/proposal-files          (thân = tệp PDF ≤ 10 MB, header X-File-Name)
+//   POST   /api/student-rd-problems/proposal-files          (thân = tệp PDF ≤ 5 MB, header X-File-Name; gọi nhiều lần cho nhiều tệp)
 //                                                           -> 201 { uploadId, fileName, sizeBytes } | 400 | 413 FILE_TOO_LARGE | 415 UNSUPPORTED_TYPE
 //   GET    /api/student-rd-problems/:code                   -> 200 chi tiết | 400 | 404 PROBLEM_NOT_FOUND
 //   PUT    /api/student-rd-problems/:code/saved             -> 200 { saved: true } | 404
 //   DELETE /api/student-rd-problems/:code/saved             -> 204 | 404
 //   POST   /api/student-rd-problems/:code/proposals         { partnerType, teamId?, lecturerId?, title, content, trlLabel,
-//                                                             durationWeeks?, coverLetter?, ndaAccepted, confirmed, uploadId }
-//          -> 201 | 400 INVALID_INPUT / NDA_REQUIRED / UPLOAD_NOT_FOUND / LECTURER_NOT_FOUND | 403 NOT_TEAM_LEADER
+//                                                             durationWeeks?, coverLetter?, ndaAccepted, confirmed,
+//                                                             files: [{ uploadId, docType: 'Proposal kỹ thuật' | 'CV' }] (1–6 tệp, tổng ≤ 20 MB) }
+//          (vẫn nhận uploadId đơn như cũ = 1 tệp 'Proposal kỹ thuật')
+//          -> 201 | 400 INVALID_INPUT / NDA_REQUIRED / UPLOAD_NOT_FOUND / LECTURER_NOT_FOUND | 413 FILES_TOO_LARGE | 403 NOT_TEAM_LEADER
 //             | 404 PROBLEM_NOT_FOUND / TEAM_NOT_FOUND | 409 PROBLEM_CLOSED / PARTNER_TYPE_NOT_ACCEPTED / TEAM_SIZE_MISMATCH / ALREADY_APPLIED
 //   POST   /api/student-rd-problems/:code/proposals/:id/withdraw  -> 200 | 404 REQUEST_NOT_FOUND | 409 INVALID_STATE
 //   GET    /api/student-rd-problems/:code/attachments/:attachmentId[?download=1]                 -> 200 { url, fileName, expiresIn }
 //   GET    /api/student-rd-problems/:code/proposals/:id/attachments/:attachmentId[?download=1]  -> 200 { url, fileName, expiresIn }
+import { tepDaTai } from '../../shared/taiTepLon.js';
 import express, { Router } from 'express';
 import { AppError } from '../../shared/errors.js';
 import { soNguyenDuong, chuoiTuyChon } from '../../shared/validation.js';
 import {
   listProblems, getProblem, saveProblem, unsaveProblem, uploadProposalFile, submitProposal, withdrawProposal,
-  getProblemAttachmentUrl, getProposalAttachmentUrl, MAX_PROPOSAL_FILE_BYTES, PARTNER_TYPES, TRL_LABELS,
+  getProblemAttachmentUrl, getProposalAttachmentUrl, MAX_PROPOSAL_FILE_BYTES, MAX_PROPOSAL_FILES, LOAI_TEP_PROPOSAL, PARTNER_TYPES, TRL_LABELS,
 } from './bai-toan-rd.service.js';
 
 export const studentRdProblemsRouter = Router();
@@ -59,10 +62,20 @@ function docProposal(body) {
   }
   input.ndaAccepted = b.ndaAccepted === true;
   if (b.confirmed !== true) throw new AppError(400, 'INVALID_INPUT', 'Cần xác nhận thông tin proposal là trung thực.');
-  if (typeof b.uploadId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(b.uploadId)) {
-    throw new AppError(400, 'INVALID_INPUT', 'Thiếu tệp proposal (uploadId).');
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  let ds = b.files;
+  if (ds === undefined && b.uploadId !== undefined) ds = [{ uploadId: b.uploadId, docType: LOAI_TEP_PROPOSAL[0] }];
+  if (!Array.isArray(ds) || ds.length < 1 || ds.length > MAX_PROPOSAL_FILES) {
+    throw new AppError(400, 'INVALID_INPUT', `Cần đính kèm từ 1 đến ${MAX_PROPOSAL_FILES} tệp PDF.`);
   }
-  input.uploadId = b.uploadId;
+  input.files = ds.map((f) => {
+    if (typeof f?.uploadId !== 'string' || !UUID.test(f.uploadId)) throw new AppError(400, 'INVALID_INPUT', 'Thiếu tệp đính kèm (uploadId).');
+    if (!LOAI_TEP_PROPOSAL.includes(f.docType)) throw new AppError(400, 'INVALID_INPUT', `Loại tệp phải là: ${LOAI_TEP_PROPOSAL.join(' | ')}.`);
+    return { uploadId: f.uploadId, docType: f.docType };
+  });
+  if (new Set(input.files.map((f) => f.uploadId)).size !== input.files.length) {
+    throw new AppError(400, 'INVALID_INPUT', 'Có tệp đính kèm bị trùng.');
+  }
   return input;
 }
 
@@ -73,6 +86,7 @@ studentRdProblemsRouter.get('/', async (req, res) => {
 studentRdProblemsRouter.post(
   '/proposal-files',
   express.raw({ type: () => true, limit: MAX_PROPOSAL_FILE_BYTES }),
+  tepDaTai(MAX_PROPOSAL_FILE_BYTES),
   async (req, res) => {
     if (!Buffer.isBuffer(req.body) || !req.body.length) {
       throw new AppError(400, 'INVALID_INPUT', 'Thiếu nội dung tệp PDF.');
