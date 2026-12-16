@@ -309,7 +309,7 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 
 - `main` = tag `v1.0` (đã có backend); việc mới ghép trên `develop`.
 - `schema.sql` (SQL Server) đã lệch `schema.postgres.sql` (ví dụ thiếu các cột của migration 001).
-- CSDL chung đã có các cột / bảng chính của migration 001, 003 – 016 (theo ghi chép của nhóm) và đã chạy **`026`, `027`** (kiểm tra 16/12/2026). **Chưa chạy `019`** (bỏ SSO) và **`025`** (nộp đơn tin tuyển quân; thiếu thì nộp đơn ở SV-07 báo lỗi 500): báo nhóm rồi chạy một lần. Migration xóa bảng / cột chỉ chạy **sau khi** code bỏ dùng chúng đã lên `develop`: 026, 027 chạy trước nên SV-09 và DN-08 bản deploy từng lỗi 500.
+- CSDL chung đã có các cột / bảng chính của migration 001, 003 – 016 (theo ghi chép của nhóm) và đã chạy **`025`, `026`, `027`** (kiểm tra 16/12/2026). **Chưa chạy `019`** (bỏ SSO): báo nhóm rồi chạy một lần. Migration xóa bảng / cột chỉ chạy **sau khi** code bỏ dùng chúng đã lên `develop`: 026, 027 chạy trước nên SV-09 và DN-08 bản deploy từng lỗi 500.
 - Đã có đăng nhập + phân quyền theo vai trò ở backend (mục 5); chưa có policy RLS, chưa có dịch vụ gửi email.
 - Đăng ký tài khoản (SV, GV, DN) đã nối API `/api/auth/register*` (`auth/dang-ky.*`, `assets/js/dang-ky.js`, `npm run test:dang-ky`):
   - SV / GV: auth/04 (GV dùng lại với `?role=gv`: mã giảng viên, chọn khoa, không chọn ngành) → 05 (mã email) → 06. DN: 09 → 10 → 11 → 12 → 13; tài khoản DN chỉ được tạo ở bước 11, `verified_status` mặc định `Pending`.
