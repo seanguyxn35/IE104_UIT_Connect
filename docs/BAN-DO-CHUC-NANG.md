@@ -28,6 +28,13 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: backend/scripts/test-public-api.js
 - Quy tắc: CLAUDE.md mục 5 (API công khai), mục 6 (trang công khai cho khách)
 
+## Trợ giúp & Hỗ trợ
+
+- Trang: frontend/pages/khach/02_tro-giup-ho-tro.html (công khai, dùng chung mọi vai trò; nội dung tĩnh)
+- JS: frontend/assets/js/tro-giup.js (ô tìm, link về trang theo vai trò)
+- Route, service, bảng, test: không có
+- Quy tắc: CLAUDE.md mục 6 (trang công khai cho khách)
+
 ## Trang công khai: Học bổng & tài trợ
 
 - Trang: frontend/index.html (mục `#hoc-bong`, có link trên thanh menu)
