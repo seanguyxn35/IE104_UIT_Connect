@@ -208,10 +208,10 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Test: backend/scripts/test-team-manage-api.js
 - Quy tắc: CLAUDE.md mục 3 "Thành viên, tin tuyển, thành tích nhóm"
 
-## SV Huy hiệu đơn chờ (mọi trang SV)
+## Chuông việc cần xử lý (SV: đơn chờ + lời mời; DN: proposal chờ)
 
 - Trang: mọi trang trong frontend/pages/sv/
-- JS: frontend/assets/js/dem-don-nhom.js
+- JS: frontend/assets/js/app-shell.js (`UitChuong`), dem-don-nhom.js (SV), dn-menu-so-lieu.js (DN, gọi `/api/business-dashboard`)
 - Backend: backend/src/sv/06-quan-tri-nhom/don-gia-nhap.routes.js (`GET /api/student-teams/pending-count`)
 - Bảng: như "Đơn xin gia nhập nhóm" và "Lời mời vào nhóm"
 - Test: backend/scripts/test-team-profile-api.js
