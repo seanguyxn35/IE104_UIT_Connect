@@ -21,7 +21,11 @@ import { supabase } from '../../db.js';
 import { AppError } from '../../shared/errors.js';
 import { BUCKET, SIGNED_URL_SECONDS } from '../../shared/rdFiles.js';
 
-export const MAX_PROPOSAL_FILE_BYTES = 10 * 1024 * 1024;
+export const MAX_PROPOSAL_FILE_BYTES = 5 * 1024 * 1024;
+// Hồ sơ đính kèm proposal: tối đa 6 tệp PDF (proposal + CV: 1 tệp tổng hợp cả nhóm hoặc CV từng thành viên), tổng ≤ 20 MB
+export const MAX_PROPOSAL_FILES = 6;
+export const MAX_PROPOSAL_TOTAL_BYTES = 20 * 1024 * 1024;
+export const LOAI_TEP_PROPOSAL = ['Proposal kỹ thuật', 'CV'];
 export const PARTNER_TYPES = ['Student', 'Team', 'Lab'];
 export const TRL_LABELS = [
   'TRL 1 (Nguyên lý cơ bản)', 'TRL 2 (Ý tưởng công nghệ)', 'TRL 3 (Proof of Concept)',
@@ -54,18 +58,6 @@ function tomTat(p) {
   if (p.summary) return p.summary;
   const chu = chuHtml(p.requirement);
   return chu.length > 300 ? chu.slice(0, 297) + '…' : chu;
-}
-
-function chuanHoa(s) {
-  return String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
-}
-
-// Mức phù hợp 0–100 theo số kỹ năng yêu cầu trùng với kỹ năng SV đã khai ở Hồ sơ năng lực
-function mucPhuHop(kyNangBai, kyNangSv) {
-  if (!kyNangBai.length) return 70;
-  const cua = new Set(kyNangSv.map(chuanHoa));
-  const trung = kyNangBai.filter((k) => cua.has(chuanHoa(k))).length;
-  return Math.min(98, 55 + Math.round((40 * trung) / kyNangBai.length));
 }
 
 // Tên tệp an toàn để làm đường dẫn trong bucket: bỏ dấu, chỉ giữ chữ, số, . _ -
@@ -115,13 +107,12 @@ function kyNangBai(p) {
   return (p.skills ?? []).map((s) => s.skill?.name).filter(Boolean);
 }
 
-// Tóm tắt cho SV đang đăng nhập: phần công khai + đã lưu, proposal của tôi, mức phù hợp
+// Tóm tắt cho SV đang đăng nhập: phần công khai + đã lưu, proposal của tôi
 function tomTatBaiToan(p, phuTro) {
   return {
     ...tomTatCongKhai(p),
     saved: phuTro.daLuu.has(p.problem_id),
     myProposal: phuTro.proposal.get(p.problem_id) ?? null,
-    fitScore: mucPhuHop(kyNangBai(p), phuTro.kyNang),
   };
 }
 
@@ -191,8 +182,7 @@ async function proposalCuaToi(studentId, teamIds, problemId) {
     .from('connection_request')
     .select('request_id, problem_id, status, title, team_id, lecturer_id, student_id, submitted_by_account_id, created_at, decline_reason, ' +
       'team:student_team!fk_connection_request_team(team_name), ' +
-      'lecturer:lecturer_profile!fk_connection_request_lecturer(full_name, academic_title), ' +
-      'meetings:connection_meeting(start_at, mode, agenda, created_at)')
+      'lecturer:lecturer_profile!fk_connection_request_lecturer(full_name, academic_title)')
     .not('problem_id', 'is', null)
     .neq('status', 'Cancelled')
     .or(dieuKien.join(','))
@@ -223,7 +213,6 @@ function proposalNgan(r) {
 }
 
 function proposalDayDu(r, studentId, tep) {
-  const meeting = [...(r.meetings ?? [])].sort((a, b) => b.created_at.localeCompare(a.created_at))[0] ?? null;
   return {
     id: r.request_id,
     status: r.status,
@@ -233,7 +222,6 @@ function proposalDayDu(r, studentId, tep) {
     lecturerName: r.lecturer ? [r.lecturer.academic_title, r.lecturer.full_name].filter(Boolean).join('. ') : null,
     createdAt: r.created_at,
     declineReason: r.decline_reason,
-    meeting: meeting ? { startAt: meeting.start_at, mode: meeting.mode, agenda: meeting.agenda } : null,
     attachments: tep.map((t) => ({ id: t.attachment_id, fileName: t.file_name, sizeBytes: t.size_bytes, docType: t.doc_type })),
     // Chỉ người gửi rút được, và chỉ khi DN chưa phản hồi
     canWithdraw: r.status === 'Submitted' && r.submitted_by_account_id === studentId,
@@ -366,7 +354,7 @@ export async function unsaveProblem(studentId, code) {
 // Lưu tạm ở proposal-uploads/<studentId>/<uploadId>/<tên tệp>; bước nộp proposal chuyển sang requests/<id>/.
 export async function uploadProposalFile(studentId, buffer, fileName) {
   if (!buffer.length) throw new AppError(400, 'INVALID_INPUT', 'Tệp rỗng.');
-  if (buffer.length > MAX_PROPOSAL_FILE_BYTES) throw new AppError(413, 'FILE_TOO_LARGE', 'Tệp proposal tối đa 10 MB.');
+  if (buffer.length > MAX_PROPOSAL_FILE_BYTES) throw new AppError(413, 'FILE_TOO_LARGE', 'Mỗi tệp tối đa 5 MB.');
   // Kiểm tra nội dung tệp, không tin Content-Type / phần mở rộng
   if (buffer.toString('ascii', 0, 5) !== '%PDF-') {
     throw new AppError(415, 'UNSUPPORTED_TYPE', 'Tệp không phải PDF hợp lệ.');
@@ -438,11 +426,15 @@ export async function submitProposal(studentId, code, input) {
   if (p.nda_required && !input.ndaAccepted) {
     throw new AppError(400, 'NDA_REQUIRED', 'Đề bài yêu cầu đồng ý ký thỏa thuận bảo mật (NDA).');
   }
-  // 7. Tệp đã tải lên
-  const tep = await timTepTam(studentId, input.uploadId);
+  // 7. Các tệp đã tải lên (tối đa 6 tệp, tổng ≤ 20 MB)
+  const dsTep = [];
+  for (const f of input.files) dsTep.push({ ...(await timTepTam(studentId, f.uploadId)), docType: f.docType });
+  const tong = dsTep.reduce((t, f) => t + f.size, 0);
+  if (tong > MAX_PROPOSAL_TOTAL_BYTES) {
+    throw new AppError(413, 'FILES_TOO_LARGE', 'Tổng dung lượng các tệp đính kèm tối đa 20 MB.');
+  }
 
   const skills = (p.skills ?? []).map((s) => s.skill?.name).filter(Boolean);
-  const kyNang = await kyNangCuaToi(studentId);
   const laNhom = input.partnerType !== 'Student';
   const { data: yc, error: insError } = await supabase
     .from('connection_request')
@@ -458,7 +450,6 @@ export async function submitProposal(studentId, code, input) {
       cover_letter: input.coverLetter || null,
       tags: skills.slice(0, 4),
       trl_label: input.trlLabel,
-      fit_score: mucPhuHop(skills, kyNang),
       status: 'Submitted',
       submitted_by_account_id: studentId,
     })
@@ -469,20 +460,23 @@ export async function submitProposal(studentId, code, input) {
     throw insError;
   }
 
-  // Chuyển tệp tạm sang thư mục của proposal và ghi rd_attachment; lỗi thì gỡ proposal vừa tạo
-  const dich = `requests/${yc.request_id}/${tep.name}`;
+  // Chuyển các tệp tạm sang thư mục của proposal và ghi rd_attachment; lỗi thì hoàn tác tất cả
+  const daChuyen = [];
   try {
-    const { error: mvError } = await supabase.storage.from(BUCKET).move(tep.path, dich);
-    if (mvError) throw mvError;
-    const { error: attError } = await supabase.from('rd_attachment').insert({
-      owner_type: 'Request', owner_id: yc.request_id, file_name: tep.name, storage_path: dich,
-      size_bytes: Math.max(1, tep.size), doc_type: 'Proposal kỹ thuật', uploaded_by_account_id: studentId,
-    });
-    if (attError) {
-      await supabase.storage.from(BUCKET).move(dich, tep.path);
-      throw attError;
+    for (const [i, tep] of dsTep.entries()) {
+      const dich = `requests/${yc.request_id}/${i + 1}-${tep.name}`;
+      const { error: mvError } = await supabase.storage.from(BUCKET).move(tep.path, dich);
+      if (mvError) throw mvError;
+      daChuyen.push({ tam: tep.path, dich });
+      const { error: attError } = await supabase.from('rd_attachment').insert({
+        owner_type: 'Request', owner_id: yc.request_id, file_name: tep.name, storage_path: dich,
+        size_bytes: Math.max(1, tep.size), doc_type: tep.docType, uploaded_by_account_id: studentId,
+      });
+      if (attError) throw attError;
     }
   } catch (err) {
+    for (const t of daChuyen) await supabase.storage.from(BUCKET).move(t.dich, t.tam);
+    await supabase.from('rd_attachment').delete().eq('owner_type', 'Request').eq('owner_id', yc.request_id);
     await supabase.from('connection_request').delete().eq('request_id', yc.request_id);
     throw err;
   }

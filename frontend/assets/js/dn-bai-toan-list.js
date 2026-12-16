@@ -158,7 +158,7 @@
       h += nut('08_hop-thu-ket-noi.html?bai-toan=' + ma, LOP_NUT_CHINH, 'folder_open', 'Xem proposal (' + ((b.proposal && b.proposal.tong) || 0) + ')');
       h += nut('05_dang-bai-toan-moi.html?ma=' + ma, LOP_NUT_PHU, 'edit', 'Chỉnh sửa');
     } else if (b.trangThai === 'dang-thuc-hien') {
-      h += nut('09_khong-gian-dam-phan.html', LOP_NUT_CHINH.replace('bg-primary-container', 'bg-secondary').replace('hover:bg-brand-navy-dark', 'hover:bg-on-secondary-container'), 'handshake', 'Đàm phán & Báo cáo');
+      h += nut('08_hop-thu-ket-noi.html?bai-toan=' + ma, LOP_NUT_CHINH.replace('bg-primary-container', 'bg-secondary').replace('hover:bg-brand-navy-dark', 'hover:bg-on-secondary-container'), 'handshake', 'Xem đối tác đã chọn');
       h += nut(chiTiet + '#ho-so-du-an', LOP_NUT_PHU, 'visibility', 'Hồ sơ dự án');
     } else if (b.trangThai === 'cho-duyet') {
       h += nut(chiTiet, LOP_NUT_PHU.replace('h-9', 'h-10'), 'visibility', 'Xem chi tiết');

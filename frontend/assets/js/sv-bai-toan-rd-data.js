@@ -56,8 +56,7 @@
   // Trạng thái proposal nhìn từ phía sinh viên (cùng mã với TRANG_THAI_PROPOSAL của DN-08)
   var TRANG_THAI_PROPOSAL_SV = {
     'cho-phan-hoi': { ten: 'Chờ doanh nghiệp phản hồi', icon: 'hourglass_top', lop: 'bg-amber-50 text-amber-800 border-amber-200' },
-    'da-hen': { ten: 'Doanh nghiệp đã hẹn trao đổi', icon: 'event_available', lop: 'bg-blue-50 text-blue-800 border-blue-200' },
-    'dam-phan': { ten: 'Đang đàm phán với doanh nghiệp', icon: 'handshake', lop: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+    'dam-phan': { ten: 'Doanh nghiệp đã chấp nhận', icon: 'handshake', lop: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
     'tu-choi': { ten: 'Doanh nghiệp đã từ chối', icon: 'block', lop: 'bg-red-50 text-red-700 border-red-200' }
   };
 
@@ -313,7 +312,7 @@
   var TT_TU_API = { Open: 'dang-mo', In_Progress: 'dang-thuc-hien' };
   var DOI_TUONG_TU_API = { Student: 'ca-nhan', Team: 'nhom-sv', Lab: 'lab' };
   var HINH_THUC_TU_API = { Onsite: 'tai-dn', At_UIT: 'tai-uit', Remote: 'tu-xa', Hybrid: 'ket-hop' };
-  var TT_PROPOSAL_TU_API = { Submitted: 'cho-phan-hoi', Scheduled: 'da-hen', In_Discussion: 'dam-phan', Contracted: 'dam-phan', Completed: 'dam-phan', Declined: 'tu-choi' };
+  var TT_PROPOSAL_TU_API = { Submitted: 'cho-phan-hoi', Scheduled: 'cho-phan-hoi', In_Discussion: 'dam-phan', Contracted: 'dam-phan', Completed: 'dam-phan', Declined: 'tu-choi' };
   var PARTNER_TU_API = { Student: 'ca-nhan', Team: 'nhom-sv', Lab: 'lab' };
 
   function linhVucTuTen(ten) {
@@ -333,7 +332,6 @@
   // Proposal của tôi (API) → dạng proposal SV-13 vẽ
   function proposalTuApi(r) {
     if (!r) return null;
-    var lich = r.meeting ? gioVN(r.meeting.startAt) : null;
     return {
       id: r.id, idApi: r.id,
       trangThai: TT_PROPOSAL_TU_API[r.status] || 'cho-phan-hoi',
@@ -342,7 +340,6 @@
       nhom: r.teamName || (r.partnerType === 'Student' ? 'Cá nhân' : ''),
       gvHuongDan: r.lecturerName,
       guiLuc: r.createdAt,
-      lichHen: lich ? { ngay: lich.ngay, gio: lich.gio, hinhThuc: r.meeting.mode, ghiChu: r.meeting.agenda } : null,
       lyDoTuChoi: r.declineReason,
       tep: (r.attachments || []).map(function (t) { return { id: t.id, ten: t.fileName, kichThuoc: dungLuong(t.sizeBytes), loai: t.docType }; }),
       coTheRut: !!r.canWithdraw,
@@ -373,7 +370,6 @@
         kyHieu: String(dn.name || '?').split(/\s+/).slice(0, 2).map(function (x) { return x[0]; }).join('').toUpperCase()
       },
       tuLuongDn: !!dn.verified,
-      phuHop: p.fitScore,
       daLuuApi: !!p.saved,
       proposalApi: p.myProposal ? { id: p.myProposal.id, trangThai: TT_PROPOSAL_TU_API[p.myProposal.status] || 'cho-phan-hoi' } : null,
       proposalCuaToi: p.myProposal && p.myProposal.title !== undefined ? proposalTuApi(p.myProposal) : null,
@@ -515,15 +511,6 @@
     return proposalCuaToi().filter(function (p) { return p.baiToan === ma; })[0] || null;
   }
 
-  function mucPhuHop(b) {
-    if (typeof b.phuHop === 'number') return b.phuHop;
-    var ky = (b.kyNang || []).map(D.chuanHoa);
-    if (!ky.length) return 70;
-    var cua = SINH_VIEN.kyNang.map(D.chuanHoa);
-    var trung = ky.filter(function (k) { return cua.indexOf(k) !== -1; }).length;
-    return Math.min(98, 55 + Math.round(40 * trung / ky.length));
-  }
-
   window.SvBaiToanRd = {
     SINH_VIEN: SINH_VIEN,
     NHOM_CUA_TOI: NHOM_CUA_TOI,
@@ -541,7 +528,6 @@
     doiLuu: doiLuu,
     proposalCuaToi: proposalCuaToi,
     proposalChoBaiToan: proposalChoBaiToan,
-    mucPhuHop: mucPhuHop,
     API: API,
     goi: goi,
     coMayChu: coMayChu,

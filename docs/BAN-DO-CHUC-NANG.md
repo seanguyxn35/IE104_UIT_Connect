@@ -260,7 +260,7 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Trang: frontend/pages/sv/09_cong-doanh-nghiep-rd.html, 13_chi-tiet-bai-toan-rd.html
 - JS: frontend/assets/js/sv-bai-toan-rd.js, sv-chi-tiet-bai-toan-rd.js, sv-bai-toan-rd-data.js (dùng thêm dn-bai-toan-data.js)
 - Backend: backend/src/sv/09-13-bai-toan-rd/bai-toan-rd.routes.js, bai-toan-rd.service.js; backend/src/shared/rdFiles.js
-- Bảng: business_problem, problem_milestone (006), connection_request, rd_attachment, saved_opportunity, lecturer_profile, student_skill, team_member, bucket `rd-files`
+- Bảng: business_problem, problem_milestone (006), connection_request (proposal kèm 1–6 PDF: proposal + CV, mỗi tệp ≤ 5 MB, tổng ≤ 20 MB), rd_attachment, saved_opportunity, lecturer_profile, student_skill, team_member, bucket `rd-files`
 - Test: backend/scripts/test-sv-rd-api.js
 - Quy tắc: CLAUDE.md mục 3 "Bài toán R&D của DN"; mục 5 và 9 (SV-09 / SV-13)
 
@@ -293,8 +293,8 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 
 - Trang: frontend/pages/dn/01_ban-lam-viec.html
 - JS: frontend/assets/js/dn-ban-lam-viec.js, dn-api.js, dn-bai-toan-data.js
-- Backend: backend/src/dn/01-ban-lam-viec/ban-lam-viec.routes.js, ban-lam-viec.service.js (dùng lại service DN-08, DN-09)
-- Bảng: business_problem, cộng các bảng của DN-08, DN-09
+- Backend: backend/src/dn/01-ban-lam-viec/ban-lam-viec.routes.js, ban-lam-viec.service.js (dùng lại service DN-08)
+- Bảng: business_problem, cộng các bảng của DN-08
 - Test: chưa có
 - Quy tắc: CLAUDE.md mục 5 (DN-01)
 
@@ -372,9 +372,9 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Trang: frontend/pages/dn/08_hop-thu-ket-noi.html
 - JS: frontend/assets/js/dn-hop-thu.js, dn-api.js, dn-bai-toan-data.js
 - Backend: backend/src/dn/08-hop-thu-ket-noi/hop-thu.routes.js, hop-thu.service.js; backend/src/shared/rdFiles.js
-- Bảng: connection_request, connection_meeting (004), rd_attachment (004), connection_message, connection_step (005), business_problem, business_profile, bucket `rd-files`
-- Test: backend/scripts/test-sv-rd-api.js (chỉ phần proposal của SV hiện ở hộp thư)
-- Quy tắc: CLAUDE.md mục 5 (DN-08), mục 9
+- Bảng: connection_request, rd_attachment (004), business_problem, business_profile, bucket `rd-files` (migration 026 đã xóa connection_meeting, connection_step, connection_message)
+- Test: backend/scripts/test-dn-hop-thu-api.js (xem, từ chối, hoàn tác, chấp nhận), test-sv-rd-api.js (proposal của SV hiện ở hộp thư)
+- Quy tắc: CLAUDE.md mục 3 "Kết nối DN" (chỉ Chấp nhận / Từ chối, không hẹn trao đổi, không phòng đàm phán; email liên hệ chỉ hiện sau khi chấp nhận), mục 5 (DN-08), mục 9
 
 ## DN-10 Học bổng & tài trợ
 
@@ -384,17 +384,6 @@ Cập nhật: `git fetch origin`, rồi `git diff --stat 25435a9 origin/develop`
 - Bảng: scholarship_program, scholarship_eligible_faculty, scholarship_application (cv_snapshot, share_scores)
 - Test: backend/scripts/test-hoc-bong-dn-api.js (`npm run test:hoc-bong-dn`), tests/unit/hoc-bong-dn-kiem-tra.test.js
 - Quy tắc: CLAUDE.md mục 3 (Học bổng & tài trợ)
-
----
-
-## DN-09 / DN-16 Không gian đàm phán
-
-- Trang: frontend/pages/dn/09_khong-gian-dam-phan.html, 16_phong-dam-phan.html
-- JS: frontend/assets/js/dn-dam-phan.js, dn-phong-dam-phan.js, dn-api.js, dn-bai-toan-data.js
-- Backend: backend/src/dn/09-16-dam-phan/dam-phan.routes.js, dam-phan.service.js; backend/src/shared/rdFiles.js
-- Bảng: connection_request, connection_step, connection_message (005), connection_meeting, rd_attachment, business_problem, business_profile, bucket `rd-files`
-- Test: chưa có
-- Quy tắc: CLAUDE.md mục 3 "Kết nối DN"; mục 9 (phòng đàm phán)
 
 ---
 

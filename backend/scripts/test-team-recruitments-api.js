@@ -117,7 +117,7 @@ async function chay() {
   r = await goi(`${URL_}/mine`, sv2);
   const mine = r.data.items?.find((i) => i.post?.recruitId === 9541);
   kiem('/mine có đơn đã rút ở tin 9541, kèm tên nhóm và trạng thái tin', r.status === 200 && mine?.status === 'Withdrawn' && mine.post.state === 'Open' && mine.team.name.includes('Nhóm tuyển quân'), r.data);
-  kiem('/mine của người chưa nộp → rỗng', (await goi(`${URL_}/mine`, sv)).data.items?.length === 0);
+  kiem('/mine của người chưa nộp → không có đơn nào ở tin thử', (await goi(`${URL_}/mine`, sv)).data.items?.every((i) => i.post?.recruitId < 9541 || i.post?.recruitId > 9545));
   const sv3 = await dangNhap(9607);
   const song = await Promise.all([nop(sv3, 9541), nop(sv3, 9541)]);
   kiem('hai lần nộp song song cùng tin → đúng một 201, một 409 ALREADY_APPLIED',

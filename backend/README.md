@@ -15,7 +15,7 @@ backend/
 │   ├── shared/                    # dùng chung mọi vai trò
 │   │   ├── authMiddleware.js      # napPhien (đọc phiên), chiChoVaiTro (chặn sai vai trò)
 │   │   ├── errors.js              # AppError(status, code, message)
-│   │   ├── validation.js          # kiểm tra số nguyên, chuỗi, lịch hẹn
+│   │   ├── validation.js          # kiểm tra số nguyên, chuỗi
 │   │   ├── resourceOwnership.js   # quy tắc SV sở hữu tài nguyên (nhóm đang tham gia / cá nhân)
 │   │   ├── rdFiles.js             # bucket "rd-files" của bài toán R&D, thời hạn liên kết ký tạm
 │   │   └── taiTepLon.js           # /api/uploads + tepDaTai(): tệp > 4 MB đi thẳng lên Storage (Vercel chặn thân > 4,5 MB)
@@ -49,9 +49,8 @@ backend/
 │       ├── 10-hoc-bong-tai-tro/       # hoc-bong.* – /api/business-scholarships (đăng chương trình, xem CV ứng viên, trao / từ chối)
 │       ├── 01-ban-lam-viec/           # ban-lam-viec.* – /api/business-dashboard
 │       ├── 05-dang-bai-toan/          # bai-toan.*, kiem-tra.js – /api/business-problems
-│       ├── 08-hop-thu-ket-noi/        # hop-thu.* – /api/business-inbox
-│       └── 09-16-dam-phan/            # dam-phan.* – /api/business-negotiations
-├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:team-recruitments, test:student-search, test:advisors, test:hoc-bong, test:hoc-bong-dn, test:admin, seed:dn-files
+│       └── 08-hop-thu-ket-noi/        # hop-thu.* – /api/business-inbox
+├── scripts/                       # test:public, test:sv-rd, test:auth, test:team-join, test:team-profile, test:team-invite, test:team-manage, test:lab-topics, test:team-recruitments, test:student-search, test:advisors, test:hoc-bong, test:hoc-bong-dn, test:dn-hop-thu, test:admin, seed:dn-files
 ├── .env.example                   # mẫu biến môi trường (file .env thật không commit)
 └── package.json
 ```
@@ -62,7 +61,7 @@ Thư mục của vai trò / màn hình chỉ tạo khi có code.
 
 **Thêm chức năng mới:** tạo `src/<vai trò>/<số>-<tên-màn>/<chức-năng>.routes.js` và `.service.js`,
 rồi gắn route trong `server.js` kèm `chiSv` / `chiDn` (hoặc `chiChoVaiTro(...)`). Code dùng cho nhiều vai trò đặt ở `shared/`.
-Service của màn khác được phép import (vd DN-01 dùng hộp thư và đàm phán), nhưng không import file `*.routes.js` của màn khác.
+Service của màn khác được phép import (vd DN-01 dùng hộp thư), nhưng không import file `*.routes.js` của màn khác.
 
 ## Chạy
 
@@ -116,6 +115,9 @@ npm start                # http://localhost:3000   (npm run dev: tự khởi đ�
 | `POST` | `/api/auth/login` | Đăng nhập `{ email, password, remember?, portal: "uit"|"business" }` → 200 `{ user }` + cookie HttpOnly `uitc_session`. 400 `INVALID_INPUT` / `INVALID_EMAIL` (SV phải là MSSV 8 số @gm.uit.edu.vn), 401 `INVALID_CREDENTIALS`, 403 `WRONG_PORTAL` / `ACCOUNT_DISABLED` / `EMAIL_NOT_VERIFIED`, 429 `TOO_MANY_ATTEMPTS` (vừa nhập sai mật khẩu: chờ 30 giây mới nhập lại) |
 | `GET` / `POST` | `/api/auth/me`, `/api/auth/logout` | Người dùng của phiên → 200 `{ user }` / 401 `UNAUTHENTICATED`; đăng xuất → 204 (thu hồi phiên) |
 | `GET` / `POST` | `/api/auth/register/options`, `/api/auth/register`, `/register/resend`, `/register/verify` | Đăng ký `role: student|lecturer|business`: `options` trả khoa, ngành; `register` tạo tài khoản + hồ sơ (201, 400 `INVALID_INPUT` / `INVALID_EMAIL` / `WEAK_PASSWORD` / `TERMS_REQUIRED`, 409 `EMAIL_TAKEN` / `CODE_TAKEN`) và in mã 6 số ra log; `resend` (202, 429 `RESEND_TOO_SOON`); `verify` (200 `{ role }`, 400 `INVALID_CODE`, 410 `CODE_EXPIRED`, 429 sau 5 lần sai). Chưa xác thực email thì chưa đăng nhập được (403 `EMAIL_NOT_VERIFIED`). |
+| `GET` | `/api/business-inbox` | DN-08 (chỉ DN): `{ business, problems, requests }`. Proposal của DN đang đăng nhập (trừ `Cancelled`), kèm tệp đính kèm và thành viên; email liên hệ `MSSV@gm.uit.edu.vn` **chỉ có** khi proposal đã chấp nhận |
+| `POST` | `/api/business-inbox/:id/accept`, `/decline`, `/reopen` | Chấp nhận (`Submitted` → `In_Discussion`, nhãn "Đã chấp nhận", không đổi lại được) / từ chối (`{ reason? ≤ 500 }` → `Declined`) / hoàn tác từ chối (`Declined` → `Submitted`). Sai trạng thái → 409 `INVALID_STATE`; proposal của DN khác → 404. Không có API hẹn trao đổi: DN tự email cho SV (`.../meetings` → 404, bỏ 15/12/2026) |
+| `GET` | `/api/business-inbox/:id/attachments/:attachmentId[?download=1]` | Liên kết ký tạm 60 giây tới tệp proposal / CV |
 | `GET` | `/api/business-problems`, `/api/business-problems/:code` | (chỉ DN) Bài toán R&D của chính doanh nghiệp, mọi trạng thái, kèm số proposal / lời mời / mốc / tệp; `:code` của DN khác → 404 `PROBLEM_NOT_FOUND` |
 | `GET` | `/api/account/notifications/unread-count` | Số thông báo chưa đọc của tài khoản đăng nhập → 200 `{ unread }` (chuông ở header) |
 | `PUT` / `DELETE` | `/api/business-problems/:code` | Sửa (cùng thân với POST; chỉ bài `Open` / `Rejected`, sau đó về `Pending_Approval`; 409 `INVALID_STATE`) / xóa mềm `{ reason }` (bài đã duyệt cần lý do ≥ 10 ký tự, 400 `REASON_REQUIRED`; 409 `IN_PROGRESS`). Cần migration 024 |
@@ -203,11 +205,11 @@ npm start                # http://localhost:3000   (npm run dev: tự khởi đ�
 | `POST` | `/api/business-problems/import/preview` | Đăng hàng loạt, bước 1: thân là tệp `.xlsx` theo biểu mẫu (≤ 5 MB, ≤ 20 bài), header `X-Nda-Confirmed: true` → 200 `{ total, valid, invalid, aiError, rows }`, không ghi bài nào. 400 `INVALID_FILE` / `BATCH_SIZE` / `NDA_CONFIRM_REQUIRED`; 403 `BUSINESS_NOT_VERIFIED`; 429 `AI_RATE_LIMIT` (5 lần/24 giờ). Cần migration 017 |
 | `POST` | `/api/business-problems/import/confirm` | Bước 2: `{ batchKey, items, confirmed: true }` → 201 `{ created }`; cả lô trong một transaction; 409 `BATCH_DUPLICATE`. Cần migration 018 |
 | `POST` | `/api/business-problems` | DN-05 đăng bài toán, gửi duyệt: `{ title 10–150, problemType: Open_Call|Lab_Collaboration|Sponsored, fieldId, requirement (HTML, 50–3000 ký tự chữ), skills (1–10 tên), acceptedPartners (Student|Team|Lab), teamSizeMin/Max 1–20, trlLevel? 1–9, deliverables, selectionCriteria? ≤ 1000, ndaRequired?, budgetNegotiable: true hoặc budgetMin + budgetMax (triệu VNĐ, 1–100000), deadline (sau hôm nay), startDate? (≥ deadline), durationWeeks 1–104, workMode: Onsite|At_UIT|Remote|Hybrid, location? ≤ 150, milestones (1–8 `{ name, week, percent }`, tổng 100), confirmed: true }` → 201 `{ problemId, code, status: "Pending_Approval" }`; 400 `INVALID_INPUT` / `FIELD_NOT_FOUND`; 404 `BUSINESS_NOT_FOUND`. Còn `[CẦN ĐIỀN]` thì 400. Tiền lưu bằng VNĐ. Cần migration 016 |
-| `GET` | `/api/student-rd-problems` | Bài toán R&D đã được duyệt công khai (Open / In_Progress) cho SV-09: `{ problems: [{ id, code, title, summary, type, fieldName, status, isOpen, funding, fundingMin, deadline, acceptedPartners, skills, business, saved, myProposal, fitScore }], saved: [problemId] }` |
+| `GET` | `/api/student-rd-problems` | Bài toán R&D đã được duyệt công khai (Open / In_Progress) cho SV-09: `{ problems: [{ id, code, title, summary, type, fieldName, status, isOpen, funding, fundingMin, deadline, acceptedPartners, skills, business, saved, myProposal }], saved: [problemId] }` |
 | `GET` | `/api/student-rd-problems/:code` | Chi tiết cho SV-13 (thêm mô tả, quy mô nhóm, TRL, sản phẩm, NDA, mốc, tệp đề bài, proposal của tôi, nhóm & GV để chọn) → 200; chưa công khai / không có → 404 `PROBLEM_NOT_FOUND` |
 | `PUT` / `DELETE` | `/api/student-rd-problems/:code/saved` | Lưu → 200 `{ saved: true }` (lưu lại vẫn 200) / bỏ lưu → 204; 404 |
-| `POST` | `/api/student-rd-problems/proposal-files` | Bước 1: tải tệp proposal, thân là tệp PDF ≤ 10 MB, header `X-File-Name` → 201 `{ uploadId, fileName, sizeBytes }`; không phải PDF (kiểm tra nội dung) → 415; quá lớn → 413 |
-| `POST` | `/api/student-rd-problems/:code/proposals` | Bước 2: nộp `{ partnerType: "Student"\|"Team"\|"Lab", teamId?, lecturerId?, title, content, trlLabel, durationWeeks?, coverLetter?, ndaAccepted, confirmed: true, uploadId }` → 201. Thứ tự kiểm tra: 404 `PROBLEM_NOT_FOUND` → 409 `PROBLEM_CLOSED` → 409 `PARTNER_TYPE_NOT_ACCEPTED` → 404 `TEAM_NOT_FOUND` / 403 `NOT_TEAM_LEADER` / 409 `TEAM_SIZE_MISMATCH` / 400 `LECTURER_NOT_FOUND` → 409 `ALREADY_APPLIED` → 400 `NDA_REQUIRED` → 400 `UPLOAD_NOT_FOUND`. Proposal hiện ngay trong `/api/business-inbox` của DN |
+| `POST` | `/api/student-rd-problems/proposal-files` | Bước 1: tải tệp proposal, thân là tệp PDF ≤ 5 MB, header `X-File-Name` → 201 `{ uploadId, fileName, sizeBytes }`; không phải PDF (kiểm tra nội dung) → 415; quá lớn → 413. Gọi một lần cho mỗi tệp (proposal, CV) |
+| `POST` | `/api/student-rd-problems/:code/proposals` | Bước 2: nộp `{ partnerType: "Student"\|"Team"\|"Lab", teamId?, lecturerId?, title, content, trlLabel, durationWeeks?, coverLetter?, ndaAccepted, confirmed: true, files: [{ uploadId, docType: "Proposal kỹ thuật"\|"CV" }] }` → 201. `files` 1–6 tệp, không trùng `uploadId`, tổng ≤ 20 MB (413 `FILES_TOO_LARGE`); nhóm nộp 1 PDF gộp CV các thành viên hoặc mỗi người một CV; vẫn nhận `uploadId` đơn (= 1 tệp "Proposal kỹ thuật"). Thứ tự kiểm tra: 404 `PROBLEM_NOT_FOUND` → 409 `PROBLEM_CLOSED` → 409 `PARTNER_TYPE_NOT_ACCEPTED` → 404 `TEAM_NOT_FOUND` / 403 `NOT_TEAM_LEADER` / 409 `TEAM_SIZE_MISMATCH` / 400 `LECTURER_NOT_FOUND` → 409 `ALREADY_APPLIED` → 400 `NDA_REQUIRED` → 400 `UPLOAD_NOT_FOUND`. Proposal hiện ngay trong `/api/business-inbox` của DN |
 | `POST` | `/api/student-rd-problems/:code/proposals/:id/withdraw` | Rút proposal (chỉ người gửi, chỉ khi `Submitted`) → 200 `Cancelled`; không phải của mình → 404; DN đã phản hồi → 409 `INVALID_STATE`. Proposal đã rút không hiện trong hộp thư DN và SV nộp lại được |
 | `GET` | `/api/student-rd-problems/:code/attachments/:attachmentId`, `.../proposals/:id/attachments/:attachmentId` | Liên kết ký tạm 60 giây (`?download=1` để tải về) cho tệp đề bài / tệp proposal của mình |
 

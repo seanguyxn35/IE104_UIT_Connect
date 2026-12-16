@@ -22,7 +22,7 @@ database/
 │   ├── 002_student_achievement_self_declared.sql  # thành tích tự khai: Self_Declared, visibility từng mục
 │   ├── 003_student_section_visibility.sql      # ẩn/công khai mục Học vấn, Kỹ năng
 │   ├── 004_dn_hop_thu_ket_noi.sql      # Hộp thư kết nối DN: proposal SV cá nhân, lịch hẹn, tệp đính kèm
-│   ├── 005_dn_khong_gian_dam_phan.sql  # Phòng đàm phán: 3 bước xác nhận hai bên, trao đổi theo lượt
+│   ├── 005_dn_khong_gian_dam_phan.sql  # Phòng đàm phán (đã bỏ ở 026)
 │   ├── 006_sv_bai_toan_rd.sql          # Bài toán R&D phía SV: chi tiết đề bài, mốc, chặn nộp trùng, lưu bài
 │   ├── 007_dang_nhap.sql               # Đăng nhập: mã đặt lại mật khẩu (Reset_Token), chỉ mục phiên
 │   ├── 008_student_achievement_external_url.sql  # Công bố bên ngoài hệ thống: cột external_url
@@ -35,7 +35,10 @@ database/
 │   ├── 015_sv_so_lieu_giang_vien.sql   # View v_giang_vien_so_lieu: số công bố, suất đã dùng, đề tài mở của từng GV
 │   ├── 016_dn_dang_bai_toan.sql        # Hàm tao_bai_toan_rd: DN đăng bài toán (bài, kỹ năng, mốc) trong một transaction
 │   ├── 017_dn_ai_luot_dung.sql         # Bảng ai_usage_log và hàm giu_luot_ai: hạn mức Trợ lý AI
-│   └── 018_dn_nhap_hang_loat.sql       # Đăng nhiều bài từ Excel: bảng problem_import_batch, hàm ghi cả lô
+│   ├── 018_dn_nhap_hang_loat.sql       # Đăng nhiều bài từ Excel: bảng problem_import_batch, hàm ghi cả lô
+│   ├── 025_sv_nop_don_tin_tuyen.sql    # Nộp đơn tin tuyển quân (SV-07): hàm nop_don_tin_tuyen
+│   ├── 026_dn_bo_dam_phan_hen_trao_doi.sql  # Bỏ phòng đàm phán và hẹn trao đổi: xóa connection_step / message / meeting, cột của 005, trạng thái 'Scheduled'
+│   └── 027_bo_muc_phu_hop.sql         # Bỏ cột connection_request.fit_score (mức phù hợp proposal)
 └── test_supabase.sql     # Kiểm thử ở tầng CSDL (bảng PASS/FAIL), không thay đổi dữ liệu
 ```
 

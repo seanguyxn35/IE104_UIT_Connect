@@ -9,7 +9,7 @@ Bản hướng dẫn từng bước trên VS Code cho thành viên mới dùng G
 
 - UIT Connect: cổng kết nối Sinh viên – Giảng viên – Doanh nghiệp của UIT, phạm vi **một Khoa**.
 - Yêu cầu dữ liệu gốc: `docs/datab.pdf` (Requirement Draft, 8 nhóm luồng, 22 bảng).
-- Hiện trạng: frontend prototype đủ 3 vai trò; backend đã có đăng nhập và nối một phần trang SV, DN (xem mục 5).
+- Hiện trạng: frontend đủ 3 vai trò + Admin (5 màn) + trang công khai; backend có đăng nhập, đăng ký, cài đặt tài khoản và nối nhiều trang SV, DN, Admin (xem mục 5, 9); trang GV còn dữ liệu tĩnh.
 - Bản đồ chức năng (mỗi chức năng: trang, JS, route, service, bảng, test, mục quy tắc): [docs/BAN-DO-CHUC-NANG.md](docs/BAN-DO-CHUC-NANG.md). Thêm hoặc đổi chức năng thì cập nhật file này.
 
 ## 2. Vai trò và phạm vi
@@ -19,10 +19,10 @@ Bản hướng dẫn từng bước trên VS Code cho thành viên mới dùng G
   - Chung: đăng nhập email, đăng ký (SV/GV: auth 03–06, DN: auth 09–13), xác thực email, quên mật khẩu (UIT: auth 07–08, DN: auth 14–15), cài đặt tài khoản.
   - SV: xem/tìm tài nguyên học thuật (sv/02–03), hồ sơ năng lực & CV (sv/04), đề tài của tôi (sv/05), quản trị nhóm & portfolio (sv/06), chợ ghép nhóm + ứng tuyển đề tài Lab (sv/07), xin GV cố vấn (sv/08), cổng DN & bài toán R&D (sv/09, chi tiết + nộp proposal sv/13), học bổng & tài trợ (sv/10), kho đã lưu (sv/12).
   - GV: hồ sơ khoa học (gv/02), đăng đề tài & hướng dẫn (gv/03), tuyển SV vào đề tài (gv/04), xử lý yêu cầu hướng dẫn (gv/05), thẩm định tài nguyên học thuật (gv/06–08), kho tài liệu (gv/09–10), nhóm nghiên cứu & Lab (gv/11), bài toán DN (gv/12), học bổng (gv/13), kho đã lưu (gv/14).
-  - DN: hồ sơ DN + giấy tờ xác minh (dn/02–03), đăng/quản lý bài toán R&D (dn/04–05, hướng dẫn viết đề bài dn/14, chi tiết bài toán + hồ sơ dự án dn/15), săn nhân tài + gửi lời mời (dn/06–07), hộp thư kết nối + không gian đàm phán (dn/08–09, trong phòng đàm phán dn/16), học bổng & tài trợ (dn/10), kho đã lưu (dn/11).
+  - DN: hồ sơ DN + giấy tờ xác minh (dn/02–03), đăng/quản lý bài toán R&D (dn/04–05, hướng dẫn viết đề bài dn/14, chi tiết bài toán + hồ sơ dự án dn/15), săn nhân tài + gửi lời mời (dn/06–07), hộp thư kết nối (dn/08), học bổng & tài trợ (dn/10), kho đã lưu (dn/11).
   - Admin: duyệt hồ sơ DN, bài toán R&D, tin tuyển dụng, tài nguyên bị báo cáo; ghi `moderation_log` (theo `datab.pdf`). Đã làm: duyệt hồ sơ DN, duyệt bài toán R&D, nhật ký duyệt (`frontend/pages/admin/`, `backend/src/admin/`, migration 021). **Chưa làm:** duyệt tin tuyển dụng, tài nguyên bị báo cáo, quản lý tài khoản Admin. Duyệt học bổng đã có (migration 022).
 - **Out-of-scope – KHÔNG tự thêm:** hợp đồng điện tử, thanh toán online, escrow, chat realtime, recommendation nâng cao,
-  thông báo realtime nâng cao, analytics nâng cao, SSO UIT, xác minh GPKD nâng cao.
+  thông báo realtime nâng cao, phòng đàm phán / 3 bước xác nhận hai bên (đã bỏ 15/12/2026), analytics nâng cao, SSO UIT, xác minh GPKD nâng cao.
 
 ## 3. Quy tắc nghiệp vụ cốt lõi
 
@@ -69,7 +69,7 @@ Bản hướng dẫn từng bước trên VS Code cho thành viên mới dùng G
   - Tin tuyển: **chỉ Leader** đăng / sửa / đóng / xóa; tối đa 5 tin đang mở; không giảm chỉ tiêu dưới số đã nhận; đủ chỉ tiêu thì `Filled`, tăng chỉ tiêu thì mở lại. Tin đã đóng không sửa: "Mở lại đợt mới" = tạo tin mới chép nội dung. Tin đã có đơn chỉ đóng được, không xóa.
   - Thành tích nhóm: **chỉ Leader** khai, không duyệt, luôn gắn nhãn "Nhóm tự khai"; liên kết `https://`, DOI `10.xxxx/...`; tối đa 50. Tab Portfolio kèm công trình đã công khai của nhóm (cùng quy tắc với CV). Không làm trang Portfolio công khai cho người ngoài (chốt 09/12/2026).
 - Số liệu nhóm **tự cập nhật** (chốt 27/11/2026): số thành viên, đơn chờ trên SV-06 và huy hiệu ở menu trái mọi trang SV (đơn chờ duyệt ở nhóm mình làm Leader + lời mời chờ mình trả lời). Làm bằng **hỏi lại máy chủ ~10 giây một lần** (`assets/js/dem-don-nhom.js`), không dùng Supabase Realtime vì frontend không gọi Supabase trực tiếp. Tạm dừng khi tab ẩn, dừng khi hết phiên.
-- Kết nối DN: chỉ sang `Contracted`/`Completed` khi **cả hai bên** xác nhận. Chỉ là trạng thái, không làm hợp đồng điện tử.
+- Kết nối DN (chốt 15/12/2026, **bỏ phòng đàm phán**): DN chấp nhận proposal → `In_Discussion` (nhãn "Đã chấp nhận"); hai bên tiếp tục trao đổi, thỏa thuận NDA & IP và ký hợp đồng **ngoài hệ thống**. Không có bước xác nhận hai bên, tin nhắn trong hệ thống hay lịch sử ký. Giá trị `Contracted` / `Completed` (CHECK vẫn đòi cả hai bên chốt) hiện chưa có đường chuyển nào; migration 026 xóa `connection_step`, `connection_message`, `connection_meeting` và các cột phòng đàm phán. Không có hẹn trao đổi trong hệ thống: DN tự gửi email cho SV sau khi chấp nhận.
 - Đánh giá đối tác chỉ khi kết nối `Completed`, điểm 1.0–5.0.
 - Tài nguyên học thuật: GV thẩm định `Approved|Rejected|Revision_Needed`; mọi quyết định của Admin ghi vào `moderation_log`.
 - Tải PDF ở chi tiết tài liệu (SV-03): tải đúng tệp PDF gốc đã công khai, không dựng lại thành PDF khác; tài nguyên không `Published` hoặc chưa có tệp thì 404.
@@ -176,13 +176,9 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
   - `GET|POST /api/student-achievements`, `PATCH|DELETE /api/student-achievements/:id`, `GET|PUT .../:id/evidence`, `POST .../:id/verification-request`
   - DN-08 Hộp thư kết nối (danh tính DN từ phiên đăng nhập; `AUTH_MODE=test` thì dùng `TEST_BUSINESS_ID`):
     - `GET /api/business-inbox`
-    - `POST /api/business-inbox/:id/decline|reopen|accept`, `POST .../:id/meetings`
+    - `POST /api/business-inbox/:id/decline|reopen|accept`
     - `GET .../:id/attachments/:attachmentId[?download=1]` (liên kết ký tạm 60 s, bucket riêng tư `rd-files`)
-    - `accept` mở phòng đàm phán (id phòng = id proposal).
-  - DN-09 / DN-16 Không gian đàm phán:
-    - `GET /api/business-negotiations`, `GET .../:id` (đánh dấu đã đọc mục Trao đổi)
-    - `POST|DELETE .../:id/steps/:step/confirm` (`step` = `Technical|NDA_IP|Contract`)
-    - `POST .../:id/messages`, `POST .../:id/meetings`, `GET .../:id/documents/:attachmentId[?download=1]`
+    - `accept` chuyển proposal sang `In_Discussion` ("Đã chấp nhận"), không tạo phòng, không có API hẹn trao đổi (DN tự email SV). Email liên hệ `MSSV@gm.uit.edu.vn` của thành viên chỉ có trong `GET /api/business-inbox` khi proposal đã chấp nhận.
   - DN-01 Bàn làm việc: `GET /api/business-dashboard`.
   - Tệp lớn (bản deploy Vercel chặn thân yêu cầu > 4,5 MB): `POST /api/uploads` cấp liên kết ký để trình duyệt đẩy tệp thẳng lên bucket riêng tư `uploads`, rồi API tải tệp cũ nhận header `X-Upload-Key` thay cho thân (`shared/taiTepLon.js`, `tepDaTai(giới hạn)` đặt sau `express.raw`). Giao diện gửi tệp qua `TaiTepLon.fetch` (`assets/js/tai-tep-lon.js`, tệp ≤ 4 MB vẫn gửi thẳng). API nhận tệp mới cũng phải làm vậy.
   - DN-04 / DN-15 Bài toán của tôi: `GET /api/business-problems` (mọi bài của DN đang đăng nhập, kèm số proposal), `GET .../:code` (404 nếu là bài của DN khác); `dn/05-dang-bai-toan/danh-sach.service.js`, frontend `DnApi.napBaiToan()`. Có máy chủ thì DN-04/15 chỉ hiện bài trong CSDL của chính DN (tài khoản mới thì trống); `PUT .../:code` (sửa bài đang mở hoặc bị từ chối → `Pending_Approval`, giữ `approved_at` nên là bài "Đã sửa"; 409 `INVALID_STATE` với bài khác), `DELETE .../:code { reason }` (xóa mềm `deleted_at`, bài đã duyệt cần lý do ≥ 10 ký tự, 400 `REASON_REQUIRED`; bài đang thực hiện / đã ký 409 `IN_PROGRESS`; proposal đang xử lý chuyển `Declined`); hàm CSDL `sua_bai_toan_rd`, `xoa_bai_toan_rd` (migration 024). `npm run test:dn-ds-bai-toan`, `test:dn-sua-xoa`. Chưa có lưu nháp và sửa tệp đính kèm trên máy chủ.
@@ -194,6 +190,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
   - SV-09 / SV-13 Bài toán R&D phía SV (`sv/09-13-bai-toan-rd/bai-toan-rd.service.js`):
     - `GET /api/student-rd-problems`, `GET .../:code`, `PUT|DELETE .../:code/saved`
     - `POST .../proposal-files` (tải PDF, bước 1) → `POST .../:code/proposals` (nộp, bước 2), `POST .../:code/proposals/:id/withdraw`
+    - Proposal kèm **1–6 PDF** (`files: [{ uploadId, docType: 'Proposal kỹ thuật'|'CV' }]`): mỗi tệp ≤ 5 MB, tổng ≤ 20 MB (413 `FILES_TOO_LARGE`); nhóm nộp 1 PDF gộp CV các thành viên hoặc mỗi người một CV; vẫn nhận `uploadId` đơn (cũ). Bỏ "mức phù hợp" (migration 027).
     - `GET .../:code/attachments/:id`, `GET .../:code/proposals/:id/attachments/:aid`
     - SV chỉ thấy bài `Open`/`In_Progress`. Proposal ghi vào `connection_request` nên hiện ngay ở `/api/business-inbox`; proposal đã rút (`Cancelled`) bị ẩn khỏi hộp thư DN.
     - Frontend gọi qua `sv-bai-toan-rd-data.js`; không có máy chủ thì dùng dữ liệu mẫu và báo "chưa lưu".
@@ -202,7 +199,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
 - Thêm API mới: tạo file trong thư mục màn hình, gắn route ở `server.js` kèm `chiSv` / `chiDn` / `chiChoVaiTro(...)`, cập nhật `backend/README.md` (các bước ở `CONTRIBUTING.md` mục 6).
 - Xuất PDF CV trên Vercel (biến `VERCEL` có sẵn) dùng `@sparticuz/chromium-min`, tải Chromium về `/tmp` ở lần đầu; đổi phiên bản gói thì đổi cả `SERVERLESS_CHROMIUM`.
 - `sv/04-ho-so-nang-luc-cv/cv-pdf.service.js` đọc `frontend/assets/` bằng đường dẫn tương đối: đổi độ sâu thư mục thì phải sửa và thử xuất PDF (chưa bộ test nào phủ phần này).
-- Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `026`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
+- Đổi lược đồ: viết file mới trong `database/migrations/NNN_*.sql` (số tiếp theo: `028`), chạy trên Supabase, rồi cập nhật `schema.postgres.sql`.
 - Bài học kỹ thuật (đã gặp lỗi thật):
   - Supabase trả **tối đa 1000 dòng mỗi truy vấn**, cắt bớt không báo lỗi. Không tải cả bảng về để tự đếm; để CSDL đếm (view, hàm SQL), ví dụ `v_giang_vien_so_lieu` (migration 015).
   - "Kiểm tra rồi mới ghi" dễ chạy đua khi hai yêu cầu đến cùng lúc: viết thành hàm CSDL khóa dòng (`FOR UPDATE`) như migration 009–014, hoặc kiểm tra lại sau khi ghi rồi hoàn tác (ví dụ tệp đính kèm SV-08).
@@ -277,7 +274,7 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
   - `seed_showcase.sql` (tài nguyên 9301–9306 cho công trình trưng bày; mặc định gắn SV **9111**, sửa `v_student` thành `TEST_STUDENT_ID` của mình)
   - `test_supabase.sql` (bảng PASS/FAIL tầng CSDL)
   - Đăng bài toán (DN-05): `migrations/016_dn_dang_bai_toan.sql` (một lần, sau 004, 006).
-  - Luồng DN: `migrations/004_dn_hop_thu_ket_noi.sql` → `005_dn_khong_gian_dam_phan.sql` (một lần) → `seed_dn.sql` (lần đầu và mỗi khi cần đặt lại dữ liệu thử DN) → `cd backend && npm run seed:dn-files` (tải PDF minh họa cho tệp đính kèm).
+  - Luồng DN: `migrations/004_dn_hop_thu_ket_noi.sql` → `005_dn_khong_gian_dam_phan.sql` (một lần; sau đó chạy `026_dn_bo_dam_phan_hen_trao_doi.sql` để bỏ phòng đàm phán và hẹn trao đổi, rồi `027_bo_muc_phu_hop.sql` để bỏ cột `fit_score`) → `seed_dn.sql` (lần đầu và mỗi khi cần đặt lại dữ liệu thử DN) → `cd backend && npm run seed:dn-files` (tải PDF minh họa cho tệp đính kèm).
   - Bài toán R&D phía SV: `migrations/006_sv_bai_toan_rd.sql` (một lần) → `seed_sv_rd.sql` (sau `seed_dn.sql`; chạy lại `seed_dn.sql` thì chạy lại file này) → `npm run seed:dn-files`.
   - Đơn xin gia nhập nhóm: `migrations/009_sv_don_gia_nhap_nhom.sql` (một lần) → `seed_team_applications.sql` (sau `seed_dn.sql`, `seed_showcase.sql`).
   - Lời mời vào nhóm: `migrations/012_sv_loi_moi_vao_nhom.sql` (một lần, sau 009).
@@ -296,12 +293,13 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
     `seed_dn.sql` được sinh từ dữ liệu mẫu của giao diện (`dn-bai-toan-data.js`). ID dùng:
     - DN 9501; SV 9601–9639; GV 9701–9703; nhóm 9801–9813
     - Bài toán 9084/9079/9071/9091/9904; proposal 9901–9915
-    - Lịch 9951–9957; tin 9001–9014; tệp 9961–9989
+    - Tệp 9961–9981
 - Bộ test tự động (Bài thực hành 5, `backend/tests/{unit,integration,e2e}/`, `node:test` + `playwright-core`): chạy trên **CSDL test riêng** (project Supabase `uit-connect-test`), không đụng CSDL dùng chung.
   - Cần `backend/.env.test` (mẫu `.env.test.example`, có `DATABASE_URL`; không commit). `npm run test:db-setup`: xóa và dựng lại CSDL test từ `schema.postgres.sql` + migration + seed (tự chặn nếu trỏ CSDL chung). `npm test`: 50 ca (gồm unit), cần Chrome cho E2E; `npm run test:unit`: không cần mạng.
   - Kết quả tham chiếu (09/12/2026, đã sửa BUG-01, có migration 019): **50/50 đạt**. Tài liệu: `docs/TEST_PLAN.md`, `TEST_CASES.md`, `test-results.txt`, `BUGS.md`. Thêm migration / seed mới thì thêm vào danh sách trong `backend/scripts/setup-test-db.js`.
 - Script test cũ (`backend/scripts/test-*.js`) chạy trên **CSDL dùng chung**. Riêng bài toán R&D phía SV: `cd backend && npm run test:sv-rd`; đăng nhập: `npm run test:auth`; đơn xin vào nhóm: `npm run test:team-join`; hồ sơ nhóm: `npm run test:team-profile`; lời mời: `npm run test:team-invite`; thành viên / tin tuyển / thành tích: `npm run test:team-manage`; tìm kiếm đề tài Lab: `npm run test:lab-topics`; tin tuyển quân ở chợ ghép nhóm: `npm run test:team-recruitments`; tìm gộp trang chủ: `npm run test:student-search`; kho đã lưu: `npm run test:student-saved`; danh bạ / yêu cầu cố vấn: `npm run test:advisors`; API công khai: `npm run test:public`; học bổng: `npm run test:hoc-bong`, `npm run test:hoc-bong-dn` (máy chủ đang chạy, khởi động lại trước mỗi lần; tự dọn dữ liệu).
   - Kết quả tham chiếu (30/11/2026, commit `5e33dc7`): 9 script, **508/508 ca đạt**. `test:public`, `test:sv-rd` chạy ở `AUTH_MODE=test`; các script còn lại chạy ở `session` để có ca 401. Mỗi script cần máy chủ vừa khởi động lại.
+  - Hộp thư kết nối DN-08: `npm run test:dn-hop-thu` (`AUTH_MODE=session`, proposal tạm 9990–9991), 27/27 đạt ngày 16/12/2026.
   - Đăng bài toán DN-05: `npm run test:dn-bai-toan` (`AUTH_MODE=session`), 14/14 đạt ngày 08/12/2026. Bộ `tests/integration/dn-dang-bai-toan.test.js` đạt trên CSDL test (09/12/2026).
   - `test:sv-rd` cần `TEST_STUDENT_ID=9101` (giá trị khác làm trượt 9 ca). `test:auth` tạm đổi mật khẩu SV 9102 rồi khôi phục: báo nhóm trước khi chạy.
   - Dải ID đã dùng (script mới chọn dải khác): `test:student-resources` 9340–9344, `test:student-saved` 9345–9348, `seed_team_applications` 9401–9417, test SV-05 9430–9439, `test:advisors` 9441–9452, `test:team-manage` 9460–9463, `test:team-invite` 9470–9472, `test:team-profile` 9480–9481, `test:team-join` 9490–9501.
@@ -311,7 +309,7 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 
 - `main` = tag `v1.0` (đã có backend); việc mới ghép trên `develop`.
 - `schema.sql` (SQL Server) đã lệch `schema.postgres.sql` (ví dụ thiếu các cột của migration 001).
-- CSDL chung đã có các cột / bảng chính của migration 001, 003 – 016 (theo ghi chép của nhóm). **Chưa chạy `019`** (bỏ SSO) và **`025`** (nộp đơn tin tuyển quân; thiếu thì nộp đơn ở SV-07 báo lỗi 500): báo nhóm rồi chạy một lần.
+- CSDL chung đã có các cột / bảng chính của migration 001, 003 – 016 (theo ghi chép của nhóm) và đã chạy **`025`, `026`, `027`** (kiểm tra 16/12/2026). **Chưa chạy `019`** (bỏ SSO): báo nhóm rồi chạy một lần. Migration xóa bảng / cột chỉ chạy **sau khi** code bỏ dùng chúng đã lên `develop`: 026, 027 chạy trước nên SV-09 và DN-08 bản deploy từng lỗi 500.
 - Đã có đăng nhập + phân quyền theo vai trò ở backend (mục 5); chưa có policy RLS, chưa có dịch vụ gửi email.
 - Đăng ký tài khoản (SV, GV, DN) đã nối API `/api/auth/register*` (`auth/dang-ky.*`, `assets/js/dang-ky.js`, `npm run test:dang-ky`):
   - SV / GV: auth/04 (GV dùng lại với `?role=gv`: mã giảng viên, chọn khoa, không chọn ngành) → 05 (mã email) → 06. DN: 09 → 10 → 11 → 12 → 13; tài khoản DN chỉ được tạo ở bước 11, `verified_status` mặc định `Pending`.
@@ -328,15 +326,13 @@ npm start                # http://localhost:3000  (npm run dev: tự chạy lạ
 - SV-03: mở với `?id=` thì hiện đúng tên, tác giả, tóm tắt, từ khóa của tài liệu, tải PDF gốc, lưu / bỏ lưu vào SV-12 (`chi-tiet-tai-nguyen.js`). Không có `?id=` thì vẫn là trang mẫu. Khung xem PDF chỉ là hình minh họa của bài mẫu nên bị ẩn với tài liệu thật; "Trích dẫn" chưa có chức năng.
 - SV-12: đã nối `/api/student-saved-resources` (`kho-da-luu.js`): tìm, lọc loại / lĩnh vực / "Đọc sau", sắp xếp, phân trang, chọn nhiều để tải PDF hoặc bỏ lưu; bộ lọc ghi lên địa chỉ trang. Không có máy chủ thì báo "chưa kết nối", không có dữ liệu mẫu. Chưa có: ghi chú riêng (cột `saved_resource.note`), nút lưu ngay trên thẻ SV-02.
 - SV-01: thanh tìm kiếm trang chủ đã nối `GET /api/student-search` (`tim-kiem-trang-chu.js`; hai ô lọc nạp khoa / lĩnh vực thật; lọc Lab chưa có). Bảng kết quả dẫn sang SV-03, SV-07, SV-08, SV-13. Các thẻ còn lại của trang chủ (xu hướng, cơ hội, thống kê) vẫn tĩnh.
-- Trang gọi API: SV-01 (chỉ thanh tìm kiếm), SV-02 (tìm kiếm và bộ lọc), SV-03, SV-04, SV-05, SV-06, SV-07, SV-08, SV-09, SV-12, SV-13 và DN-01, DN-05, DN-08, DN-09, DN-16; trang GV còn dữ liệu tĩnh.
+- Trang gọi API: SV-01 (chỉ thanh tìm kiếm), SV-02 (tìm kiếm và bộ lọc), SV-03 đến SV-10, SV-12, SV-13 và DN-01 đến DN-05, DN-08, DN-10, DN-15, các màn Admin; trang GV còn dữ liệu tĩnh.
 - SV-05: đã có tạo, xem, sửa bản nháp và tải PDF. **Chưa có** chọn GV, gửi thẩm định, lịch sử nộp và API thẩm định cho GV (GV-06, GV-07).
-- Nhóm trang Bài toán R&D của DN (dn/04, 05, 08, 09, 14, 15, 16): dn/08, 09, 16 đã có API (mục 5), dn/05 gửi duyệt bài mới qua API (nháp, sửa, tệp đính kèm chưa có); dn/04, 15, 05 (sửa) đã nối API bài toán của DN (`GET|PUT|DELETE /api/business-problems`; chưa có nháp và tệp đính kèm); dn/14 **chưa có API**; huy hiệu "Hộp thư", "Đàm phán" ở menu trái và chuông ở header của 16 trang DN lấy số thật (`assets/js/dn-menu-so-lieu.js`: `/api/business-dashboard`, `/api/account/notifications/unread-count`; ẩn khi bằng 0, giữ số mẫu khi không có máy chủ). Trang SV / GV vẫn là số cứng:
-  - Phòng đàm phán (dn/16): 3 bước Trao đổi kỹ thuật → NDA & IP → Hợp đồng, mỗi bước xong khi cả hai bên xác nhận. "Hợp đồng" chỉ ghi nhận đã ký ngoài hệ thống. "Nhắn tin" là trao đổi theo lượt, không phải chat realtime.
-  - Phía SV / nhóm **không có** phòng đàm phán (SV-14 đã bỏ theo yêu cầu nhóm 15/12/2026; SV-13 chỉ còn hiện trạng thái proposal). **Chưa có phía GV** (proposal của Lab), nên phòng mở ra sẽ dừng ở "Chờ đối tác". Chưa có thông báo khi bên kia nhắn tin hay xác nhận bước (phải bấm "Tải lại"), chưa đếm tin chưa đọc phía SV.
+- Nhóm trang Bài toán R&D của DN (dn/04, 05, 08, 14, 15): dn/08 đã có API (mục 5), dn/05 gửi duyệt bài mới qua API (nháp, sửa, tệp đính kèm chưa có); dn/04, 15, 05 (sửa) đã nối API bài toán của DN (`GET|PUT|DELETE /api/business-problems`; chưa có nháp và tệp đính kèm); dn/14 **chưa có API**; huy hiệu "Hộp thư" ở menu trái và chuông ở header của 16 trang DN lấy số thật (`assets/js/dn-menu-so-lieu.js`: `/api/business-dashboard`, `/api/account/notifications/unread-count`; ẩn khi bằng 0, giữ số mẫu khi không có máy chủ). Trang SV / GV vẫn là số cứng:
   - Dữ liệu mẫu dùng chung ở `assets/js/dn-bai-toan-data.js` (5 bài toán, 15 proposal).
-  - Bài DN tạo / sửa và thao tác Từ chối / Hẹn / Chấp nhận proposal chỉ lưu tạm trong `localStorage`; trang báo "chưa lưu lên máy chủ".
+  - Bài DN tạo / sửa và thao tác Chấp nhận / Từ chối proposal chỉ lưu tạm trong `localStorage`; trang báo "chưa lưu lên máy chủ".
   - Chỉ bài toán đã công khai (Đang mở, Đang thực hiện) mới có proposal; tệp đính kèm là PDF minh họa tạo trên trình duyệt.
-  - Sửa / xóa bài đăng theo quy tắc ở mục 3. Proposal và phòng đàm phán của bài đã xóa bị ẩn.
+  - Sửa / xóa bài đăng theo quy tắc ở mục 3. Proposal của bài đã xóa bị ẩn.
 
 - Bài toán R&D phía SV (sv/09, sv/13) đã có API (mục 5). Khi không có máy chủ:
   - Dữ liệu mẫu: bài DN (`dn-bai-toan-data.js`) ở trạng thái Đang mở / Đang thực hiện cộng 15 bài của DN/Lab khác (`sv-bai-toan-rd-data.js`).
