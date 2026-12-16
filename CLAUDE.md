@@ -227,6 +227,7 @@ IE104_UIT_Connect/         (chủ sở hữu từng thư mục: TBD)
   - Trang công khai cho khách (không gắn `auth-guard.js`), dùng `cong-khai.js`:
     - `index.html` (`tong-quan.js`): giới thiệu, số liệu, tiêu điểm, bài toán R&D công khai (lọc khi bấm "Lọc"), cách hoạt động, đối tác, tin tức.
     - `pages/khach/01_chi-tiet-bai-toan-rd.html` (`khach-chi-tiet-bai-toan-rd.js`): xem đề bài; ẩn tệp đính kèm và nút nộp; "Đăng nhập để ứng tuyển" → UIT SSO rồi vào thẳng SV-13.
+    - `pages/khach/02_tro-giup-ho-tro.html` (`tro-giup.js`): Trợ giúp & Hỗ trợ dùng chung mọi vai trò, nội dung tĩnh, giao diện theo sv-11. Menu trái SV/GV/DN và link footer (FAQ, TRL, SHTT, Quy trình công bố) trỏ vào đây. Email hỗ trợ chốt là `support@uit.edu.vn` (16/12/2026); đã bỏ "Hướng dẫn sử dụng API" khỏi footer.
     - Đã đăng nhập: thanh trên cùng có "Vào trang của tôi". Không hiện thông tin cá nhân (tên, MSSV, điểm SV, proposal, email liên hệ).
     - Gọi `/api/public/overview`, `/api/public/problems/:code` (hợp đồng ở đầu `cong-khai.js`); không có máy chủ thì dùng dữ liệu mẫu và báo "dữ liệu minh họa".
     - Mã 6 chữ số; nút "Gửi lại email (60s)" đếm ngược, hết giờ mới gửi lại được.
